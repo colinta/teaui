@@ -1,0 +1,87 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`JsonView > builds a jq filter when clicking a key 1`] = `
+"jq -r '.sections.note[].id'  esc clear · q quit
+▾ {
+    "id": "workpad_01",
+    "environment": null,
+    "count": 2,
+    "ok": true,
+  ▾ "sections": {
+      "plan": [],
+    ▾ "note": [
+      ▾ {
+          "id": "entry_1"
+        },
+      ▾ {
+          "id": "entry_2"
+        }
+      ]
+    }
+  }"
+`;
+
+exports[`JsonView > collapses nodes at the initial depth 1`] = `
+"click a key to build a jq filter · ↑↓ move · ←→ f…
+▾ {
+    "id": "workpad_01",
+    "environment": null,
+    "count": 2,
+    "ok": true,
+  ▸ "sections": {… 2 keys}
+  }"
+`;
+
+exports[`JsonView > renders primitives and empty containers 1`] = `
+"click a key to buil…
+  "hi""
+`;
+
+exports[`JsonView > renders primitives and empty containers 2`] = `
+"click a key to buil…
+  []"
+`;
+
+exports[`JsonView > renders the expanded document 1`] = `
+"click a key to build a jq filter · ↑↓ move · ←→ f…
+▾ {
+    "id": "workpad_01",
+    "environment": null,
+    "count": 2,
+    "ok": true,
+  ▾ "sections": {
+      "plan": [],
+    ▾ "note": [
+      ▾ {
+          "id": "entry_1"
+        },
+      ▾ {
+          "id": "entry_2"
+        }
+      ]
+    }
+  }"
+`;
+
+exports[`JsonView > scrolls with the mouse wheel and keeps the cursor visible 1`] = `
+"click a key to build a jq filter · ↑↓ move · ←→ f…
+▾ {
+    "id": "workpad_01",
+    "environment": null,
+    "count": 2,"
+`;
+
+exports[`JsonView > scrolls with the mouse wheel and keeps the cursor visible 2`] = `
+"click a key to build a jq filter · ↑↓ move · ←→ f…
+    "count": 2,
+    "ok": true,
+  ▾ "sections": {
+      "plan": [],"
+`;
+
+exports[`JsonView > truncates long lines with an ellipsis 1`] = `
+"click a key to buil…
+▾ {
+    "long": "xxxxxx…
+  }"
+`;

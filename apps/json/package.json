@@ -1,0 +1,49 @@
+{
+  "name": "@teaui/json",
+  "description": "Explore JSON in the terminal as a collapsible tree, and build jq filters by clicking keys",
+  "author": "Colin T.A. Gray <colinta@colinta.com>",
+  "version": "1.29.26",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/colinta/teaui"
+  },
+  "homepage": "https://github.com/colinta/teaui",
+  "main": ".dist/index.js",
+  "types": ".dist/index.d.ts",
+  "bin": {
+    "teason": ".dist/bin.js"
+  },
+  "files": [
+    ".dist/"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm build",
+    "clean": "rm -rf .dist/",
+    "_build": "pnpm clean && pnpm tsc && chmod +x .dist/bin.js",
+    "build": "node ../../shared/check.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "json",
+    "jq",
+    "tui",
+    "terminal"
+  ],
+  "engines": {
+    "node": ">= 18.12.0"
+  },
+  "dependencies": {
+    "@teaui/core": "workspace:*",
+    "@teaui/term": "workspace:*"
+  },
+  "devDependencies": {
+    "@teaui/shared": "workspace:*",
+    "vitest": "4.1.11"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
