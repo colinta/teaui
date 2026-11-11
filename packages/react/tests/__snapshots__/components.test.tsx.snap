@@ -1,5 +1,47 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`component wrappers > complex containers > Grid passes columns to the core Grid 1`] = `
+"┌───────┬──────────┐
+│ short │ a much l │
+└───────┴──────────┘"
+`;
+
+exports[`component wrappers > complex containers > Grid renders Grid.Row children as cells > header 1`] = `
+"┏━━━━━━━━┳━━━━━┓
+┃ Name   ┃ Qty ┃
+┡━━━━━━━━╇━━━━━┩
+│ Apples │ 3   │
+└────────┴─────┘
+below"
+`;
+
+exports[`component wrappers > complex containers > Grid renders Grid.Row children as cells > no header 1`] = `
+"┌────────┬─────┐
+│ Name   │ Qty │
+├────────┼─────┤
+│ Apples │ 3   │
+└────────┴─────┘
+below"
+`;
+
+exports[`component wrappers > complex containers > Grid.Columns configures the columns of the Grid > column removed 1`] = `
+"┌───────┬─────┐
+│ short │ abc │
+└───────┴─────┘"
+`;
+
+exports[`component wrappers > complex containers > Grid.Columns configures the columns of the Grid > left aligned 1`] = `
+"┌───────┬──────────┐
+│ short │ abc      │
+└───────┴──────────┘"
+`;
+
+exports[`component wrappers > complex containers > Grid.Columns configures the columns of the Grid > right aligned 1`] = `
+"┌───────┬──────────┐
+│ short │      abc │
+└───────┴──────────┘"
+`;
+
 exports[`component wrappers > complex containers > ScrollableList scrolls past the initially visible rows 1`] = `
 "Item 1     █
 Item 2

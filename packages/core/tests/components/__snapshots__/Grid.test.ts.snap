@@ -1,0 +1,196 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Grid > accepts Grid.Row children 1`] = `
+"┏━━━┳━━━┓
+┃ x ┃ y ┃
+┡━━━╇━━━┩
+│ 1 │ 2 │
+└───┴───┘"
+`;
+
+exports[`Grid > columns > align positions cells within the column 1`] = `
+"┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ wide cell one ┃ wide cell two ┃ wide cell three ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ a             │       b       │               c │
+├───────────────┼───────────────┼─────────────────┤
+│ dd            │      ee       │              ff │
+└───────────────┴───────────────┴─────────────────┘"
+`;
+
+exports[`Grid > columns > align works with fixed and fill widths 1`] = `
+"┌──────────┬───────────┐
+│      abc │     x     │
+├──────────┼───────────┤
+│ truncate │    yy     │
+└──────────┴───────────┘"
+`;
+
+exports[`Grid > columns > width: fill shares extra space, remainder to the leftmost > even 1`] = `
+"┌───────┬───┬───────┐
+│ a     │ b │ c     │
+└───────┴───┴───────┘"
+`;
+
+exports[`Grid > columns > width: fill shares extra space, remainder to the leftmost > remainder 1`] = `
+"┌────────┬───┬───────┐
+│ a      │ b │ c     │
+└────────┴───┴───────┘"
+`;
+
+exports[`Grid > columns > width: fill takes the extra space 1`] = `
+"┏━━━┳━━━━━━━━━━┳━━━┓
+┃ a ┃ bb       ┃ c ┃
+┡━━━╇━━━━━━━━━━╇━━━┩
+│ d │ e        │ f │
+└───┴──────────┴───┘"
+`;
+
+exports[`Grid > columns > width: number is a fixed width that truncates cells 1`] = `
+"┌───────┬────────┬──────┐
+│ short │ a much │ last │
+├───────┼────────┼──────┤
+│ x     │ y      │ z    │
+└───────┴────────┴──────┘"
+`;
+
+exports[`Grid > columns > width: shrink only shrinks those columns > fixed overflow 1`] = `
+"┌───────┬──┬────────────┐
+│ short │  │ mid column │
+└───────┴──┴────────────┘"
+`;
+
+exports[`Grid > columns > width: shrink only shrinks those columns 1`] = `
+"┌───────┬─────────────────┬────────────┐
+│ short │ a much longer c │ mid column │
+└───────┴─────────────────┴────────────┘"
+`;
+
+exports[`Grid > columns > width: shrink shares space, widest columns first 1`] = `
+"┌───────┬──────────┬─────────┐
+│ short │ a much l │ mid col │
+└───────┴──────────┴─────────┘"
+`;
+
+exports[`Grid > does not shrink columns by default; the grid is clipped 1`] = `
+"┌───────┬─────────────────────
+│ short │ a much longer column
+└───────┴─────────────────────"
+`;
+
+exports[`Grid > fills in missing cells of short rows, empty rows are one line tall 1`] = `
+"┏━━━┳━━━┳━━━┓
+┃ a ┃ b ┃ c ┃
+┡━━━╇━━━╇━━━┩
+│ d │   │   │
+├───┼───┼───┤
+│   │   │   │
+└───┴───┴───┘"
+`;
+
+exports[`Grid > hidden cells keep their column slot, hidden rows disappear > hidden cell 1`] = `
+"┌───┬───┬───┐
+│ a │ b │ c │
+├───┼───┼───┤
+│   │ d │ e │
+├───┼───┼───┤
+│ f │ g │ h │
+└───┴───┴───┘"
+`;
+
+exports[`Grid > hidden cells keep their column slot, hidden rows disappear > hidden row 1`] = `
+"┌───┬───┬───┐
+│ a │ b │ c │
+├───┼───┼───┤
+│ f │ g │ h │
+└───┴───┴───┘"
+`;
+
+exports[`Grid > renders a header as the first row 1`] = `
+"┏━━━━━━━━┳━━━━━┓
+┃ Name   ┃ Qty ┃
+┡━━━━━━━━╇━━━━━┩
+│ Apples │ 3   │
+├────────┼─────┤
+│ Pears  │ 12  │
+└────────┴─────┘"
+`;
+
+exports[`Grid > renders a header as the last row 1`] = `
+"┌────────┬───┐
+│ Apples │ 3 │
+┢━━━━━━━━╈━━━┪
+┃ Total  ┃ 3 ┃
+┗━━━━━━━━┻━━━┛"
+`;
+
+exports[`Grid > renders a single header row 1`] = `
+"┏━━━━━┳━━━━━┓
+┃ one ┃ two ┃
+┗━━━━━┻━━━━━┛"
+`;
+
+exports[`Grid > renders a single row 1`] = `
+"┌─────┬─────┐
+│ one │ two │
+└─────┴─────┘"
+`;
+
+exports[`Grid > renders headers in the middle and adjacent to each other 1`] = `
+"┌────┬────┐
+│ a  │ b  │
+┢━━━━╈━━━━┪
+┃ H1 ┃ H1 ┃
+┣━━━━╋━━━━┫
+┃ H2 ┃ H2 ┃
+┡━━━━╇━━━━┩
+│ c  │ d  │
+└────┴────┘"
+`;
+
+exports[`Grid > renders non-row children below the grid 1`] = `
+"┌───┬───┐
+│ a │ b │
+└───┴───┘
+below
+also below"
+`;
+
+exports[`Grid > renders plain rows with thin lines 1`] = `
+"┌──────┬────┬─────┐
+│ a    │ bb │ ccc │
+├──────┼────┼─────┤
+│ dddd │ e  │ f   │
+└──────┴────┴─────┘"
+`;
+
+exports[`Grid > sizes rows to their tallest cell 1`] = `
+"┌─────┬───────┐
+│ one │ two   │
+│     │ lines │
+└─────┴───────┘"
+`;
+
+exports[`Grid > supports cellPadding > padding 0 1`] = `
+"┏━┳━┓
+┃a┃b┃
+┡━╇━┩
+│c│d│
+└─┴─┘"
+`;
+
+exports[`Grid > supports cellPadding > padding 2 1`] = `
+"┏━━━━━┳━━━━━┓
+┃  a  ┃  b  ┃
+┡━━━━━╇━━━━━┩
+│  c  │  d  │
+└─────┴─────┘"
+`;
+
+exports[`Grid > updates row type and removes rows > first row header 1`] = `
+"┏━━━┳━━━┓
+┃ a ┃ b ┃
+┡━━━╇━━━┩
+│ c │ d │
+└───┴───┘"
+`;

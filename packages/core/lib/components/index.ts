@@ -48,6 +48,13 @@ export * from './Header.js'
 export {Input, type Props as InputProps} from './Input.js'
 export {Label, type Props as LabelProps} from './Label.js'
 export * from './Geometry.js'
+export {
+  Grid,
+  type GridAlign,
+  type GridColumn,
+  type GridDimension,
+  type GridRowType,
+} from './Grid.js'
 export * from './Legend.js'
 export * from './AutoLegend.js'
 export * from './Log.js'

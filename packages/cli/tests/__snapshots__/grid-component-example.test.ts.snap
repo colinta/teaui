@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`grid CLI component example > core displays and captures the exact deterministic executable sample 1`] = `
+"┏━━━━━━━━━━┳━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Fruit    ┃ Qty ┃ Note            ┃
+┡━━━━━━━━━━╇━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ Apples   │   3 │ fresh           │
+├──────────┼─────┼─────────────────┤
+│ Bananas  │  12 │ ripe            │
+├──────────┼─────┼─────────────────┤
+│ Cherries │  40 │                 │
+┢━━━━━━━━━━╈━━━━━╈━━━━━━━━━━━━━━━━━┪
+┃ Total    ┃  55 ┃                 ┃
+┗━━━━━━━━━━┻━━━━━┻━━━━━━━━━━━━━━━━━┛
+Cherries are out of stock.          "
+`;
+
+exports[`grid CLI component example > matches public defaults 1`] = `
+"┌───┐
+│ a │
+┢━━━┪
+┃ b ┃
+┗━━━┛"
+`;
+
+exports[`grid CLI component example > react displays and captures the exact deterministic executable sample 1`] = `
+"┏━━━━━━━━━━┳━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Fruit    ┃ Qty ┃ Note            ┃
+┡━━━━━━━━━━╇━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ Apples   │   3 │ fresh           │
+├──────────┼─────┼─────────────────┤
+│ Bananas  │  12 │ ripe            │
+├──────────┼─────┼─────────────────┤
+│ Cherries │  40 │                 │
+┢━━━━━━━━━━╈━━━━━╈━━━━━━━━━━━━━━━━━┪
+┃ Total    ┃  55 ┃                 ┃
+┗━━━━━━━━━━┻━━━━━┻━━━━━━━━━━━━━━━━━┛
+Cherries are out of stock.          "
+`;

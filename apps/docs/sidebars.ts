@@ -53,6 +53,7 @@ const sidebars: SidebarsConfig = {
           collapsed: false,
           items: [
             'components/table',
+            'components/grid',
             'components/accordion',
             'components/collapsible',
             'components/collapsible-text',

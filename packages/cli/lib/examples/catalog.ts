@@ -28,6 +28,7 @@ export const COMPONENTS: readonly ComponentDefinition[] = [
   component('font-style'),
   component('form'),
   component('geometry'),
+  component('grid'),
   component('header'),
   component('hotkey'),
   component('image'),

@@ -17,6 +17,7 @@ import {
   Stack,
   Scrollable,
   Accordion,
+  Grid,
   Tabs,
   Toggle,
   Palette,
@@ -370,6 +371,91 @@ describe('component wrappers', () => {
       )
       await flush()
       expect(root.children[0]).toBeInstanceOf(Accordion)
+    })
+
+    it('Grid renders Grid.Row children as cells', async () => {
+      let setHeader: (header: boolean) => void = () => {}
+      function App() {
+        const [header, _setHeader] = React.useState(true)
+        setHeader = _setHeader
+        return (
+          <Components.Grid>
+            <Components.Grid.Row type={header ? 'header' : 'row'}>
+              <Components.Text>Name</Components.Text>
+              <Components.Text>Qty</Components.Text>
+            </Components.Grid.Row>
+            <Components.Grid.Row>
+              <Components.Text>Apples</Components.Text>
+              <Components.Text>3</Components.Text>
+            </Components.Grid.Row>
+            <Components.Text>below</Components.Text>
+          </Components.Grid>
+        )
+      }
+      const {root} = renderToRoot(<App />)
+      await flush()
+      const grid = root.children[0]
+      expect(grid).toBeInstanceOf(Grid)
+      expect((grid as Grid).rows.map(row => row.type)).toEqual([
+        'header',
+        'row',
+      ])
+      const t = testRender(root, {width: 16, height: 6})
+      expect(t.terminal.textContent()).toMatchSnapshot('header')
+
+      setHeader(false)
+      await flush()
+      t.render()
+      expect((grid as Grid).rows[0].type).toBe('row')
+      expect(t.terminal.textContent()).toMatchSnapshot('no header')
+    })
+
+    it('Grid.Columns configures the columns of the Grid', async () => {
+      let setColumns: (columns: number) => void = () => {}
+      let setAlign: (align: 'left' | 'right') => void = () => {}
+      function App() {
+        const [columns, _setColumns] = React.useState(2)
+        const [align, _setAlign] = React.useState<'left' | 'right'>('right')
+        setColumns = _setColumns
+        setAlign = _setAlign
+        return (
+          <Components.Grid>
+            <Components.Grid.Columns>
+              <Components.Grid.Column width="natural" />
+              {columns >= 2 ? (
+                <Components.Grid.Column width={8} align={align} />
+              ) : null}
+            </Components.Grid.Columns>
+            <Components.Grid.Row>
+              <Components.Text>short</Components.Text>
+              <Components.Text>abc</Components.Text>
+            </Components.Grid.Row>
+          </Components.Grid>
+        )
+      }
+      const {root} = renderToRoot(<App />)
+      await flush()
+      const grid = root.children[0] as Grid
+      expect(grid.columns).toEqual([
+        {width: 'natural'},
+        {width: 8, align: 'right'},
+      ])
+      // columns, and their parent, are not rows or visible content
+      expect(grid.rows).toHaveLength(1)
+      const t = testRender(root, {width: 22, height: 3})
+      expect(t.terminal.textContent()).toMatchSnapshot('right aligned')
+
+      setAlign('left')
+      await flush()
+      t.render()
+      expect(grid.columns[1]).toEqual({width: 8, align: 'left'})
+      expect(t.terminal.textContent()).toMatchSnapshot('left aligned')
+
+      setColumns(1)
+      await flush()
+      t.render()
+      expect(grid.columns).toEqual([{width: 'natural'}, {}])
+      expect(t.terminal.textContent()).toMatchSnapshot('column removed')
     })
 
     it('Tabs renders with children', async () => {

@@ -43,6 +43,7 @@ import type {
   FormSubmitButton as WrFormSubmitButton,
   Modal as WrModal,
   Geometry as WrGeometry,
+  Grid as WrGrid,
   Header as WrHeader,
   HotKey as WrHotKey,
   Keyboard as WrKeyboard,
@@ -74,10 +75,15 @@ import type {
   WindowTitleBar as WrWindowTitleBar,
   ZStack as WrZStack,
   Column,
+  GridColumn,
   SortDirection,
   ViewProps,
 } from '@teaui/core'
 import {TextProvider, TextStyle} from './components/TextReact.js'
+import type {
+  GridColumnElement,
+  GridColumnsElement,
+} from './components/GridReact.js'
 
 type Children = 'children' | 'child'
 
@@ -230,6 +236,10 @@ export type WindowTitleBarProps = Simplify<
 export type DrawerProps = Simplify<
   TUIContainer<typeof WrDrawer, 'content' | 'drawer' | 'children'>
 >
+export type GridProps = Simplify<TUIContainer<typeof WrGrid>>
+export type GridRowProps = Simplify<TUIContainer<typeof WrGrid.Row>>
+export type GridColumnsProps = {children?: React.ReactNode}
+export type GridColumnProps = Simplify<GridColumn>
 export type PageProps = Simplify<TUIContainer<typeof WrPage>>
 export type PageSectionProps = Simplify<TUIContainer<typeof WrPage.Section>>
 export type TabsProps = Simplify<TUIContainer<typeof WrTabs>>
@@ -325,6 +335,10 @@ declare module 'react' {
       'tui-window': WithRef<Omit<WindowProps, 'titleBar'>, WrWindow>
       'tui-window-title-bar': WithRef<WindowTitleBarProps, WrWindowTitleBar>
 
+      'tui-grid': WithRef<GridProps, WrGrid>
+      'tui-grid-row': WithRef<GridRowProps, InstanceType<typeof WrGrid.Row>>
+      'tui-grid-columns': WithRef<GridColumnsProps, GridColumnsElement>
+      'tui-grid-column': WithRef<GridColumnProps, GridColumnElement>
       'tui-page': WithRef<PageProps, WrPage>
       'tui-page-section': WithRef<
         PageSectionProps,
@@ -1472,6 +1486,59 @@ Accordion.Section = forwardRef<
     </tui-accordion-section>
   )
 })
+
+interface Grid {
+  (reactProps: GridProps): JSX.Element
+  Row: React.ForwardRefExoticComponent<
+    GridRowProps & React.RefAttributes<InstanceType<typeof WrGrid.Row>>
+  >
+  Columns: React.ForwardRefExoticComponent<
+    GridColumnsProps & React.RefAttributes<GridColumnsElement>
+  >
+  Column: React.ForwardRefExoticComponent<
+    GridColumnProps & React.RefAttributes<GridColumnElement>
+  >
+}
+/**
+ * Spreadsheet-like grid with lines between cells. Use `<Grid.Row>` children;
+ * each child of a row is one cell. Other children render below the grid.
+ *
+ * Optionally configure the columns (by position) with `<Grid.Columns>`:
+ *
+ *     <Grid.Columns>
+ *       <Grid.Column width="shrink" />
+ *       <Grid.Column align="right" width={8} />
+ *     </Grid.Columns>
+ */
+export const Grid: Grid = forwardRef<WrGrid, GridProps>(function Grid(
+  {children, ...props},
+  ref,
+): JSX.Element {
+  return (
+    <tui-grid ref={ref} {...props}>
+      {children}
+    </tui-grid>
+  )
+}) as unknown as Grid
+Grid.Columns = forwardRef<GridColumnsElement, GridColumnsProps>(
+  function GridColumns({children}, ref) {
+    return <tui-grid-columns ref={ref}>{children}</tui-grid-columns>
+  },
+)
+Grid.Column = forwardRef<GridColumnElement, GridColumnProps>(
+  function GridColumn(props, ref) {
+    return <tui-grid-column ref={ref} {...props} />
+  },
+)
+Grid.Row = forwardRef<InstanceType<typeof WrGrid.Row>, GridRowProps>(
+  function GridRow({children, ...props}, ref) {
+    return (
+      <tui-grid-row ref={ref} {...props}>
+        {children}
+      </tui-grid-row>
+    )
+  },
+)
 
 interface Page {
   (reactProps: PageProps): JSX.Element

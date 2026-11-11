@@ -34,6 +34,7 @@ import {
   Form,
   FormSubmitButton,
   Geometry,
+  Grid,
   Header,
   H1,
   HotKey,
@@ -88,6 +89,7 @@ import {
   TextProvider,
   TextStyle,
 } from './components/TextReact.js'
+import {GridColumnElement, GridColumnsElement} from './components/GridReact.js'
 
 import {isSame} from './isSame.js'
 import type {BarChartProps, LineChartProps, LogProps} from './components.js'
@@ -369,6 +371,18 @@ function createInstance(type: string, props: Props): any {
     case 'tabs-section':
     case 'tui-tabs-section':
       return new Tabs.Section(props as any)
+    case 'grid':
+    case 'tui-grid':
+      return new Grid(props as any)
+    case 'grid-row':
+    case 'tui-grid-row':
+      return new Grid.Row(props as any)
+    case 'grid-columns':
+    case 'tui-grid-columns':
+      return new GridColumnsElement()
+    case 'grid-column':
+    case 'tui-grid-column':
+      return new GridColumnElement(props as any)
     case 'page':
     case 'tui-page':
       return new Page(props as any)

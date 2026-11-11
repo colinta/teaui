@@ -1,0 +1,97 @@
+---
+title: Grid
+---
+
+import Example from '@site/src/components/Example'
+
+# Grid
+
+Spreadsheet-like layout: rows of cells with lines drawn between every cell.
+Header rows are surrounded by thick lines. Where a header meets a regular row,
+the junctions mix thick and thin lines.
+
+<Example name="grid" title="Grid" />
+
+Columns are as wide as their widest cell, and rows are as tall as their tallest
+cell. Rows with fewer cells than the widest row get empty trailing cells. A grid
+wider than the space it is given is clipped, unless a column is told to `shrink`.
+
+Hidden cells (`isVisible={false}`) keep their column slot but draw nothing. Hidden
+rows are removed along with their lines.
+
+Children that aren't `Grid.Row`s are drawn below the grid. This is supported,
+but isn't the intended use.
+
+## Props
+
+### Grid
+
+| Prop          | Type         | Default | Description                                      |
+| ------------- | ------------ | ------- | ------------------------------------------------ |
+| `cellPadding` | `number`     | `1`     | Spaces on the left and right of every cell       |
+| `children`    | `Grid.Row[]` | —       | Rows; other children are rendered below the grid |
+
+### Grid.Columns / Grid.Column
+
+Optional. The Nth `<Grid.Column>` configures the Nth column, so declare them in
+order (use an empty `<Grid.Column />` to skip a column).
+
+```tsx
+<Grid>
+  <Grid.Columns>
+    <Grid.Column width="shrink" />
+    <Grid.Column align="right" width={8} />
+  </Grid.Columns>
+  <Grid.Row>…</Grid.Row>
+</Grid>
+```
+
+| Prop    | Type                            | Default     | Description                    |
+| ------- | ------------------------------- | ----------- | ------------------------------ |
+| `width` | `GridDimension`                 | `'natural'` | How wide the column is         |
+| `align` | `'left' \| 'center' \| 'right'` | `'left'`    | Aligns cells within the column |
+
+```ts
+type GridDimension = 'natural' | 'shrink' | 'fill' | number
+```
+
+- `'natural'` — as wide as the widest cell.
+- `number` — a fixed width in cells. Wider cells are truncated.
+- `'shrink'` — natural width, but the column gives up width (truncating its
+  cells) when the grid is wider than the space it is given. The widest shrinking
+  columns give up space first, and all other columns keep their width.
+- `'fill'` — natural width, plus a share of any extra space. The grid takes all
+  of the width available to it. Several `'fill'` columns split the extra space.
+
+### Grid.Row
+
+| Prop       | Type                | Default | Description                 |
+| ---------- | ------------------- | ------- | --------------------------- |
+| `type`     | `'row' \| 'header'` | `'row'` | Header rows use thick lines |
+| `children` | `ReactNode`         | —       | One element per cell        |
+
+Each child of a `Grid.Row` is one cell. Adjacent bare strings are merged into a
+single cell, so wrap each cell in an element (e.g. `<Text>`).
+
+## Core API
+
+```ts
+const grid = new Grid()
+grid.addRow([new Text('Name'), new Text('Qty')], 'header')
+const row = grid.addRow([new Text('Apples'), new Text('3')])
+
+grid.setColumn(1, {align: 'right'}) // options for column 1 (replaces existing options)
+grid.setColumn(2, {width: 'fill'})
+
+row.type = 'header' // change a row's line weight
+grid.removeRow(row) // or grid.removeRow(index)
+grid.rows // Grid.Row[]
+```
+
+- `grid.addRow(cells: View[], type?: 'row' | 'header'): Grid.Row`
+- `grid.setColumn(index: number, options: GridColumn)` — sets the `width` and
+  `align` of a column, replacing its existing options. `setColumn(index, {})`
+  restores the defaults.
+- `grid.columns` — the options that have been set, by column index.
+- `grid.removeRow(row: Grid.Row | number)`
+- `grid.add(new Grid.Row({type: 'header', children: […]}))` also works.

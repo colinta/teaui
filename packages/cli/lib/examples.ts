@@ -26,6 +26,7 @@ import {dropdownExample} from './examples/samples/dropdown.js'
 import {fontStyleExample} from './examples/samples/font-style.js'
 import {formExample} from './examples/samples/form.js'
 import {geometryExample} from './examples/samples/geometry.js'
+import {gridExample} from './examples/samples/grid.js'
 import {headerExample} from './examples/samples/header.js'
 import {hotkeyExample} from './examples/samples/hotkey.js'
 import {imageExample} from './examples/samples/image.js'
@@ -103,6 +104,7 @@ export const EXAMPLES: readonly ComponentExample<Availability>[] = [
   fontStyleExample,
   formExample,
   geometryExample,
+  gridExample,
   headerExample,
   hotkeyExample,
   imageExample,
