@@ -3,6 +3,7 @@ import {
   ansiLocations,
   formatTabs,
   charWidth,
+  hasUncertainWidth,
   isAnnoyingWidth,
   lineWidth,
   printableChars,
@@ -68,11 +69,21 @@ describe('unicode', () => {
     })
   })
 
-  describe('isAnnoyingWidth', () => {
-    it('detects TeaUI glyphs with terminal-dependent width', () => {
-      expect(isAnnoyingWidth('⬜︎')).toBe(true)
-      expect(isAnnoyingWidth('⬛︎')).toBe(true)
-      expect(isAnnoyingWidth('X')).toBe(false)
+  describe('hasUncertainWidth', () => {
+    it.each(['⬜︎', '⬛︎', '🥧', '🛠️', '👨‍👩‍👧‍👦', '🇨🇦', '▪️'])(
+      'detects terminal-dependent cursor advance for %s',
+      char => {
+        expect(hasUncertainWidth(char)).toBe(true)
+      },
+    )
+    it.each(['', 'X', ' ', '界', 'é', RED])(
+      'does not classify %j as uncertain',
+      char => {
+        expect(hasUncertainWidth(char)).toBe(false)
+      },
+    )
+    it('preserves the deprecated public alias', () => {
+      expect(isAnnoyingWidth).toBe(hasUncertainWidth)
     })
   })
 

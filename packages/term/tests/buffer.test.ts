@@ -81,15 +81,47 @@ describe('ScreenBuffer', () => {
       expect(out).toBe(`${SYNC_START}${moveTo(1, 0)}XY${SYNC_END}`)
     })
 
-    it('realigns the cursor after writing annoying-width characters', () => {
-      const buf = new ScreenBuffer(3, 1)
-      buf.write('⬜︎X', '')
-      const out = flush(buf)
+    it.each(['⬜︎', '⬛︎', '🥧', '🛠️', '👨‍👩‍👧‍👦', '🇨🇦'])(
+      'pre-clears and realigns terminal-dependent glyph %s',
+      char => {
+        const buf = new ScreenBuffer(3, 1)
+        buf.write(char + 'X', '')
+        const out = flush(buf)
 
-      expect(out).toBe(
-        `${SYNC_START}${moveTo(0, 0)}⬜︎${moveTo(2, 0)}X${SYNC_END}`,
+        expect(out).toBe(
+          `${SYNC_START}${moveTo(0, 0)}${moveTo(1, 0)} ${moveTo(0, 0)}${char}${moveTo(2, 0)}X${SYNC_END}`,
+        )
+        expect(buf.cursorX).toBe(3)
+      },
+    )
+
+    it('pre-clears existing text with the new style on a partial redraw', () => {
+      const buf = new ScreenBuffer(3, 1)
+      buf.write('eeX', '')
+      flush(buf)
+      const pen = `${CSI}1;31;44m`
+      buf.moveTo(0, 0)
+      buf.write('🛠️', pen)
+      expect(flush(buf)).toBe(
+        `${SYNC_START}${moveTo(0, 0)}${pen}${moveTo(1, 0)} ${moveTo(0, 0)}🛠️${moveTo(2, 0)}${RESET}${SYNC_END}`,
       )
-      expect(buf.cursorX).toBe(3)
+      expect(flush(buf)).toBe('')
+    })
+
+    it('pre-clears the rightmost cell without moving beyond the edge', () => {
+      const buf = new ScreenBuffer(2, 1)
+      buf.write('🥧', '')
+      expect(flush(buf)).toBe(
+        `${SYNC_START}${moveTo(0, 0)}${moveTo(1, 0)} ${moveTo(0, 0)}🥧${SYNC_END}`,
+      )
+    })
+
+    it('does not pre-clear the next cell for a single-cell emoji', () => {
+      const buf = new ScreenBuffer(2, 1)
+      buf.write('▪️X', '')
+      expect(flush(buf)).toBe(
+        `${SYNC_START}${moveTo(0, 0)}▪️${moveTo(1, 0)}X${SYNC_END}`,
+      )
     })
 
     it('inserts moveTo between non-consecutive dirty cells', () => {

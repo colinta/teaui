@@ -609,13 +609,20 @@ export function removeAnsi(input: string) {
   return input.replaceAll(ansiRegex(), '')
 }
 
-/**
- * Not all terminals treat characters the same way. I only care about TeaUI
- * characters here.
- */
-export function isAnnoyingWidth(input: string) {
-  return input === WIDE_WHITE_SQUARE || input === WIDE_BLACK_SQUARE
+const UNCERTAIN_WIDTH_REGEX =
+  /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u
+
+/** Glyphs whose cursor advance can differ across terminal emulators. */
+export function hasUncertainWidth(input: string): boolean {
+  // Avoid the Unicode regexp on the common ASCII path.
+  if (input.length === 1 && input.charCodeAt(0) < 0x80) {
+    return false
+  }
+  return UNCERTAIN_WIDTH_REGEX.test(input)
 }
+
+/** @deprecated Use hasUncertainWidth instead. */
+export const isAnnoyingWidth = hasUncertainWidth
 
 // --- Combining character table ---
 

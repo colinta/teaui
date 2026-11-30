@@ -131,6 +131,7 @@ export {
   words,
   ansiLocations,
   removeAnsi,
+  hasUncertainWidth,
   isAnnoyingWidth,
   getLocale,
   setLocale,

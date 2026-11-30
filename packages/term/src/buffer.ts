@@ -1,6 +1,6 @@
 import {cursorTo, resetAll} from './ansi.js'
 import {syncStart, syncEnd} from './modern.js'
-import {charWidth, isAnnoyingWidth, printableChars} from './unicode.js'
+import {charWidth, hasUncertainWidth, printableChars} from './unicode.js'
 
 export interface Cell {
   char: string
@@ -142,8 +142,13 @@ export class ScreenBuffer {
           currentStyle = b.style
         }
 
+        const uncertainWidth = hasUncertainWidth(b.char)
+        // Clear the trailing cell before a narrow-rendered emoji can cover it.
+        if (uncertainWidth && b.width === 2 && x + 1 < this.width) {
+          parts.push(cursorTo(x + 1, y), EMPTY_CHAR, cursorTo(x, y))
+        }
         parts.push(b.char)
-        if (isAnnoyingWidth(b.char) && x + b.width < this.width) {
+        if (uncertainWidth && x + b.width < this.width) {
           parts.push(cursorTo(x + b.width, y))
         }
 

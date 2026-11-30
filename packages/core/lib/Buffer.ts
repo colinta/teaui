@@ -369,11 +369,16 @@ export class Buffer implements Terminal {
           terminal.write(style.toSGR(prevStyle))
           prevStyle = style
         }
+        const uncertainWidth = unicode.hasUncertainWidth(char)
+        // Some terminals advance only one cell for a visually double-wide emoji.
+        // Clear old text under its trailing cell with the current pen FIRST.
+        if (uncertainWidth && chrInfo.width === 2 && x + 1 < this.size.width) {
+          terminal.move(x + 1, y)
+          terminal.write(' ')
+          terminal.move(x, y)
+        }
         terminal.write(char)
-        if (
-          unicode.isAnnoyingWidth(char) &&
-          x + chrInfo.width < this.size.width
-        ) {
+        if (uncertainWidth && x + chrInfo.width < this.size.width) {
           terminal.move(x + chrInfo.width, y)
         }
         prevLine.set(x, chrInfo)
