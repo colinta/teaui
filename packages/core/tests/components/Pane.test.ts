@@ -67,6 +67,39 @@ describe('Pane', () => {
   })
 
   describe('collapsible drag-to-collapse', () => {
+    it.each([-1, 1])('resizes by %i column without collapsing', dx => {
+      const {pane} = createPane({collapsible: true})
+      const t = testRender(pane, {width: 40, height: 3})
+      const sepX = findSeparatorX(t, 40)
+
+      t.sendMouse('mouse.button.down', {x: sepX, y: 1})
+      t.sendMouse('mouse.button.down', {x: sepX + dx, y: 1})
+      t.sendMouse('mouse.button.up', {x: sepX + dx, y: 1})
+
+      expect(findSeparatorX(t, 40)).toBe(sepX + dx)
+      expect(t.terminal.textContent()).not.toContain('║')
+      expect(t.terminal.textContent()).toMatchSnapshot()
+    })
+
+    it('does not collapse when a drag returns to its starting column', () => {
+      const {pane} = createPane({collapsible: true})
+      const t = testRender(pane, {width: 40, height: 3})
+      const sepX = findSeparatorX(t, 40)
+      const initialContent = t.terminal.textContent()
+
+      t.sendMouse('mouse.button.down', {x: sepX, y: 1})
+      t.sendMouse('mouse.button.down', {x: sepX + 1, y: 1})
+      t.sendMouse('mouse.button.down', {x: sepX, y: 1})
+      t.sendMouse('mouse.button.up', {x: sepX, y: 1})
+
+      expect(t.terminal.textContent()).toBe(initialContent)
+
+      // A subsequent stationary click should still toggle collapse.
+      t.sendMouse('mouse.button.down', {x: sepX, y: 1})
+      t.sendMouse('mouse.button.up', {x: sepX, y: 1})
+      expect(t.terminal.textContent()).toContain('║')
+    })
+
     it('shows ← arrows when dragged into collapse zone', () => {
       const {pane} = createPane({collapsible: true})
       const t = testRender(pane, {width: 40, height: 5})

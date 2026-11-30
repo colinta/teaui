@@ -14,6 +14,18 @@ exports[`Pane > basic layout > renders with border 1`] = `
 ╰─────┸──────────────────────╯"
 `;
 
+exports[`Pane > collapsible drag-to-collapse > resizes by -1 column without collapsing 1`] = `
+"LEFT┃RIGHT
+    ┃
+    ┃"
+`;
+
+exports[`Pane > collapsible drag-to-collapse > resizes by 1 column without collapsing 1`] = `
+"LEFT  ┃RIGHT
+      ┃
+      ┃"
+`;
+
 exports[`Pane > multiple browser panes > renders three panes with two separators 1`] = `
 "A    ┃B    ┃DETAIL
      ┃     ┃

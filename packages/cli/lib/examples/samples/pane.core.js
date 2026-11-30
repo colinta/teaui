@@ -1,5 +1,6 @@
 import {Pane, Screen, Stack, Text} from '@teaui/core'
 
+// Even a 1-column separator drag resizes; click without moving to toggle collapse.
 const examples = Stack.down({
   width: 44,
   height: 8,

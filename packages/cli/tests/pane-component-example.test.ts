@@ -41,7 +41,8 @@ describe('pane CLI component example', () => {
       expect(collapsible.type).toBe('boolean')
       for (const text of [
         'Defaults to true',
-        'click a separator',
+        'click a separator without horizontal movement',
+        '1-column drag resizes',
         '3 columns or fewer',
         'collapse on release',
         '4-column drag minimum',
@@ -107,6 +108,7 @@ describe('pane CLI component example', () => {
       const source = readFileSync(moduleUrl, 'utf8').trimEnd()
       expect(paneExample.source[framework]()).toBe(source)
       expect(source).toContain(`from '@teaui/${framework}'`)
+      expect(source).toContain('1-column separator drag resizes')
       expect(source).not.toMatch(
         /captureExample|HeadlessProgram|tui-|setTimeout|setInterval|Math\.random|Date\./,
       )

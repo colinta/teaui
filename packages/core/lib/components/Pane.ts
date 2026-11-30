@@ -52,6 +52,7 @@ export class Pane extends Container {
   #dragSeparator: number = -1
   #dragStartX: number = 0
   #dragStartWidth: number = 0
+  #dragMoved: boolean = false
 
   // Hover state
   #hoverSeparator: number = -1
@@ -200,6 +201,7 @@ export class Pane extends Container {
     if (this.#dragSeparator >= 0) {
       if (this.#isDragGesture(event)) {
         const dx = x - this.#dragStartX
+        this.#dragMoved ||= dx !== 0
         const maxWidth = Math.floor(this.#lastAvailableWidth / 2)
         const pane = this.#browserPanes[this.#dragSeparator]
         if (!pane.collapsed) {
@@ -226,7 +228,7 @@ export class Pane extends Container {
           // Released in collapse zone — collapse and restore width
           pane.collapsed = true
           pane.width = this.#dragStartWidth
-        } else if (dx <= 1) {
+        } else if (!this.#dragMoved && dx === 0) {
           // Click without drag — toggle collapse (only if collapsible)
           if (this.#collapsible) {
             pane.collapsed = !pane.collapsed
@@ -251,6 +253,7 @@ export class Pane extends Container {
       this.#dragSeparator = separatorIndex
       this.#dragStartX = x
       this.#dragStartWidth = this.#browserPanes[separatorIndex].width
+      this.#dragMoved = false
     }
   }
 

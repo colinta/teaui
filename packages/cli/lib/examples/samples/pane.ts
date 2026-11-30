@@ -22,7 +22,7 @@ export const paneExample: ComponentExample = {
       name: 'collapsible',
       type: 'boolean',
       description:
-        'Defaults to true: click a separator to toggle its browser pane, or drag to 3 columns or fewer to collapse on release. False disables collapse and enforces a 4-column drag minimum',
+        'Defaults to true: click a separator without horizontal movement to toggle its browser pane. Even a 1-column drag resizes; drag to 3 columns or fewer to collapse on release. False disables collapse and enforces a 4-column drag minimum',
       availability: 'both',
     },
     {

@@ -1,6 +1,7 @@
 import React from 'react'
 import {Pane, Stack, Text, run} from '@teaui/react'
 
+// Even a 1-column separator drag resizes; click without moving to toggle collapse.
 await run(
   <Stack.down width={44} height={8}>
     <Pane border={true} collapsible={true} width={44} height={5}>
