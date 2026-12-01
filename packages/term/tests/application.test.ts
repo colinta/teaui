@@ -76,6 +76,9 @@ describe('application terminals', () => {
 
     terminal.moveTo(3, 2)
     expect(output.getOutput()).toBe(`${CSI}15;4H`)
+    output.clearOutput()
+    terminal.moveTo(5, 2, true)
+    expect(output.getOutput()).toBe(`${CSI}6G`)
 
     const exitApplication = vi
       .spyOn(terminal, 'exitApplication')
@@ -90,6 +93,18 @@ describe('application terminals', () => {
     expect(moveTo).toHaveBeenCalledWith(0, 0)
     expect(clearRows).toHaveBeenCalledWith(9)
     expect(stopInput).toHaveBeenCalledOnce()
+  })
+
+  it('positions a column without touching the saved origin when it is unknown', () => {
+    const output = makeOutput()
+    const terminal = new InlineTerminal({
+      stdout: output.stream as NodeJS.WriteStream,
+      stdin: makeInput(),
+      height: 3,
+    })
+    expect(terminal.region.originKnown).toBe(false)
+    terminal.moveTo(5, 1, true)
+    expect(output.getOutput()).toBe(`${CSI}6G`)
   })
 
   it('reclamps height and refreshes the origin after resize', async () => {

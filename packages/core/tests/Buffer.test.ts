@@ -58,8 +58,7 @@ describe('Buffer', () => {
 
       expect(terminal.ops).toEqual([
         'move:0,0',
-        'move:1,0',
-        'write: ',
+        'write:  ',
         'move:0,0',
         `write:${char}`,
         'move:2,0',
@@ -86,11 +85,9 @@ describe('Buffer', () => {
     expect(terminal.ops).toEqual([
       'move:0,0',
       `write:${pen.toSGR(Style.NONE)}`,
-      'move:1,0',
-      'write: ',
+      'write:  ',
       'move:0,0',
       'write:🛠️',
-      'move:2,0',
       'write:\x1b[0m',
       'flush',
     ])
@@ -104,8 +101,7 @@ describe('Buffer', () => {
     buffer.flush(terminal)
     expect(terminal.ops).toEqual([
       'move:0,0',
-      'move:1,0',
-      'write: ',
+      'write:  ',
       'move:0,0',
       'write:🥧',
       'flush',

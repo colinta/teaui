@@ -343,6 +343,7 @@ export class Buffer implements Terminal {
       }
 
       let didWrite = false
+      let uncertainCursor = false
       let dx = 1
       for (let x = 0; x < this.size.width; x += dx) {
         const chrInfo =
@@ -355,9 +356,10 @@ export class Buffer implements Terminal {
           continue
         }
 
-        if (!didWrite) {
+        if (!didWrite || uncertainCursor) {
           didWrite = true
-          terminal.move(x, y)
+          terminal.move(x, y, uncertainCursor)
+          uncertainCursor = false
         }
 
         let {char, style} = chrInfo
@@ -373,14 +375,13 @@ export class Buffer implements Terminal {
         // Some terminals advance only one cell for a visually double-wide emoji.
         // Clear old text under its trailing cell with the current pen FIRST.
         if (uncertainWidth && chrInfo.width === 2 && x + 1 < this.size.width) {
-          terminal.move(x + 1, y)
-          terminal.write(' ')
-          terminal.move(x, y)
+          terminal.write('  ')
+          terminal.move(x, y, true)
         }
         terminal.write(char)
-        if (uncertainWidth && x + chrInfo.width < this.size.width) {
-          terminal.move(x + chrInfo.width, y)
-        }
+        // Anchor before the next dirty glyph, not after this one. Skipped
+        // cells and end-of-row need no output, even if cursor advance differed.
+        uncertainCursor = uncertainWidth
         prevLine.set(x, chrInfo)
         if (chrInfo.width === 2) {
           prevLine.delete(x + 1)

@@ -7,9 +7,9 @@ visible glyph spans two cells. Both the core render buffer and the low-level
 terminal buffer now:
 
 1. Apply the current cell's style.
-2. Pre-clear the trailing cell of an uncertain-width, two-cell glyph.
+2. Pre-clear the two-cell footprint with two spaces, then return to its column.
 3. Draw the glyph at its allocated position.
-4. Re-anchor the cursor at the next calculated column.
+4. Re-anchor at the next dirty glyph's column only if more text is emitted.
 
 Pre-clearing must happen **before** the glyph: clearing afterward can erase its
 visual overhang. Bounds checks prevent writes outside the right edge. Unchanged
@@ -39,7 +39,7 @@ after; the baseline loader substitutes that commit's original core Buffer and
 Unicode predicate. Loader/transpilation work happens before timing begins.
 Before and after were run adjacent to each other for each workload.
 
-## Results
+## Initial correctness patch results
 
 | Workload     | Before ms/frame | After ms/frame | Time change |  ANSI bytes/frame | Cursor moves/frame |
 | ------------ | --------------: | -------------: | ----------: | ----------------: | -----------------: |
@@ -59,6 +59,172 @@ before/after PTY runs exercised the animation and confirmed that the patched
 output pre-clears and re-anchors around emoji, but are not emulator latency
 benchmarks.
 
+## Compact ANSI follow-up
+
+The initial correctness patch above used three full row/column cursor moves
+around each double-wide emoji. The follow-up keeps literal-space clearing
+(no dependence on erase/background behavior) but makes three changes:
+
+- Clear both allocated cells by writing two spaces at the current cursor.
+  This removes the move to the trailing cell.
+- Return with CHA (absolute column) rather than CUP (absolute row and column).
+  An optional `sameRow` hint lets real terminals emit shorter ANSI while
+  existing headless/custom backends can continue using ordinary `move(x, y)`.
+  This works for inline regions even when their physical origin is unknown.
+- Defer the post-emoji anchor until the next dirty glyph. Unchanged gaps and
+  end-of-row need no movement. The next row always starts with full positioning.
+
+For example, at zero-based (8, 0), ignoring unchanged style sequences:
+
+```text
+Initial:   ESC[1;10H SPACE ESC[1;9H 🛠️ ESC[1;11H
+Compact:   SPACE SPACE ESC[9G 🛠️ ESC[11G
+```
+
+The last CHA is omitted if there is no following dirty glyph. It remains
+**absolute horizontally**; a relative post-emoji move would depend on the
+terminal's disputed cursor advance. Relative movement back after the two
+spaces is also unsafe at the right edge because of pending-wrap behavior.
+Save/restore-cursor sequences were not used because they would overwrite the
+saved origin of inline terminals.
+
+Incremental experiments, with the same demo workload:
+
+| Variant                         | Dense emoji bytes/frame | Sparse emoji bytes/frame |
+| ------------------------------- | ----------------------: | -----------------------: |
+| Initial correctness patch       |                  39,169 |                 6,296.31 |
+| Two-space pre-clear             |                  32,317 |                 5,439.81 |
+| Column-only returns and anchors |                  26,917 |                 4,764.81 |
+| Deferred anchors (retained)     |                  26,917 |               3,796.7475 |
+
+A fresh paired run compares commit `8481a1f` with the retained version:
+
+| Workload     | Initial bytes/frame | Compact bytes/frame | Reduction | Cursor moves/frame | ms/frame before → after |
+| ------------ | ------------------: | ------------------: | --------: | -----------------: | ----------------------: |
+| dense-emoji  |               39169 |               26917 |     31.3% |        2928 → 1968 |           3.846 → 3.553 |
+| sparse-emoji |             6296.31 |           3796.7475 |     39.7% |          600 → 360 |           1.342 → 1.280 |
+| dense-ascii  |                8397 |                8397 |      0.0% |            48 → 48 |           0.883 → 0.906 |
+
+Output reductions are deterministic. Timing differences remain noisy; these
+numbers do not include transport or emulator painting.
+
+To repeat the paired run, use `TEAUI_BENCHMARK_BASELINE=8481a1f` with the same
+loader and demo commands below. The loader still supports the original
+pre-fix baseline too. It does not substitute the demo or metric collection.
+
+Tests consume actual emitted CUP/CHA sequences in a small emulator with
+one- and two-cell emoji advances, including stale text, current colors,
+unchanged gaps, pending wrap at the right edge, and row transitions.
+
+<details>
+<summary>Raw compact-ANSI measurements</summary>
+
+```json
+{
+  "dense": {
+    "before": {
+      "workload": "dense-emoji",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 3.84587896,
+      "sampleMsPerFrame": [
+        3.7772362499999996, 3.8244303124999988, 3.8274293750000017, 3.84587896,
+        3.8523632275, 3.8719265625, 3.9232077075000005
+      ],
+      "bytesPerFrame": 39169,
+      "movesPerFrame": 2928
+    },
+    "after": {
+      "workload": "dense-emoji",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 3.5530829174999963,
+      "sampleMsPerFrame": [
+        3.3770876050000003, 3.5260288549999994, 3.5411202074999983,
+        3.5530829174999963, 3.5747882299999993, 3.651443022499998,
+        5.2627007274999995
+      ],
+      "bytesPerFrame": 26917,
+      "movesPerFrame": 1968
+    }
+  },
+  "sparse": {
+    "before": {
+      "workload": "sparse-emoji",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 1.3418423975000007,
+      "sampleMsPerFrame": [
+        1.15655823, 1.1727845825, 1.334831875, 1.3418423975000007,
+        1.3442866675000005, 1.3478510425, 1.3584432300000002
+      ],
+      "bytesPerFrame": 6296.31,
+      "movesPerFrame": 600
+    },
+    "after": {
+      "workload": "sparse-emoji",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 1.2804545825000002,
+      "sampleMsPerFrame": [
+        1.1122630199999999, 1.2689633325, 1.2764609374999998,
+        1.2804545825000002, 1.2818016675000001, 1.2900107275000006,
+        1.2988614599999997
+      ],
+      "bytesPerFrame": 3796.7475,
+      "movesPerFrame": 360
+    }
+  },
+  "ascii": {
+    "before": {
+      "workload": "dense-ascii",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 0.8834976050000001,
+      "sampleMsPerFrame": [
+        0.8803935425000003, 0.8822271875000002, 0.883249585000001,
+        0.8834976050000001, 0.8863518750000003, 0.9019310425, 0.902518125
+      ],
+      "bytesPerFrame": 8397,
+      "movesPerFrame": 48
+    },
+    "after": {
+      "workload": "dense-ascii",
+      "width": 160,
+      "height": 48,
+      "warmup": 100,
+      "frames": 400,
+      "samples": 7,
+      "medianMsPerFrame": 0.9059099999999998,
+      "sampleMsPerFrame": [
+        0.8901451049999998, 0.8977125000000001, 0.9046110424999999,
+        0.9059099999999998, 0.9362641650000001, 1.0518299999999998,
+        1.0519583324999997
+      ],
+      "bytesPerFrame": 8397,
+      "movesPerFrame": 48
+    }
+  }
+}
+```
+
+</details>
+
 ## Reproduce
 
 ```sh
@@ -76,8 +242,9 @@ TEAUI_BENCHMARK_BASELINE=ba18632d2d97f03043d42464b0b6362082962c60 \
 node apps/demos/.dist/emoji-screensaver.js --benchmark
 ```
 
-The baseline loader is specifically for the pre-fix API: it exposes the old
-predicate under the new name only to satisfy the current export barrel.
+For the pre-fix API, the baseline loader exposes the old predicate under the
+new name only to satisfy the current export barrel. For later commits, it
+uses their existing export unchanged.
 It makes no changes to source files, compiled files, or Git configuration.
 
 ## Raw measurements

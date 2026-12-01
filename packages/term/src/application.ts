@@ -120,12 +120,13 @@ export class InlineTerminal extends ApplicationTerminal {
     return this.#regionUpdateRunning
   }
 
-  override moveTo(x: number, y: number): this {
-    if (!this.region.originKnown) {
+  override moveTo(x: number, y: number, sameRow = false): this {
+    if (!this.region.originKnown && !sameRow) {
       return this.restoreCursor().moveBy(x, y)
     }
 
-    return super.moveTo(x, this.region.originY + y)
+    // Column-only positioning also works when the inline origin is unknown.
+    return super.moveTo(x, this.region.originY + y, sameRow)
   }
 
   override onInput(listener: (event: InputEvent) => void): () => void {

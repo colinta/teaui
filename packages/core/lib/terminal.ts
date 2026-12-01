@@ -23,7 +23,8 @@ export interface Terminal {
 export interface SGRTerminal {
   cols: number
   rows: number
-  move(x: number, y: number): void
+  /** sameRow hints that the cursor is already on y, allowing column-only ANSI. */
+  move(x: number, y: number, sameRow?: boolean): void
   write(str: string): void
   flush(): void
 }

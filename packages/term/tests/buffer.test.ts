@@ -89,7 +89,7 @@ describe('ScreenBuffer', () => {
         const out = flush(buf)
 
         expect(out).toBe(
-          `${SYNC_START}${moveTo(0, 0)}${moveTo(1, 0)} ${moveTo(0, 0)}${char}${moveTo(2, 0)}X${SYNC_END}`,
+          `${SYNC_START}${moveTo(0, 0)}  ${CSI}1G${char}${CSI}3GX${SYNC_END}`,
         )
         expect(buf.cursorX).toBe(3)
       },
@@ -103,7 +103,7 @@ describe('ScreenBuffer', () => {
       buf.moveTo(0, 0)
       buf.write('🛠️', pen)
       expect(flush(buf)).toBe(
-        `${SYNC_START}${moveTo(0, 0)}${pen}${moveTo(1, 0)} ${moveTo(0, 0)}🛠️${moveTo(2, 0)}${RESET}${SYNC_END}`,
+        `${SYNC_START}${moveTo(0, 0)}${pen}  ${CSI}1G🛠️${RESET}${SYNC_END}`,
       )
       expect(flush(buf)).toBe('')
     })
@@ -112,7 +112,7 @@ describe('ScreenBuffer', () => {
       const buf = new ScreenBuffer(2, 1)
       buf.write('🥧', '')
       expect(flush(buf)).toBe(
-        `${SYNC_START}${moveTo(0, 0)}${moveTo(1, 0)} ${moveTo(0, 0)}🥧${SYNC_END}`,
+        `${SYNC_START}${moveTo(0, 0)}  ${CSI}1G🥧${SYNC_END}`,
       )
     })
 
@@ -120,7 +120,20 @@ describe('ScreenBuffer', () => {
       const buf = new ScreenBuffer(2, 1)
       buf.write('▪️X', '')
       expect(flush(buf)).toBe(
-        `${SYNC_START}${moveTo(0, 0)}▪️${moveTo(1, 0)}X${SYNC_END}`,
+        `${SYNC_START}${moveTo(0, 0)}▪️${CSI}2GX${SYNC_END}`,
+      )
+    })
+
+    it('defers the emoji anchor across unchanged cells to the next dirty cell', () => {
+      const buf = new ScreenBuffer(6, 1)
+      buf.write('ee   Q', '')
+      flush(buf)
+      buf.moveTo(0, 0)
+      buf.write('🥧', '')
+      buf.moveTo(5, 0)
+      buf.write('X', '')
+      expect(flush(buf)).toBe(
+        `${SYNC_START}${moveTo(0, 0)}  ${CSI}1G🥧${CSI}6GX${SYNC_END}`,
       )
     })
 

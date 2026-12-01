@@ -77,8 +77,8 @@ export class TerminalProgram implements Program {
     return this.#terminal.rows
   }
 
-  move(x: number, y: number): void {
-    this.#terminal.moveTo(x, y)
+  move(x: number, y: number, sameRow = false): void {
+    this.#terminal.moveTo(x, y, sameRow)
   }
 
   write(str: string): void {

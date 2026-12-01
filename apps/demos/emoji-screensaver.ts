@@ -58,9 +58,9 @@ class CountingProgram extends HeadlessProgram {
   moves = 0
   #parts: string[] = []
 
-  move(x: number, y: number) {
+  move(x: number, y: number, sameRow = false) {
     this.moves++
-    this.#parts.push(`\x1b[${y + 1};${x + 1}H`)
+    this.#parts.push(sameRow ? `\x1b[${x + 1}G` : `\x1b[${y + 1};${x + 1}H`)
   }
 
   write(text: string) {

@@ -1,4 +1,4 @@
-import {cursorTo, resetAll} from './ansi.js'
+import {cursorColumn, cursorTo, resetAll} from './ansi.js'
 import {syncStart, syncEnd} from './modern.js'
 import {charWidth, hasUncertainWidth, printableChars} from './unicode.js'
 
@@ -115,6 +115,7 @@ export class ScreenBuffer {
 
     for (let y = 0; y < this.height; y++) {
       let consecutive = false
+      let uncertainCursor = false
 
       for (let x = 0; x < this.width; x++) {
         const f = this.front[y][x]
@@ -125,8 +126,18 @@ export class ScreenBuffer {
           continue
         }
 
-        // Dirty cell — position cursor if not consecutive
-        if (!consecutive) {
+        // Continuation cells carry no glyph and must not consume a pending
+        // cursor anchor or advance the terminal's physical cursor.
+        if (b.char === '') {
+          this.front[y][x] = {...b}
+          continue
+        }
+
+        // Dirty cell — position cursor if not consecutive or after an emoji.
+        if (uncertainCursor) {
+          parts.push(cursorColumn(x))
+          uncertainCursor = false
+        } else if (!consecutive) {
           parts.push(cursorTo(x, y))
         }
         consecutive = true
@@ -145,12 +156,10 @@ export class ScreenBuffer {
         const uncertainWidth = hasUncertainWidth(b.char)
         // Clear the trailing cell before a narrow-rendered emoji can cover it.
         if (uncertainWidth && b.width === 2 && x + 1 < this.width) {
-          parts.push(cursorTo(x + 1, y), EMPTY_CHAR, cursorTo(x, y))
+          parts.push(EMPTY_CHAR + EMPTY_CHAR, cursorColumn(x))
         }
         parts.push(b.char)
-        if (uncertainWidth && x + b.width < this.width) {
-          parts.push(cursorTo(x + b.width, y))
-        }
+        uncertainCursor = uncertainWidth
 
         // Sync front to back
         this.front[y][x] = {char: b.char, width: b.width, style: b.style}

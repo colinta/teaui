@@ -137,6 +137,20 @@ describe('Terminal', () => {
       expect(getOutput()).toBe(`${CSI}11;6H`)
     })
 
+    it('uses an absolute column when the caller knows the current row', () => {
+      const {term, getOutput, clearOutput} = makeTerminal()
+      term.moveTo(5, 10)
+      clearOutput()
+      term.moveTo(7, 10, true)
+      expect(getOutput()).toBe(`${CSI}8G`)
+    })
+
+    it('keeps logical coordinates when same-row moves use the screen buffer', () => {
+      const {term, getOutput} = makeTerminal({buffer: true})
+      term.moveTo(5, 10, true).write('X').flush()
+      expect(getOutput()).toContain(`${CSI}11;6HX`)
+    })
+
     it('moveBy delegates', () => {
       const {term, getOutput} = makeTerminal()
       term.moveBy(3, -2)

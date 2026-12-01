@@ -192,9 +192,12 @@ export class Terminal {
 
   // --- Cursor delegation ---
 
-  moveTo(x: number, y: number): this {
+  /** Set sameRow only when the cursor is already on y; column stays absolute. */
+  moveTo(x: number, y: number, sameRow = false): this {
     if (this.screenBuffer) {
       this.screenBuffer.moveTo(x, y)
+    } else if (sameRow) {
+      this.cursorCtrl.column(x)
     } else {
       this.cursorCtrl.moveTo(x, y)
     }

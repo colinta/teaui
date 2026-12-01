@@ -19,7 +19,10 @@ for (const [compiled, source] of [
     cwd: root,
     encoding: 'utf8',
   })
-  if (source.endsWith('unicode.ts')) {
+  if (
+    source.endsWith('unicode.ts') &&
+    !text.includes('export function hasUncertainWidth(')
+  ) {
     // The current barrel requests the new name. Preserve the old predicate's
     // behavior while satisfying this otherwise-unused compatibility export.
     text += '\nexport const hasUncertainWidth = isAnnoyingWidth\n'
