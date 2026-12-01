@@ -6,7 +6,9 @@ import Example from '@site/src/components/Example'
 
 # Modal
 
-A modal overlay rendered above the main view tree. Supports dimmed backgrounds, click-to-dismiss, and escape-to-dismiss. Used internally by `Dropdown`, and available for building alerts, dialogs, and popovers.
+A modal overlay rendered above the main view tree. Supports dimmed backgrounds, backdrop-click dismissal, and escape-to-dismiss. Used internally by `Dropdown`, and available for building alerts, dialogs, and popovers.
+
+Backdrop clicks dismiss the modal, but cells drawn by its content do not—including text, borders, and painted blank interiors. No extra mouse handler is needed to shield a dialog. Layout-only space that draws nothing remains part of the backdrop.
 
 Present a modal by calling `viewport.requestModal(modal)` during a view's `render()`. Multiple modals can be stacked (e.g. a modal form that presents an alert).
 

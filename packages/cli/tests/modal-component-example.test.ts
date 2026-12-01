@@ -150,7 +150,7 @@ describe('modal CLI component example', () => {
         framework === 'react' ? '\n      dim\n' : 'dim: true',
       )
       expect(source).toContain(
-        framework === 'react' ? 'dismissOnEsc={false}' : 'dismissOnEsc: false',
+        framework === 'react' ? 'dismissOnEsc={true}' : 'dismissOnEsc: true',
       )
       expect(source).toContain(
         framework === 'react' ? 'onDismiss={' : 'onDismiss:',
@@ -160,7 +160,7 @@ describe('modal CLI component example', () => {
         expect(source).toContain('await run(')
         expect(source).toContain('registerElement(')
         expect(source).toContain('<modal-example-host')
-        for (const component of ['Modal', 'Mouse', 'Box', 'Text']) {
+        for (const component of ['Modal', 'Box', 'Text']) {
           expect(source).toContain(`<${component}`)
         }
         expect(source).not.toMatch(/createElement|tui-modal|new Modal\(/)
@@ -201,7 +201,7 @@ describe('modal CLI component example', () => {
       expect(text).toContain('Draft: quarterly report')
       expect(text).toContain('Publish document?')
       expect(text).toContain('Review the changes.')
-      expect(text).toContain('Click outside to close.')
+      expect(text).toContain('Click outside or Esc.')
       expect(text).toContain('Underlying content stays put')
       expect(text).not.toContain('Hidden draft text')
       expect(text).toMatchSnapshot()
@@ -209,9 +209,14 @@ describe('modal CLI component example', () => {
     },
   )
 
-  it.each(['core', 'react'] as const)(
-    '%s sample dismisses by outside click but not inside the dialog or Escape',
-    async framework => {
+  it.each([
+    ['core', 'outside click'],
+    ['core', 'Escape'],
+    ['react', 'outside click'],
+    ['react', 'Escape'],
+  ] as const)(
+    '%s sample dismisses by %s but not inside the dialog',
+    async (framework, dismissal) => {
       const requestSpy = vi.spyOn(Screen.prototype, 'requestModal')
       await modalExample.render[framework]()
       const modal = requestSpy.mock.calls[0][0]
@@ -223,14 +228,24 @@ describe('modal CLI component example', () => {
         expect(t.terminal.styleOf('Document editor')).toEqual(
           expect.objectContaining({foreground: 'gray', background: 'black'}),
         )
-        t.sendMouse('mouse.button.down', {x: 8, y: 4})
-        t.sendMouse('mouse.button.up', {x: 8, y: 4})
-        expect(t.terminal.textContent()).toContain('Publish document?')
+        // No Mouse wrapper is needed to shield text, borders, or painted blanks.
+        for (const [x, y] of [
+          [8, 4],
+          [4, 2],
+          [5, 3],
+          [28, 6],
+        ]) {
+          t.sendMouse('mouse.button.down', {x, y})
+          t.sendMouse('mouse.button.up', {x, y})
+          expect(t.terminal.textContent()).toContain('Publish document?')
+        }
 
-        t.sendKey('escape')
-        expect(t.terminal.textContent()).toContain('Publish document?')
-        t.sendMouse('mouse.button.down', {x: 0, y: 0})
-        t.sendMouse('mouse.button.up', {x: 0, y: 0})
+        if (dismissal === 'Escape') {
+          t.sendKey('escape')
+        } else {
+          t.sendMouse('mouse.button.down', {x: 0, y: 0})
+          t.sendMouse('mouse.button.up', {x: 0, y: 0})
+        }
         const text = t.terminal.textContent()
         expect(text).not.toContain('Publish document?')
         expect(text).toContain('Hidden draft text')

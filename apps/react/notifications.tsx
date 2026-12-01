@@ -15,6 +15,7 @@ import {
 
 export function NotificationsTab() {
   const [showDelete, setShowDelete] = useState(false)
+  const [showPermanentDelete, setShowPermanentDelete] = useState(false)
   const [showInfo, setShowInfo] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
 
@@ -68,24 +69,53 @@ export function NotificationsTab() {
         visible={showDelete}
         title="Confirm Delete"
         purpose="cancel"
-        onDismiss={() => setShowDelete(false)}
+        onDismiss={() => {
+          setShowPermanentDelete(false)
+          setShowDelete(false)
+        }}
       >
-        <Text wrap>Are you sure you want to delete this item?</Text>
+        <Text wrap>
+          {
+            'Are you sure you want to delete this item?\nDelete opens a second confirmation.\nEscape there returns to this dialog.'
+          }
+        </Text>
         <Space height={1} />
         <Stack.right gap={1}>
-          <Button
-            purpose="cancel"
-            onClick={() => {
-              console.info('Deleted!')
-              setShowDelete(false)
-            }}
-          >
-            Delete
+          <Button purpose="cancel" onClick={() => setShowPermanentDelete(true)}>
+            Delete…
           </Button>
           <Button purpose="plain" onClick={() => setShowDelete(false)}>
             Cancel
           </Button>
         </Stack.right>
+        {/* Nest the alert so it is presented by the first modal, not the page. */}
+        <Alert
+          visible={showPermanentDelete}
+          title="Delete permanently?"
+          purpose="cancel"
+          onDismiss={() => setShowPermanentDelete(false)}
+        >
+          <Text wrap>This cannot be undone.</Text>
+          <Space height={1} />
+          <Stack.right gap={1}>
+            <Button
+              purpose="cancel"
+              onClick={() => {
+                console.info('Deleted!')
+                setShowPermanentDelete(false)
+                setShowDelete(false)
+              }}
+            >
+              Delete
+            </Button>
+            <Button
+              purpose="plain"
+              onClick={() => setShowPermanentDelete(false)}
+            >
+              Back
+            </Button>
+          </Stack.right>
+        </Alert>
       </Alert>
 
       <Alert

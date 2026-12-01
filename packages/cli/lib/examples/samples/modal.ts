@@ -30,7 +30,7 @@ export const modalExample: ComponentExample = {
       name: 'dismissOnClick',
       type: 'boolean',
       description:
-        'Call onDismiss on outside click; defaults to true, does not hide the modal itself',
+        'Call onDismiss on backdrop clicks, not cells drawn by modal content (including borders and blank fills); defaults to true, does not hide the modal itself',
       availability: 'both',
     },
     {

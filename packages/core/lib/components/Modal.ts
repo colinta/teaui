@@ -4,6 +4,7 @@ import {Style} from '../Style.js'
 import {Rect, Size} from '../geometry.js'
 import {
   type MouseEvent,
+  type MouseDestination,
   type KeyEvent,
   isMouseClicked,
   toHotKeyDef,
@@ -22,7 +23,8 @@ export interface Props extends ContainerProps {
    */
   dimStyle?: Style
   /**
-   * If true, clicking outside the modal content dismisses it.
+   * If true, clicking the backdrop dismisses it. Cells drawn by modal content
+   * (including borders and painted blanks) do not dismiss it.
    * Default: true
    */
   dismissOnClick?: boolean
@@ -61,6 +63,13 @@ export class Modal extends Container {
   #dismissOnClick: boolean
   #dismissOnEsc: boolean
   #onDismiss: (() => void) | undefined
+  #backgroundMouse: MouseDestination = {
+    isNative: true,
+    backgroundOnly: true,
+    deliver: (event, system, location) => {
+      this._nativeMouse.deliver(event, system, location)
+    },
+  }
 
   /**
    * The rect of the view that called `viewport.requestModal()`, in absolute
@@ -166,7 +175,7 @@ export class Modal extends Container {
     }
 
     if (this.#dismissOnClick) {
-      viewport.registerMouse('mouse.button.left')
+      viewport._registerMouse('mouse.button.left', this.#backgroundMouse)
     }
 
     if (this.#dismissOnEsc) {

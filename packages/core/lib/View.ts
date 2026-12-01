@@ -131,23 +131,6 @@ const ALL_MOUSE_EVENTS: MouseEventListenerName[] = [
 ]
 const ALL_FOCUS_EVENTS: FocusEventName[] = ['focus.focus', 'focus.blur']
 
-/**
- * Like `toHotKeyDef`, but the `char` is the key name that `KeyEvent.name` uses
- * ('up', 'escape', 'return'), not the sigil `toHotKeyDef` replaces it with for
- * display.
- */
-function toKeyListenerDef(hotKey: HotKey): HotKeyDef {
-  const normalized = normalizeHotKey(hotKey)
-  if (typeof normalized !== 'string') {
-    return normalized
-  }
-
-  return {
-    ...toHotKeyDef(normalized),
-    char: normalized.replace(/^([CAGS]-)*/, '').toLowerCase(),
-  }
-}
-
 type MouseListenerRecord = {
   // undefined: piggy-backs on the view's own registrations
   names: MouseEventListenerName[] | undefined
@@ -1015,7 +998,7 @@ export abstract class View {
           ? undefined
           : events === true
             ? ['all']
-            : events.map(toKeyListenerDef),
+            : events.map(hotKey => toHotKeyDef(normalizeHotKey(hotKey))),
       deliver: event => {
         if (isActive) {
           callback(event, this.#renderedContentSize)

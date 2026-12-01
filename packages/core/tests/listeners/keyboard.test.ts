@@ -198,7 +198,10 @@ describe('addKeyboardListener', () => {
 
     it.each([
       ['escape', 'escape', {}],
+      ['esc', 'escape', {}],
+      ['ctrl+esc', 'escape', {ctrl: true}],
       ['return', 'return', {}],
+      ['enter', 'return', {}],
       ['ctrl+return', 'return', {ctrl: true}],
       ['up', 'up', {}],
       ['space', 'space', {}],

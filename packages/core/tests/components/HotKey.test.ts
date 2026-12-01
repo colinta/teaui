@@ -22,6 +22,26 @@ describe('HotKey', () => {
     expect(pressed).toBe(true)
   })
 
+  it.each([
+    ['escape', 'escape', {}],
+    ['esc', 'escape', {}],
+    ['C-esc', 'escape', {ctrl: true}],
+    ['enter', 'return', {}],
+    ['return', 'return', {}],
+    ['up', 'up', {}],
+    ['S-tab', 'tab', {shift: true}],
+  ] as const)('matches the named shortcut %s', (hotKey, key, mods) => {
+    let presses = 0
+    const t = testRender(new HotKey({hotKey, onPress: () => presses++}), {
+      width: 20,
+      height: 5,
+    })
+    t.sendKey('y')
+    expect(presses).toBe(0)
+    t.sendKey(key, mods)
+    expect(presses).toBe(1)
+  })
+
   it('does not fire onPress for non-matching keys', () => {
     let pressed = false
     const view = Stack.down([

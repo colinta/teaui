@@ -194,9 +194,19 @@ export class MouseManager {
       if (!targets) {
         return
       }
-      listener[prop] = ancestors.has(targets[0].view) ? targets : undefined
+      if (!ancestors.has(targets[0].view)) {
+        listener[prop] = undefined
+      } else if (targets.some(target => target.destination.backgroundOnly)) {
+        const remaining = targets.filter(
+          target => !target.destination.backgroundOnly,
+        )
+        listener[prop] = remaining.length ? remaining : undefined
+      }
     })
-    listener.move = listener.move.filter(({view}) => ancestors.has(view))
+    listener.move = listener.move.filter(
+      ({view, destination}) =>
+        ancestors.has(view) && !destination.backgroundOnly,
+    )
 
     this.#mouseListeners.set(mouseKey(x, y), listener)
   }

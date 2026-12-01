@@ -83,7 +83,8 @@ export function hotKeyToString(hotKey: HotKey): string {
   return str
 }
 
-export function toHotKeyDef(hotKey: HotKey) {
+/** Parse a shortcut for matching against KeyEvent.name, not for display. */
+export function toHotKeyDef(hotKey: HotKey): HotKeyDef {
   if (typeof hotKey !== 'string') {
     return hotKey
   }
@@ -97,8 +98,14 @@ export function toHotKeyDef(hotKey: HotKey) {
   const alt = hotKey.includes('A-')
   const gui = hotKey.includes('G-')
   const shift = hotKey.includes('S-')
-  const char = mapKey(hotKey.replace(/^([CAGS]-)*/, '').toLowerCase())
+  const name = hotKey.replace(/^([CAGS]-)*/, '').toLowerCase()
+  const char = KEY_ALIASES[name] ?? name
   return {char, ctrl, alt, gui, shift}
+}
+
+const KEY_ALIASES: Record<string, string> = {
+  esc: 'escape',
+  enter: 'return',
 }
 
 const MODIFIER_ALIASES: Record<string, 'C' | 'A' | 'G' | 'S'> = {
@@ -272,7 +279,7 @@ export function styleTextForHotKey(text: string, key_: HotKey) {
     return text
   }
 
-  mod = underline(mod + key.char)
+  mod = underline(mod + mapKey(key.char))
 
   if (!text) {
     return mod

@@ -2,7 +2,7 @@
   "name": "@teaui/shared",
   "private": true,
   "main": "main.js",
-  "version": "1.31.28",
+  "version": "1.31.29",
   "type": "module",
   "files": [
     "main.js",

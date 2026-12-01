@@ -1,4 +1,4 @@
-import {Box, Container, Modal, Mouse, Screen, Style, Text} from '@teaui/core'
+import {Box, Container, Modal, Screen, Style, Text} from '@teaui/core'
 
 // The first child is the background; the second is presented only as an overlay.
 class ModalHost extends Container {
@@ -34,7 +34,7 @@ const background = new Text({
     '',
     '',
     'Underlying content stays put',
-    'Click outside to dismiss',
+    'Click outside or Escape to dismiss',
   ].join('\n'),
 })
 
@@ -42,24 +42,19 @@ const modal = new Modal({
   dim: true,
   dimStyle: new Style({foreground: 'gray', background: 'black'}),
   dismissOnClick: true,
-  dismissOnEsc: false,
+  dismissOnEsc: true,
   onDismiss: () => host.dismiss(),
-  // Claim clicks inside the dialog so they do not reach the modal's scrim.
-  child: new Mouse({
+  // Drawn dialog cells automatically exclude the modal's backdrop handler.
+  child: new Box({
     x: 4,
     y: 2,
     width: 28,
     height: 6,
-    mouse: 'mouse.button.left',
-    child: new Box({
-      width: 'fill',
-      height: 'fill',
-      border: 'rounded',
-      title: 'Publish document?',
-      child: new Text({
-        padding: 1,
-        text: 'Review the changes.\nClick outside to close.',
-      }),
+    border: 'rounded',
+    title: 'Publish document?',
+    child: new Text({
+      padding: 1,
+      text: 'Review the changes.\nClick outside or Esc.',
     }),
   }),
 })

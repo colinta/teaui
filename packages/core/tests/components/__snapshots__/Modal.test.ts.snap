@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Modal > dismisses on backdrop clicks, not text, borders, or blank dialog cells 1`] = `
+"
+
+
+    ┌────────────────────┐
+    │Dialog body         │
+    │     [ Action ]     │
+    │                    │
+    │                    │
+    └────────────────────┘"
+`;

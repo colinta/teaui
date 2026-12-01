@@ -52,7 +52,8 @@ export const alertExample: ComponentExample = {
     {
       name: 'dismissOnClick',
       type: 'boolean',
-      description: 'Dismiss on a background click; defaults to true',
+      description:
+        'Dismiss on a background click, not the alert text, border, or blank interior; defaults to true',
       availability: 'both',
     },
     {

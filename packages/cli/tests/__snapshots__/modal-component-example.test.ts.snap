@@ -6,11 +6,11 @@ Draft: quarterly report
     ╭─ Publish document? ──────╮    
     │                          │    
     │ Review the changes.      │    
-    │ Click outside to close.  │    
+    │ Click outside or Esc.    │    
     │                          │    
     ╰──────────────────────────╯    
 Underlying content stays put        
-Click outside to dismiss            "
+Click outside or Escape to dismiss  "
 `;
 
 exports[`modal CLI component example > react captures the exact executable sample with a visible requested modal 1`] = `
@@ -19,9 +19,9 @@ Draft: quarterly report
     ╭─ Publish document? ──────╮    
     │                          │    
     │ Review the changes.      │    
-    │ Click outside to close.  │    
+    │ Click outside or Esc.    │    
     │                          │    
     ╰──────────────────────────╯    
 Underlying content stays put        
-Click outside to dismiss            "
+Click outside or Escape to dismiss  "
 `;

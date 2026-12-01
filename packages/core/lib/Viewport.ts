@@ -427,6 +427,17 @@ export class Viewport {
         maxX + this.#offset.x,
         maxY + this.#offset.y,
       )
+      if (this.#currentRender?.screen === this.#screen && !this.#isLayout) {
+        for (let y = minY; y < maxY; ++y) {
+          for (let x = minX; x < maxX; ++x) {
+            this.#screen.checkMouse(
+              this.#currentRender,
+              this.#offset.x + x,
+              this.#offset.y + y,
+            )
+          }
+        }
+      }
     }
   }
 
@@ -484,11 +495,13 @@ export class Viewport {
       this.#currentRender?.screen === this.#screen &&
       !this.#isLayout
     ) {
-      this.#screen.checkMouse(
-        this.#currentRender,
-        this.#offset.x + x,
-        this.#offset.y + y,
-      )
+      for (let cell = 0; cell < width; ++cell) {
+        this.#screen.checkMouse(
+          this.#currentRender,
+          this.#offset.x + x + cell,
+          this.#offset.y + y,
+        )
+      }
     }
   }
 
@@ -577,11 +590,13 @@ export class Viewport {
           this.#currentRender?.screen === this.#screen &&
           !this.#isLayout
         ) {
-          this.#screen.checkMouse(
-            this.#currentRender,
-            this.#offset.x + x,
-            this.#offset.y + y,
-          )
+          for (let cell = 0; cell < width; ++cell) {
+            this.#screen.checkMouse(
+              this.#currentRender,
+              this.#offset.x + x + cell,
+              this.#offset.y + y,
+            )
+          }
         }
       }
 

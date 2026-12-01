@@ -54,13 +54,43 @@ const deleteAlert = new Alert({
   purpose: 'cancel',
   dismissOnEsc: true,
   onDismiss() {
+    permanentDeleteAlert.dismiss()
     console.info('Alert dismissed')
   },
   children: [
     new Text({
-      text: 'Are you sure you want to delete this item?',
+      text: 'Are you sure you want to delete this item?\nDelete opens a second confirmation.\nEscape there returns to this dialog.',
       wrap: true,
     }),
+    new Space({height: 1}),
+    Stack.right({
+      gap: 1,
+      children: [
+        new Button({
+          title: 'Delete…',
+          purpose: 'cancel',
+          onClick() {
+            // Present from the first alert, not the background layout.
+            permanentDeleteAlert.presentFrom(deleteAlert)
+          },
+        }),
+        new Button({
+          title: 'Cancel',
+          purpose: 'plain',
+          onClick() {
+            deleteAlert.dismiss()
+          },
+        }),
+      ],
+    }),
+  ],
+})
+
+const permanentDeleteAlert = new Alert({
+  title: 'Delete permanently?',
+  purpose: 'cancel',
+  children: [
+    new Text({text: 'This cannot be undone.', wrap: true}),
     new Space({height: 1}),
     Stack.right({
       gap: 1,
@@ -70,14 +100,15 @@ const deleteAlert = new Alert({
           purpose: 'cancel',
           onClick() {
             console.info('Deleted!')
+            permanentDeleteAlert.dismiss()
             deleteAlert.dismiss()
           },
         }),
         new Button({
-          title: 'Cancel',
+          title: 'Back',
           purpose: 'plain',
           onClick() {
-            deleteAlert.dismiss()
+            permanentDeleteAlert.dismiss()
           },
         }),
       ],

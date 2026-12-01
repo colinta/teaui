@@ -90,6 +90,48 @@ describe('Alert', () => {
     })
   })
 
+  describe('stacked alerts', () => {
+    it('dismisses the nested alert before its presenter and can present it again', () => {
+      const layout = Stack.down()
+      const parent = new Alert({
+        title: 'First alert',
+        children: [new Text({text: 'The presenting dialog stays open.'})],
+      })
+      const nested = new Alert({
+        title: 'Second alert',
+        children: [new Text({text: 'Escape returns to the first dialog.'})],
+      })
+      const t = testRender(layout, {width: 60, height: 20})
+
+      parent.presentFrom(layout)
+      t.render()
+      const firstAlert = t.terminal.textContent()
+
+      // Owning the nested alert from the parent requests it during modal render.
+      nested.presentFrom(parent)
+      t.render()
+      expect(t.terminal.textContent()).toMatchSnapshot()
+      expect(parent.visible).toBe(true)
+      expect(nested.visible).toBe(true)
+
+      t.sendKey('escape')
+      expect(nested.visible).toBe(false)
+      expect(parent.visible).toBe(true)
+      expect(t.terminal.textContent()).toBe(firstAlert)
+
+      nested.presentFrom(parent)
+      t.render()
+      expect(t.terminal.textContent()).toContain('Second alert')
+      nested.dismiss()
+      t.render()
+      expect(t.terminal.textContent()).toBe(firstAlert)
+
+      t.sendKey('escape')
+      expect(parent.visible).toBe(false)
+      expect(t.terminal.textContent()).toBe('')
+    })
+  })
+
   describe('dismiss', () => {
     it('removes alert from owner on dismiss', () => {
       const layout = Stack.down()

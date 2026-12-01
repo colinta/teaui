@@ -140,3 +140,18 @@ exports[`Alert > presentFrom with existing content > presents over existing view
  │Important message                   │
  ╰────────────────────────────────────╯"
 `;
+
+exports[`Alert > stacked alerts > dismisses the nested alert before its presenter and can present it again 1`] = `
+"
+
+
+
+
+
+
+           ╭────────────────────────────────────╮
+           │Second alert                        │
+           │────────────────────────────────────│
+           │Escape returns to the first dialog. │
+           ╰────────────────────────────────────╯"
+`;

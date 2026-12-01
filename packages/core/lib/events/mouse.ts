@@ -66,6 +66,8 @@ export type MouseDestination = {
    * an external destination for the same view both match, the native one goes first.
    */
   readonly isNative: boolean
+  /** Discard this fallback when a view draws over its cell, even a descendant. */
+  readonly backgroundOnly?: boolean
   deliver(event: MouseEvent, system: System, location: Point): void
 }
 export type MouseDownEvent = {
