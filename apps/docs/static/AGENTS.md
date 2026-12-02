@@ -66,7 +66,9 @@ Import extension React components from their `/react` subpath; importing that mo
 
 ## Application conventions
 
-- Use `Stack` for primary layout, `Box` for borders and insets, and `Text`/`Style` for text rather than manually positioning terminal characters.
+- Use `Stack` for primary layout and `Text`/`Style` for text rather than manually positioning terminal characters. Use `Box` only when borders or insets are needed.
+- Avoid gaps between components unless explicitly requested; terminal space is very limited. Use `gap={0}` by default.
+- Use borders sparingly. Prefer single-line separators or background colours to differentiate elements.
 - Use React props and state to update React applications; do not mutate the underlying Core view tree behind the reconciler.
 - Use refs only for imperative component APIs such as focus or selection.
 - Give flexible content `flex="flex1"` and set explicit dimensions only when the design requires them.

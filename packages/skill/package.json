@@ -1,0 +1,33 @@
+{
+  "name": "@teaui/skill",
+  "description": "Agent skill for building fullscreen TeaUI applications with React and TypeScript",
+  "author": "Colin T.A. Gray <colinta@colinta.com>",
+  "version": "1.31.29",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/colinta/teaui",
+    "directory": "packages/skill"
+  },
+  "homepage": "https://colinta.github.io/teaui/",
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "teaui",
+    "tui",
+    "react",
+    "typescript"
+  ],
+  "files": [
+    "skills/"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

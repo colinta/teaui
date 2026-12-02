@@ -1,5 +1,7 @@
 # TeaUI
 
+Before creating an app, read https://colinta.github.io/teaui/AGENTS.md for current application instructions. Use `teaui example <component> --react` to verify props and examples.
+
 I wanted a curses-style fullscreen application framework that could be powered by React. If you want to build a "streaming" TUI app, use Ink (it's good enough for claude!).
 
 The main library is in `packages/core`, powered by `packages/term` (which is available as a standalone **@teaui/term**, if you just want some ANSI features). Lots of demo code in `apps/demos/`, and `apps/react/` is where I experiment these days.
