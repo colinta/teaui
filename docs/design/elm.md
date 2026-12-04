@@ -16,20 +16,22 @@ built on them. If Phase 0 contradicts this document, fix the document first.
 
 What was read, and where:
 
-| Claim                                                                                                                                                                                        | Source                                                                       | Status         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------- |
-| `Platform.worker` takes `init`, `update`, `subscriptions` and has no `view`                                                                                                                  | `elm/core` 1.0.5 `src/Platform.elm`                                          | read in source |
-| Sending to an incoming port runs `update` before `send` returns                                                                                                                              | `elm/core` 1.0.5 `src/Elm/Kernel/Platform.js`, `_Platform_setupIncomingPort` | read in source |
-| An outgoing port's manager starts with `Process.sleep 0` and goes back to `Process.sleep 0` after each delivery                                                                              | same file, `_Platform_setupOutgoingPort`                                     | read in source |
-| Flags that fail to decode, and incoming port values that fail to decode, throw                                                                                                               | same file, `_Debug_crash(2)` and `_Debug_crash(4)`                           | read in source |
-| elm-pages `Tui` is a `Platform.worker` program that sends styled spans to a Node renderer                                                                                                    | `dillonkearns/elm-pages` at `eaa51a8` (12.4.0)                               | read in source |
-| `dillonkearns/elm-tui` 1.0.0 is a widget library on top of elm-pages `Tui`                                                                                                                   | `dillonkearns/elm-tui` at `6bed832`                                          | read in source |
-| Compiled Elm attaches its modules to `scope['Elm']`                                                                                                                                          | `Platform.js`, `_Platform_export`                                            | read in source |
-| The compiled file is wrapped as `(function(scope){…}(this));`, so `scope` is `undefined` in an ES module                                                                                     | recalled, not looked up                                                      | **unverified** |
-| The first outgoing port message after an idle tick is delivered inside `send`; a second one in the same tick waits for a timer                                                               | inferred from the two port rows above                                        | **unverified** |
-| Elm packages cannot contain port modules; `elm make --output` accepts only `.js` and `.html`; `elm/http` needs `XMLHttpRequest`; ports that Elm code never uses are missing from `app.ports` | recalled, not looked up                                                      | **unverified** |
-| An Elm package must have `elm.json` at the root of its own GitHub repository                                                                                                                 | recalled, not looked up                                                      | **unverified** |
-| Core `Text` renders SGR sequences embedded in its `text`                                                                                                                                     | `packages/core/lib/components/Text.ts` has per-character styles              | **unverified** |
+| Claim                                                                                                                                                                                        | Source                                                                                     | Status         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------- |
+| `Platform.worker` takes `init`, `update`, `subscriptions` and has no `view`                                                                                                                  | `elm/core` 1.0.5 `src/Platform.elm`                                                        | read in source |
+| Sending to an incoming port runs `update` before `send` returns                                                                                                                              | `elm/core` 1.0.5 `src/Elm/Kernel/Platform.js`, `_Platform_setupIncomingPort`               | read in source |
+| An outgoing port's manager starts with `Process.sleep 0` and goes back to `Process.sleep 0` after each delivery                                                                              | same file, `_Platform_setupOutgoingPort`                                                   | read in source |
+| Flags that fail to decode, and incoming port values that fail to decode, throw                                                                                                               | same file, `_Debug_crash(2)` and `_Debug_crash(4)`                                         | read in source |
+| elm-pages `Tui` is a `Platform.worker` program that sends styled spans to a Node renderer                                                                                                    | `dillonkearns/elm-pages` at `eaa51a8` (12.4.0)                                             | read in source |
+| `dillonkearns/elm-tui` 1.0.0 is a widget library on top of elm-pages `Tui`                                                                                                                   | `dillonkearns/elm-tui` at `6bed832`                                                        | read in source |
+| Compiled Elm attaches its modules to `scope['Elm']`                                                                                                                                          | `Platform.js`, `_Platform_export`                                                          | read in source |
+| The compiled file is wrapped as `(function(scope){…}(this));`, so `scope` is `undefined` in an ES module                                                                                     | recalled, not looked up                                                                    | **unverified** |
+| The first outgoing port message after an idle tick is delivered inside `send`; a second one in the same tick waits for a timer                                                               | inferred from the two port rows above                                                      | **unverified** |
+| A command and a render returned from the same update reach the host in one synchronous loop                                                                                                  | `Platform.js`, `_Platform_dispatchEffects` and `_Platform_setupOutgoingPort`, read in part | **unverified** |
+| Elm packages cannot contain port modules; `elm make --output` accepts only `.js` and `.html`; `elm/http` needs `XMLHttpRequest`; ports that Elm code never uses are missing from `app.ports` | recalled, not looked up                                                                    | **unverified** |
+| An Elm package must have `elm.json` at the root of its own GitHub repository                                                                                                                 | recalled, not looked up                                                                    | **unverified** |
+| The `xhr2` npm package provides an `XMLHttpRequest` that `elm/http` can use under Node                                                                                                       | recalled, not looked up                                                                    | **unverified** |
+| Core `Text` renders SGR sequences embedded in its `text`                                                                                                                                     | `packages/core/lib/components/Text.ts` has per-character styles                            | **unverified** |
 
 ## Goal
 
@@ -169,6 +171,10 @@ A node:
 - `on` lists handler prop names. The host builds one stable closure per node
   and name, so a view's props do not change identity between renders.
 - `gen` increases by one per `render`.
+- A `command` and the `render` from the same update should reach the host in
+  one synchronous loop, in no guaranteed order (Phase 0, question 10). The host
+  queues commands and runs them in a microtask, after that loop, so
+  `focus "search"` finds a node that the same update added.
 
 Host to Elm, on `teauiIn`:
 
@@ -198,13 +204,92 @@ Two rules that make this safe when messages cross:
   to (`Input` `value`/`onChange`, `Checkbox`, `Toggle`, `Slider`, `Tabs`, …)
   live in one table in `lib/events.ts`.
 
+Host to Elm, on `teauiResize`, only if the port exists:
+
+```json
+{"width": 120, "height": 40}
+```
+
+## Commands and subscriptions
+
+`Platform.worker` runs real `Cmd` and `Sub`, so the wrapper only maps the app's
+into its own message type:
+
+```elm
+type Msg msg
+    = FromHost Json.Decode.Value
+    | App msg
+
+subscriptions config model =
+    Sub.batch
+        [ Ports.teauiIn FromHost
+        , Sub.map App (config.subscriptions model.app)
+        ]
+
+update config msg model =
+    case msg of
+        App appMsg ->
+            let
+                ( app, cmd ) =
+                    config.update appMsg model.app
+            in
+            render { model | app = app } (Cmd.map App cmd)
+
+        FromHost value ->
+            -- fold every event in the batch through config.update,
+            -- collecting the commands, then render once
+            foldEvents config value model
+```
+
+`render` encodes `config.view model.app`, increases `gen`, remembers the tree,
+and returns the given command batched with `Ports.teauiOut`.
+
+Commands, by kind:
+
+- **Standard Elm commands** (`Task`, `Process.sleep`, `Random`, `Time.now`)
+  pass through `Cmd.map App`.
+- **The app's own ports** pass through the same way. `run()` takes a `ports`
+  callback that receives `app.ports` right after `init`, before `run()` awaits
+  the screen. A subscriber attached after `run()` resolves could miss commands
+  sent from `init`.
+- **TeaUI commands** (`TeaUI.exit`, `TeaUI.focus`) are outgoing-port commands
+  with no reply. The host defers them as described under Wire protocol.
+- **HTTP.** `elm/http` needs a global `XMLHttpRequest`, which Node does not
+  have. `@teaui/elm` adds no API for this: the README shows setting
+  `globalThis.XMLHttpRequest` (for example from the `xhr2` package) before
+  calling `run()`, and one e2e test proves `Http.get` works that way.
+
+Subscriptions, by kind:
+
+- **Standard Elm subscriptions** such as `Time.every` pass through
+  `Sub.map App`.
+- **View-scoped events** are the handlers in the tree.
+- **Global events** get one typed incoming port each, starting with
+  `port teauiResize : ({ width : Int, height : Int } -> msg) -> Sub msg`, so
+  that `TeaUI.onResize` is an ordinary `Sub msg` the app can turn on and off
+  from its model. They cannot share `teauiIn`: `Sub` has only `map` and
+  `batch`, so a subscription on a shared port would have to produce an app
+  message for every unrelated event. The host calls
+  `app.ports.teauiResize?.send(size)`, at most once per tick. Add further
+  global events (paste, terminal focus) the same way when they are needed.
+- **Keys stay in the view** (`TeaUI.hotKey`, `TeaUI.keyboard`), because TeaUI
+  routes keys through focus.
+
+There are no queries in the first version. A `Cmd` is opaque, so the wrapper
+cannot see a callback to route a reply to. State such as size or scroll offset
+is reported through handlers (`onLayout`, `onOffsetChange`). If queries are needed
+later, add a second entry point where `update` returns the app's own effect
+type and the app supplies `perform : effect -> Cmd msg`. The wrapper can then
+carry request/response effects, and pure-Elm tests can simulate effects, which
+is what elm-pages gets from its `Effect` type.
+
 ## Elm API
 
 ```elm
 module TeaUI exposing
     ( Program, Context, program
     , Node, node, keyed, text, stack, box, button, input  -- and so on
-    , exit, focus
+    , exit, focus, onResize
     )
 
 type alias Program model msg =
@@ -226,15 +311,18 @@ program :
   the escape hatch is `TeaUI.node "tui-anything" attrs children`.
 - `TeaUI.Attr` holds props; `TeaUI.Events` holds handlers. An attribute is
   either `( name, Json.Encode.Value )` or `( name, Json.Decode.Decoder msg )`.
-- `subscriptions` is an ordinary Elm `Sub`. There is no custom `Sub` type:
-  global keys are a `TeaUI.hotKey` or `TeaUI.keyboard` node in the view, and
-  resize is the `onLayout` handler of a `TeaUI.geometry` node at the root.
+- `update` returns an ordinary `Cmd` and `subscriptions` an ordinary `Sub`.
+  There is no custom effect or subscription type; see Commands and
+  subscriptions.
 - `TeaUI.exit : Int -> Cmd msg` and `TeaUI.focus : String -> Cmd msg` go out on
-  `teauiOut`.
+  `teauiOut`. `TeaUI.onResize : (Context -> msg) -> Sub msg` comes in on
+  `teauiResize`.
 - The port module is `TeaUI.Internal.Ports`. Elm removes ports that are never
-  used, which makes `app.ports.x` undefined in JS; the runtime uses both, and
-  `run()` must fail with a clear message if either is missing.
-- Reading files, running processes, and HTTP go through the app's own ports.
+  used, which makes `app.ports.x` undefined in JS. The runtime always uses
+  `teauiIn` and `teauiOut`, and `run()` must fail with a clear message if
+  either is missing. `teauiResize` is present only when the app uses
+  `TeaUI.onResize`.
+- Reading files and running processes go through the app's own ports.
 
 ## JS API
 
@@ -242,17 +330,21 @@ program :
 export function loadElm(file: URL | string): Promise<ElmModules>
 export function run(
   main: ElmMain,
-  options?: {flags?: unknown; screen?: Partial<ScreenOptions>},
-): Promise<{screen: Screen; root: Root; stop(): void}>
+  options?: {
+    flags?: unknown
+    screen?: Partial<ScreenOptions>
+    ports?: (ports: ElmPorts) => void
+  },
+): Promise<{screen: Screen; root: Root; app: ElmApp; stop(): void}>
 export function registerElement(type: string, factory: ViewFactory): void
 ```
 
 - `loadElm` evaluates the compiled file with a scope object as `this` and
   returns `scope.Elm`. A plain `import` fails because `this` is `undefined` in
   an ES module.
-- `run` order: read the terminal size, `main.init({flags})` inside `try`,
-  subscribe to `teauiOut`, keep only the newest tree, `Screen.start(root)`,
-  apply the tree.
+- `run` order: read the terminal size, `main.init({flags})` inside `try`, call
+  `options.ports(app.ports)`, subscribe to `teauiOut`, keep only the newest
+  tree, `Screen.start(root)`, apply the tree.
 - `applyTree(root, previous, next)`: same tag and key means compare props with
   the same deep equality as `packages/react/lib/isSame.ts` and call
   `view.update(fullProps)` only if something changed. Children match by key,
@@ -321,6 +413,11 @@ Answer these and write the answers into the table at the top of this document:
 5. Can a port module live in a second `source-directories` entry under
    `node_modules`, including through pnpm's symlinks?
 6. Does core `Text` render SGR embedded in `text`?
+7. Is a port that no Elm code uses missing from `app.ports`?
+8. Does `Time.every` fire under Node, and does its render reach the host?
+9. Does `Http.get` work after `globalThis.XMLHttpRequest` is set from `xhr2`?
+10. When one update returns both `TeaUI.focus` and a new tree, do both arrive
+    before a microtask queued by the first one runs?
 
 Done when: pressing `c` and clicking the button both increment the counter in a
 real terminal and under `TestProgram`.
@@ -334,7 +431,10 @@ real terminal and under `TestProgram`.
    `{ports}` object.
 4. Tests feed hand-written JSON trees and assert with snapshots: create,
    update, remove, keyed reorder, handler fires with the right path and `gen`,
-   stale-`ack` value is ignored, Elm throwing restores the terminal.
+   stale-`ack` value is ignored, Elm throwing restores the terminal, a
+   `focus` command sent before its node's `render` still lands, the `ports`
+   callback runs before the first tree, a resize is sent only when
+   `teauiResize` exists.
 
 Done when: a test mounts a tree with a `Button`, sends a click with
 `t.sendMouse`, and observes the event on the fake `teauiIn`.
@@ -343,11 +443,14 @@ Done when: a test mounts a tree with a `Button`, sends a click with
 
 1. `TeaUI`, `TeaUI.Attr`, `TeaUI.Events`, and the internal modules, for
    `stack`, `box`, `text`, `button`, `input`, `space`, `separator`.
-2. `elm-test`: encoder output, path routing, dropped stale events, batch
+2. The wrapper from Commands and subscriptions, with `TeaUI.exit`,
+   `TeaUI.focus`, and `TeaUI.onResize`.
+3. `elm-test`: encoder output, path routing, dropped stale events, batch
    folding, protocol version mismatch.
-3. `examples/counter`, and one e2e test that compiles it and drives it with
-   `TestProgram`.
-4. Contract fixtures: a script compiles a small Elm worker, writes the encoded
+4. `examples/counter`, and one e2e test that compiles it and drives it with
+   `TestProgram`. A second example uses `Time.every` and an app port, and
+   its e2e test checks both reach the model.
+5. Contract fixtures: a script compiles a small Elm worker, writes the encoded
    trees for a set of sample views to `packages/elm/fixtures/*.json`, and those
    files are committed. Switch Phase 1's host tests to read the same files.
 
@@ -368,6 +471,8 @@ Done when: `node packages/elm/examples/counter/run.mjs` works in a terminal.
   strings, and the host supplies a function that indexes into them. Decide per
   component; list anything left out in the README.
 - `TeaUI.lazy`, if encoding the whole tree per update shows up in profiles.
+- The HTTP recipe in the README, and its e2e test (`xhr2` as a dev dependency
+  only).
 
 Done when: every component in `packages/cli/lib/examples/catalog.ts` is either
 exposed in Elm or listed as unsupported, and a test fails if a new one is added
@@ -387,6 +492,7 @@ without doing either.
 - `TeaUI.Test`: start a program, fire a handler by selector, assert on the
   tree, in pure Elm.
 - `once` mode for non-TTY output.
+- The effect-as-data entry point, if queries or simulated effects are wanted.
 - Remove `"private": true` and publish.
 
 ## Testing
