@@ -1,4 +1,6 @@
-import {afterEach, beforeAll, describe, expect, it} from 'vitest'
+import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
+import {removeAnsi} from '@teaui/core'
+import {run} from '../lib/run.js'
 import type {ElmModules} from '../lib/loadElm.js'
 import {compileExample} from './compile.js'
 import {ELM} from './elm.js'
@@ -53,5 +55,22 @@ describe.skipIf(!ELM)('examples/counter', () => {
     app.key('q')
     await app.settle()
     expect(app.exits).toEqual([1])
+  })
+
+  it('prints one frame when stdout is not a terminal', async () => {
+    const write = vi
+      .spyOn(process.stdout, 'write')
+      .mockImplementation(() => true)
+    try {
+      // vitest's stdout is not a TTY, so the default mode is 'once'
+      const result = await run(Elm.Main, {size: {width: 32, height: 24}})
+      expect('output' in result).toBe(true)
+      const printed = removeAnsi(String(write.mock.calls[0][0]))
+      expect(printed).toContain('Count: 0')
+      // as tall as the view, not the 24 rows of the terminal
+      expect(printed.trimEnd().split('\n').length).toBeLessThan(10)
+    } finally {
+      write.mockRestore()
+    }
   })
 })

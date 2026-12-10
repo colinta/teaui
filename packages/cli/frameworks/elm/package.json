@@ -1,0 +1,18 @@
+{
+  "name": "{{name}}",
+  "license": "",
+  "type": "module",
+  "scripts": {
+    "build": "teaui-elm build",
+    "start": "teaui-elm build && node run.mjs",
+    "dev": "teaui-elm dev"
+  },
+  "private": true,
+  "dependencies": {
+    "@teaui/core": "latest",
+    "@teaui/elm": "latest"
+  },
+  "devDependencies": {
+    "elm": "0.19.2-0"
+  }
+}
