@@ -100,7 +100,8 @@ pnpm run test               # Run all tests
 1. Create `packages/core/lib/components/MyComponent.ts` extending `View`,
    `ComposedView` (built from subviews), or `Container` (accepts children)
 2. Export from `packages/core/lib/components/index.ts`
-3. Add to both reconcilers' `createInstance` switch
+3. Add it to `createView` in `packages/core/lib/elements.ts`, the element
+   table that the React and Elm reconcilers share
 4. Add JSX type declarations and wrapper component in
    `packages/react/lib/components.tsx`
 5. Add tests in `packages/core/tests/components/`
@@ -108,9 +109,12 @@ pnpm run test               # Run all tests
    `packages/cli/lib/examples/samples/` and register the component in
    `packages/cli/lib/examples.ts`. React samples use TSX and JSX, not
    `createElement`.
+7. Add `@teaui/elm` support: the Elm element, attributes, events, and Elm CLI
+   example. Follow the `teaui-elm-components` skill
+   (`.agents/skills/teaui-elm-components/SKILL.md`).
 
 Whenever an existing component's props, behavior, or rendered output changes,
-update its CLI example at the same time. Keep the prop metadata (including Core,
+update its CLI examples (Core, React, and Elm) at the same time. Keep the prop metadata (including Core,
 React, or shared availability), runnable snippets, render implementation, and
 CLI example tests in sync with the component.
 
