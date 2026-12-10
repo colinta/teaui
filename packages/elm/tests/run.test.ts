@@ -197,6 +197,49 @@ describe('run', () => {
     expect(error).toHaveBeenCalledWith(crash)
   })
 
+  it('logs every message to the debug file', async () => {
+    const {mkdtempSync, readFileSync} = await import('node:fs')
+    const {tmpdir} = await import('node:os')
+    const {join} = await import('node:path')
+    const file = join(mkdtempSync(join(tmpdir(), 'teaui-elm-debug-')), 'log')
+    useTestScreen()
+    const elm = fakeElm({
+      tree: {t: 'tui-button', p: {title: 'Go', hotKey: 'g'}, on: ['onClick']},
+    })
+    await run(elm.main, {
+      size: {width: 20, height: 3},
+      mode: 'interactive',
+      interceptConsole: false,
+      debug: file,
+    })
+    await settle()
+    started!.program.sendEvent({
+      type: 'key',
+      name: 'g',
+      char: 'g',
+      full: 'g',
+      ctrl: false,
+      alt: false,
+      gui: false,
+      shift: false,
+    })
+    await settle()
+    await new Promise(resolve => setTimeout(resolve, 20))
+    const lines = readFileSync(file, 'utf8')
+      .trim()
+      .split('\n')
+      .map(line => JSON.parse(line))
+    expect(
+      lines.map(({direction, message}) => [
+        direction,
+        message.type ?? 'events',
+      ]),
+    ).toEqual([
+      ['fromElm', 'render'],
+      ['toElm', 'events'],
+    ])
+  })
+
   it('exits when Elm sends exit', async () => {
     useTestScreen()
     const elm = fakeElm()

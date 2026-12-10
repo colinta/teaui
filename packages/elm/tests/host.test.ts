@@ -162,6 +162,18 @@ describe('ElmHost', () => {
       ])
     })
 
+    it('sends a click on a button', async () => {
+      const h = mountHost({width: 10, height: 1})
+      h.render({t: 'tui-button', p: {title: 'Go'}, on: ['onClick']})
+      const column = h.text().indexOf('Go')
+      h.t.sendMouse('mouse.button.down', {x: column, y: 0})
+      h.t.sendMouse('mouse.button.up', {x: column, y: 0})
+      await settle()
+      expect(h.sent.flatMap(message => message.events)).toEqual([
+        {path: [], name: 'onClick', args: []},
+      ])
+    })
+
     it('reports paths in the applied tree', async () => {
       const h = mountHost()
       const button = {
