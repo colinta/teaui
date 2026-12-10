@@ -12,6 +12,13 @@
     "url": "https://github.com/colinta/teaui"
   },
   "homepage": "https://github.com/colinta/teaui",
+  "exports": {
+    ".": {
+      "types": "./.dist/index.d.ts",
+      "import": "./.dist/index.js",
+      "default": "./.dist/index.js"
+    }
+  },
   "main": ".dist/index.js",
   "types": ".dist/index.d.ts",
   "bin": {

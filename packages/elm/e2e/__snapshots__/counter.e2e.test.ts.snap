@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`examples/counter > renders the first view 1`] = `
+"
+ Count: 0
+
+ [ -1 ] [ +1 ]
+
+
+ + and - to count, q to quit"
+`;
