@@ -376,6 +376,9 @@ importers:
       '@teaui/core':
         specifier: workspace:*
         version: link:../core
+      '@teaui/elm':
+        specifier: workspace:*
+        version: link:../elm
       '@teaui/image':
         specifier: workspace:*
         version: link:../image

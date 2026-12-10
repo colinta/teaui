@@ -26,8 +26,9 @@
   "scripts": {
     "prepublishOnly": "pnpm build",
     "clean": "rm -rf .dist/",
-    "_build": "pnpm clean && pnpm tsc && cp -r frameworks .dist/ && cp lib/examples/samples/*.core.js lib/examples/samples/*.react.tsx .dist/examples/samples/",
-    "build": "node ../../shared/check.js"
+    "_build": "pnpm clean && pnpm tsc && cp -r frameworks .dist/ && cp lib/examples/samples/*.core.js lib/examples/samples/*.react.tsx .dist/examples/samples/ && mkdir -p .dist/examples/samples/elm/Samples && cp lib/examples/samples/elm/samples.js .dist/examples/samples/elm/ && cp lib/examples/samples/elm/Samples/*.elm .dist/examples/samples/elm/Samples/",
+    "build": "node ../../shared/check.js",
+    "elm-samples": "node scripts/elm-samples.mjs"
   },
   "keywords": [
     "curses",
@@ -47,6 +48,7 @@
   "dependencies": {
     "@teaui/code": "workspace:*",
     "@teaui/core": "workspace:*",
+    "@teaui/elm": "workspace:*",
     "@teaui/image": "workspace:*",
     "@teaui/react": "workspace:*",
     "@teaui/subprocess": "workspace:*",

@@ -19,5 +19,6 @@
   },
   "env": {
     "builtin": true
-  }
+  },
+  "ignorePatterns": ["packages/cli/lib/examples/samples/elm/samples.js"]
 }

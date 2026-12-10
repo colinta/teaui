@@ -3,11 +3,12 @@
 import {Command} from 'commander'
 import {create} from './index.js'
 import {expandCommandAbbreviation} from './commandAbbreviation.js'
-import type {Framework} from './examples/samples/types.js'
+import type {CliFramework} from './examples.js'
 
 interface ExampleOptions {
   react?: boolean
   core?: boolean
+  elm?: boolean
 }
 
 const program = new Command()
@@ -23,6 +24,7 @@ program
   .argument('[name]', 'Example name or unique abbreviation')
   .option('--react', 'Show the @teaui/react example (default)')
   .option('--core', 'Show the @teaui/core example')
+  .option('--elm', 'Show the @teaui/elm example')
   .action(async (name: string | undefined, options: ExampleOptions) => {
     try {
       const framework = exampleFramework(options)
@@ -30,7 +32,11 @@ program
       process.stdout.write(
         name
           ? await showExample(name, framework)
-          : listExamples(options.react || options.core ? framework : undefined),
+          : listExamples(
+              options.react || options.core || options.elm
+                ? framework
+                : undefined,
+            ),
       )
     } catch (error) {
       console.error(error instanceof Error ? error.message : String(error))
@@ -43,12 +49,12 @@ program
   .description('Create a new TeaUI application')
   .argument('<name>', 'Name of the application')
   .requiredOption(
-    '-f, --framework <framework> (none, react)',
+    '-f, --framework <framework> (none, react, elm)',
     'Framework to use',
     value => {
-      if (!['react', 'none'].includes(value)) {
+      if (!['react', 'none', 'elm'].includes(value)) {
         throw new Error(
-          `Invalid framework: ${value}. Must be one of: react, none`,
+          `Invalid framework: ${value}. Must be one of: react, none, elm`,
         )
       }
       return value
@@ -69,9 +75,12 @@ expandCommandAbbreviation(
 )
 program.parse()
 
-function exampleFramework(options: ExampleOptions): Framework {
-  if (options.react && options.core) {
-    throw new Error('Choose either --react or --core, not both.')
+function exampleFramework(options: ExampleOptions): CliFramework {
+  const chosen = (['react', 'core', 'elm'] as const).filter(
+    framework => options[framework],
+  )
+  if (chosen.length > 1) {
+    throw new Error(`Choose one of ${chosen.map(f => `--${f}`).join(', ')}.`)
   }
-  return options.core ? 'core' : 'react'
+  return chosen[0] ?? 'react'
 }

@@ -75,7 +75,21 @@ import type {
   Framework,
 } from './examples/samples/types.js'
 
+import {
+  captureElmExample,
+  ELM_EXAMPLES,
+  ELM_UNSUPPORTED,
+  elmExampleSource,
+} from './examples/elm.js'
+
 export type {Framework} from './examples/samples/types.js'
+
+/**
+ * The frameworks `teaui example` shows. Elm examples are kept apart from the
+ * Core and React ones (see `examples/elm.ts`), and show the Core props, which
+ * are the props Elm sets.
+ */
+export type CliFramework = Framework | 'elm'
 
 export const EXAMPLES: readonly ComponentExample<Availability>[] = [
   accordionExample,
@@ -153,7 +167,11 @@ const PROPS_COLUMNS: Column<ExampleProp>[] = [
   {key: 'description', title: 'Description'},
 ]
 
-export function listExamples(framework?: Framework): string {
+export function listExamples(framework?: CliFramework): string {
+  if (framework === 'elm') {
+    return listElmExamples()
+  }
+
   const components = framework
     ? COMPONENTS.filter(component => isAvailableIn(component, framework))
     : COMPONENTS
@@ -192,9 +210,33 @@ ${usage}
 `
 }
 
+function listElmExamples(): string {
+  const nameWidth = Math.max(
+    ...COMPONENTS.map(component => component.name.length),
+  )
+  const examples = COMPONENTS.map(component => {
+    const name = component.name.padEnd(nameWidth)
+    const unsupported = ELM_UNSUPPORTED[component.name]
+    const status = ELM_EXAMPLES[component.name]
+      ? 'ready'
+      : unsupported
+        ? `unsupported (${unsupported})`
+        : 'todo'
+    return `  ${name}  ${status}`
+  }).join('\n')
+
+  return `\
+Component examples (Elm):
+
+${examples}
+
+Run teaui example <name> --elm.
+`
+}
+
 export async function showExample(
   name: string,
-  framework: Framework = 'react',
+  framework: CliFramework = 'react',
 ): Promise<string> {
   const component = findComponent(name, framework)
 
@@ -209,13 +251,24 @@ export async function showExample(
     throw new Error(`Example not implemented yet: ${component.name}`)
   }
 
-  const source = example.source[framework]
-  const render = example.render[framework]
+  const elmExample =
+    framework === 'elm' ? ELM_EXAMPLES[example.name] : undefined
+  const source =
+    framework === 'elm'
+      ? elmExample && (() => elmExampleSource(elmExample))
+      : example.source[framework]
+  const render =
+    framework === 'elm'
+      ? elmExample && (() => captureElmExample(elmExample))
+      : example.render[framework]
   if (!isAvailableIn(example, framework) || !source || !render) {
     throw new Error(`Example unavailable for ${framework}: ${component.name}`)
   }
 
-  const props = renderPropsTable(example.props, framework)
+  const props = renderPropsTable(
+    example.props,
+    framework === 'elm' ? 'core' : framework,
+  )
   const code = source()
   const output = await render()
 
@@ -235,7 +288,7 @@ ${indent(output)}
 
 function findComponent(
   query: string,
-  framework: Framework,
+  framework: CliFramework,
 ): ComponentDefinition | undefined {
   const normalizedQuery = query.trim().toLowerCase()
   if (!normalizedQuery) {
@@ -283,8 +336,11 @@ function findImplementedExample(
 
 function isAvailableIn(
   component: ComponentDefinition,
-  framework: Framework,
+  framework: CliFramework,
 ): boolean {
+  if (framework === 'elm') {
+    return component.name in ELM_EXAMPLES
+  }
   return (
     component.availability === 'both' || component.availability === framework
   )
