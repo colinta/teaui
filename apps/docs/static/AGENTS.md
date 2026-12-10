@@ -116,6 +116,7 @@ Core/OOP components are exported by `@teaui/core`. Most have React wrappers with
 - [Calendar](https://colinta.github.io/teaui/docs/components/calendar) — Use to select a date or date range.
 - [Checkbox](https://colinta.github.io/teaui/docs/components/checkbox) — Use for an independently selectable boolean option.
 - [Dropdown](https://colinta.github.io/teaui/docs/components/dropdown) — Use to choose one or more values from a compact popup list.
+- [Picker](https://colinta.github.io/teaui/docs/components/picker) — Use to choose one or more values from an always-visible list, e.g. in an inline CLI prompt.
 - [FontStyle](https://colinta.github.io/teaui/docs/components/font-style) — Use to let users choose bold, italic, underline, and strikethrough styles.
 - [HotKey](https://colinta.github.io/teaui/docs/components/hotkey) — Use to register a focused-independent keyboard shortcut.
 - [Input](https://colinta.github.io/teaui/docs/components/input) — Use to edit single-line or multiline text.

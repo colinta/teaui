@@ -1,0 +1,96 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Picker > filtering > filters the choices as the query is typed 1`] = `
+"/ er
+› Blueberry
+  Cherry"
+`;
+
+exports[`Picker > filtering > uses a custom filter 1`] = `
+"/ b
+› Banana
+  Blueberry"
+`;
+
+exports[`Picker > form > draws the error arrow when invalid 1`] = `
+"
+ Pick one
+
+→ › Apple
+    Apricot
+    Banana
+    Blueberry
+    Cherry
+    Coconut"
+`;
+
+exports[`Picker > keyboard > scrolls to keep the cursor visible 1`] = `
+"  Apricot          █
+  Banana           █
+› Blueberry"
+`;
+
+exports[`Picker > keyboard > toggles with space and submits all values in multiple mode 1`] = `
+"  ☑ Apple
+  ☐ Apricot
+› ☑ Banana
+  ☐ Blueberry
+  ☑ Cherry
+  ☐ Coconut"
+`;
+
+exports[`Picker > mouse > scrolls with the wheel without moving the cursor 1`] = `
+"  Banana
+  Blueberry        █
+  Cherry           █"
+`;
+
+exports[`Picker > rendering > renders a scrollbar when the choices do not fit 1`] = `
+"› Apple            █
+  Apricot          █
+  Banana"
+`;
+
+exports[`Picker > rendering > renders multi-line labels 1`] = `
+"› One
+  first
+  Two
+  second"
+`;
+
+exports[`Picker > rendering > renders multiple selection with checkboxes 1`] = `
+"› ☐ Apple
+  ☑ Apricot
+  ☐ Banana
+  ☐ Blueberry
+  ☑ Cherry
+  ☐ Coconut"
+`;
+
+exports[`Picker > rendering > renders single selection with a selected value 1`] = `
+"  ◯ Apple
+  ◯ Apricot
+› ⦿ Banana
+  ◯ Blueberry
+  ◯ Cherry
+  ◯ Coconut"
+`;
+
+exports[`Picker > rendering > renders single selection without markers 1`] = `
+"› Apple
+  Apricot
+  Banana
+  Blueberry
+  Cherry
+  Coconut"
+`;
+
+exports[`Picker > rendering > renders the filter placeholder 1`] = `
+"/ Type to filter
+› Apple
+  Apricot
+  Banana
+  Blueberry
+  Cherry
+  Coconut"
+`;

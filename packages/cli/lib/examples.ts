@@ -40,6 +40,7 @@ import {modalExample} from './examples/samples/modal.js'
 import {mouseExample} from './examples/samples/mouse.js'
 import {pageExample} from './examples/samples/page.js'
 import {paneExample} from './examples/samples/pane.js'
+import {pickerExample} from './examples/samples/picker.js'
 import {placementExample} from './examples/samples/placement.js'
 import {plotExample} from './examples/samples/plot.js'
 import {pressableExample} from './examples/samples/pressable.js'
@@ -118,6 +119,7 @@ export const EXAMPLES: readonly ComponentExample<Availability>[] = [
   mouseExample,
   pageExample,
   paneExample,
+  pickerExample,
   placementExample,
   plotExample,
   pressableExample,

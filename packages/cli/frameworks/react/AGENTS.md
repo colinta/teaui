@@ -48,6 +48,7 @@ Most components accept common view props: `purpose`, `heading`, `x/y`, `width/he
 - `Checkbox` — boolean toggle. Props: `title?`, `value`, `onChange?`, `hotKey?`.
 - `ToggleGroup` — one-or-many segmented toggles. Props: `titles`, `selected`, `multiple?`, `padding?`, `direction?`, `onChange?`.
 - `Dropdown<T>` — popup selector. Props: `choices`, `title?`, `multiple?`, `selected?`, `onSelect?`.
+- `Picker<T>` — always-visible list selector (keyboard and mouse). Props: `choices`, `multiple?`, `selected?`, `onSubmit?`, `filterable?`, `filter?`, `wrapAround?`.
 - `Input` — text input. Props: `value?`, `placeholder?`, `wrap?`, `multiline?`, `font?`, `onChange?`, `onSubmit?`.
 - `Slider` — ranged input. Props: `direction?`, `border?`, `buttons?`, `range?`, `value?`, `step?`, `onChange?`. Helpers: `.horizontal/.vertical`.
 - `Progress` — progress bar. Props: `direction?`, `min?`, `max?`, `value?`, `showPercent?`, `location?`.

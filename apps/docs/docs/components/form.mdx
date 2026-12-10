@@ -62,6 +62,7 @@ type FormErrors = FormError[]
 | [`FontStyle`](./font-style)                    | `unknown` (a `FontStyleValue`)                                                        |
 | [`RadioGroup`](./radio)                        | depends on the value; not reported when nothing is selected                           |
 | [`Dropdown`](./dropdown)                       | depends on the value; multiple selections are one array, typed by the choices' values |
+| [`Picker`](./picker)                           | depends on the value; multiple selections are one array, typed by the choices' values |
 | [`Calendar`](./calendar)                       | `date`, or `dateRange` once both ends of a range are selected                         |
 
 Inputs with an empty `formName` (the default) are not part of the form. Disabled inputs are included.

@@ -42,6 +42,7 @@ import {
   Keyboard,
   Mouse,
   Pane,
+  Picker,
   H2,
   H3,
   H4,
@@ -218,6 +219,9 @@ function createInstance(type: string, props: Props): any {
     case 'dropdown':
     case 'tui-dropdown':
       return new Dropdown(props as any)
+    case 'picker':
+    case 'tui-picker':
+      return new Picker(props as any)
     case 'font-style':
     case 'tui-font-style':
       return new FontStyle(props as any)

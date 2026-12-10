@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
             'components/input',
             'components/slider',
             'components/dropdown',
+            'components/picker',
             'components/toggle-group',
             'components/font-style',
             'components/form',

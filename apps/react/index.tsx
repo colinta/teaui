@@ -14,6 +14,7 @@ import {GridTab} from './grid.js'
 import {WindowsTab} from './windows.js'
 import {StylesTab} from './styles.js'
 import {ListTab} from './scrollable-list.js'
+import {PickerTab} from './picker.js'
 import {WidgetsTab} from './widgets.js'
 import {AtTab} from './at.js'
 import {AlignmentTab} from './alignment.js'
@@ -75,6 +76,9 @@ function Demo() {
             </Tabs.Section>
             <Tabs.Section title="List">
               <ListTab />
+            </Tabs.Section>
+            <Tabs.Section title="Picker">
+              <PickerTab />
             </Tabs.Section>
             <Tabs.Section title="Code">
               <CodeTab />

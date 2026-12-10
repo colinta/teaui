@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Picker > filters in React 1`] = `
+"/ rr
+› Cherry"
+`;
+
+exports[`Picker > keeps toggled values when the parent re-renders 1`] = `
+"› ☑ Apple
+  ☐ Banana
+  ☑ Cherry"
+`;
+
+exports[`Picker > submits a single value 1`] = `
+"› Apple
+  Banana
+  Cherry"
+`;

@@ -36,6 +36,8 @@ import type {
   Digits as WrDigits,
   Drawer as WrDrawer,
   Pane as WrPane,
+  Picker as WrPicker,
+  PickerFilter,
   Pressable as WrPressable,
   Dropdown as WrDropdown,
   FontStyle as WrFontStyle,
@@ -166,6 +168,29 @@ export interface DropdownSelectMultiple<T> extends SharedDropdownProps<T> {
 }
 
 export type DropdownProps<T> = DropdownSelectOne<T> | DropdownSelectMultiple<T>
+export interface SharedPickerProps<T>
+  extends ViewProps, AnimatedProps<WrPicker<any, any>> {
+  choices: [string, T][]
+  filterable?: boolean
+  filter?: PickerFilter<T>
+  wrapAround?: boolean
+  formName?: string
+  isEnabled?: boolean
+}
+
+export interface PickerSelectOne<T> extends SharedPickerProps<T> {
+  multiple?: false
+  selected?: T
+  onSubmit?: (value: T) => void
+}
+
+export interface PickerSelectMultiple<T> extends SharedPickerProps<T> {
+  multiple: true
+  selected?: readonly T[]
+  onSubmit?: (values: T[]) => void
+}
+
+export type PickerProps<T> = PickerSelectOne<T> | PickerSelectMultiple<T>
 export type HotKeyProps = Simplify<TUIView<typeof WrHotKey>>
 export type KeyboardProps = Simplify<TUIContainer<typeof WrKeyboard>>
 export type MouseProps = Simplify<TUIContainer<typeof WrMouse>>
@@ -271,6 +296,7 @@ declare module 'react' {
       'tui-console': WithRef<ConsoleProps, WrConsoleLog>
       'tui-digits': WithRef<DigitsProps, WrDigits>
       'tui-dropdown': WithRef<DropdownProps<any>, WrDropdown<any, any>>
+      'tui-picker': WithRef<PickerProps<any>, WrPicker<any, any>>
       'tui-font-style': WithRef<FontStyleProps, WrFontStyle>
       'tui-geometry': WithRef<GeometryProps, WrGeometry>
       'tui-header': WithRef<HeaderProps, WrHeader>
@@ -539,6 +565,9 @@ export const Digits = forwardRef<WrDigits, DigitsProps>(
 )
 export function Dropdown<T>(reactProps: DropdownProps<T>): JSX.Element {
   return <tui-dropdown {...(reactProps as DropdownProps<any>)} />
+}
+export function Picker<T>(reactProps: PickerProps<T>): JSX.Element {
+  return <tui-picker {...(reactProps as PickerProps<any>)} />
 }
 export const FontStyle = forwardRef<WrFontStyle, FontStyleProps>(
   function FontStyle(reactProps, ref): JSX.Element {

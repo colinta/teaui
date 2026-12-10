@@ -1,0 +1,78 @@
+---
+title: Picker
+---
+
+import Example from '@site/src/components/Example'
+
+# Picker
+
+An always-visible list of choices, picked with the keyboard or the mouse. Unlike [Dropdown](./dropdown), the choices are shown inline, which suits inline CLIs and prompts.
+
+<Example name="picker" title="Picker" />
+
+One cursor follows both the keyboard and the mouse:
+
+- **Up/Down** move the cursor, wrapping around at the ends (unless `wrapAround` is `false`).
+- **Enter** or a **click** submits the choice under the cursor. In `multiple` mode, **Space** or a click toggles a choice, and **Enter** submits every selected value.
+- **Moving the mouse** over a choice moves the cursor to it, and the **wheel** scrolls.
+- **Typing** jumps to the first choice that starts with the typed letters. The letters are forgotten after a one second pause.
+- With `filterable`, typing and pasting edit a filter query instead, **Backspace** deletes, and **Escape** clears it.
+
+## Props
+
+| Prop         | Type                                                  | Default | Description                                                               |
+| ------------ | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------- |
+| `choices`    | `[string, T][]`                                       | —       | Array of [label, value] pairs. Labels may span several lines              |
+| `multiple`   | `boolean`                                             | `false` | Allow multiple selection                                                  |
+| `selected`   | `T \| T[]`                                            | —       | Selected value(s). Updates only apply when the value changes              |
+| `onSubmit`   | `(value: T) => void` / `(values: T[]) => void`        | —       | Called on Enter or click (single), or on Enter (multiple)                 |
+| `filterable` | `boolean`                                             | `false` | Show a filter query above the choices                                     |
+| `filter`     | `(query: string, label: string, value: T) => boolean` | —       | Custom match; defaults to a case-insensitive substring match on the label |
+| `wrapAround` | `boolean`                                             | `true`  | Moving past the first or last choice wraps to the other end               |
+| `isEnabled`  | `boolean`                                             | `true`  | Dimmed and not interactive when `false`                                   |
+| `formName`   | `string`                                              | `''`    | The name of this value in its [Form](./form)                              |
+
+Single selection shows `◯`/`⦿` markers once a value is selected; multiple selection always shows `☐`/`☑`. The picker's natural height fits every choice, so filtering doesn't resize it. A shorter height scrolls, keeping the cursor visible, and shows a scrollbar.
+
+## Inline CLIs
+
+```js
+import {Picker, Screen} from '@teaui/core'
+
+const [screen] = await Screen.start(
+  new Picker({
+    choices: [
+      ['Patch', 'patch'],
+      ['Minor', 'minor'],
+      ['Major', 'major'],
+    ],
+    onSubmit: value => {
+      screen.stop()
+      console.info(`Releasing a ${value} version`)
+      process.exit(0)
+    },
+  }),
+  {quitChar: 'C-c', display: {mode: 'inline', height: 'natural'}},
+)
+```
+
+<details>
+<summary>Core API</summary>
+
+```js
+import {Picker} from '@teaui/core'
+
+new Picker({
+  choices: [
+    ['Red', 'red'],
+    ['Green', 'green'],
+    ['Blue', 'blue'],
+  ],
+  multiple: true,
+  filterable: true,
+  selected: ['red'],
+  onSubmit: values => console.info(values),
+})
+```
+
+</details>

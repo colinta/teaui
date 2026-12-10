@@ -42,6 +42,7 @@ export const COMPONENTS: readonly ComponentDefinition[] = [
   component('mouse'),
   component('page'),
   component('pane'),
+  component('picker'),
   component('placement'),
   component('plot'),
   component('pressable'),

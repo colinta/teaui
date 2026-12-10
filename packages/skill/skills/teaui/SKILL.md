@@ -440,6 +440,21 @@ Props: `direction`, `range` (`[min,max]`), `value`, `step` (required if `buttons
 
 Props: `title`, `choices` (`[label, value][]`), `selected`, `onSelect`, `multiple` (with `multiple`, `selected` is `T[]` and `onSelect` gets `T[]`).
 
+#### `Picker<T>` — always-visible list selector
+
+```tsx
+<Picker
+  choices={[
+    ['Patch', 'patch'],
+    ['Minor', 'minor'],
+    ['Major', 'major'],
+  ]}
+  onSubmit={setRelease}
+/>
+```
+
+Props: `choices` (`[label, value][]`), `selected`, `onSubmit`, `multiple` (Space/click toggles, Enter submits `T[]`), `filterable` (type to filter; otherwise typing jumps to a matching choice), `filter`, `wrapAround` (default `true`). One cursor follows up/down and the mouse; Enter or a click submits. Good for inline CLIs (`display: {mode: 'inline', height: 'natural'}`).
+
 #### `Calendar` — month grid date picker
 
 ```tsx

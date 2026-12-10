@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`picker CLI component example > core displays and captures the exact executable sample 1`] = `
+"Single selection              
+› Apple                       
+  Banana                      
+  Cherry                      
+  Durian                      
+Multiple, filterable          
+/ Type to filter              
+› ☐ Apple                     
+  ☑ Banana                    
+  ☐ Cherry                    
+  ☐ Durian                    
+Picked: nothing yet           "
+`;
+
+exports[`picker CLI component example > react displays and captures the exact executable sample 1`] = `
+"Single selection              
+› Apple                       
+  Banana                      
+  Cherry                      
+  Durian                      
+Multiple, filterable          
+/ Type to filter              
+› ☐ Apple                     
+  ☑ Banana                    
+  ☐ Cherry                    
+  ☐ Durian                    
+Picked: nothing yet           "
+`;
