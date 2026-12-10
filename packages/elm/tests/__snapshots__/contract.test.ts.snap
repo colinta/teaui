@@ -60,6 +60,11 @@ three          █
                █"
 `;
 
+exports[`contract fixtures > renders 'picker' 1`] = `
+"› ☐ Red
+  ☑ Blue"
+`;
+
 exports[`contract fixtures > renders 'sections' 1`] = `
 "   One  Two
 ┌╴━━━━━╶────╶────────────────┐

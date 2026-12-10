@@ -8,8 +8,8 @@ module TeaUI.Attr exposing
     , gap, direction, location, alignment, background, purpose, heading, isVisible, isEnabled, debug
     , title, text, placeholder, value, boolValue, floatValue, jsonValue, hotKey
     , style, formatStyle, font, wrap, ellipsis, multiline, secret, border, align
-    , isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, activeIndex, selectedIndex
-    , range, step, formName, titles, choices, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
+    , isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, selectedValue, selectedValues, activeIndex, selectedIndex
+    , range, step, formName, titles, choices, filterable, wrapAround, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
     , canvasSet, canvasUnset, canvasLine, canvasRect, canvasFillRect, canvasCircle, canvasFillCircle, canvasClear
     , showScrollbars, keepAtBottom, cellPadding, dim, dismissOnEsc, dismissOnClick, hidesWhenClosed
     , layout, resizable, movable, showClose, showMinimize, showMaximize, isMinimized, isMaximized
@@ -55,8 +55,8 @@ Anything not covered here can be set with [`string`](#string), [`int`](#int),
 
 # State
 
-@docs isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, activeIndex, selectedIndex
-@docs range, step, formName, titles, choices, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
+@docs isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, selectedValue, selectedValues, activeIndex, selectedIndex
+@docs range, step, formName, titles, choices, filterable, wrapAround, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
 @docs canvasSet, canvasUnset, canvasLine, canvasRect, canvasFillRect, canvasCircle, canvasFillCircle, canvasClear
 @docs showScrollbars, keepAtBottom, cellPadding, dim, dismissOnEsc, dismissOnClick, hidesWhenClosed
 @docs layout, resizable, movable, showClose, showMinimize, showMaximize, isMinimized, isMaximized
@@ -550,6 +550,21 @@ selectedIndexes =
     ints "selected"
 
 
+{-| The selected choice of a dropdown or picker, by the value you sent with it
+in `choices`.
+-}
+selectedValue : Value -> Attribute msg
+selectedValue =
+    json "selected"
+
+
+{-| The selected choices of a multiple dropdown or picker, by value.
+-}
+selectedValues : List Value -> Attribute msg
+selectedValues values =
+    json "selected" (Encode.list identity values)
+
+
 {-| -}
 activeIndex : Int -> Attribute msg
 activeIndex =
@@ -588,11 +603,27 @@ titles =
     strings "titles"
 
 
-{-| A dropdown's choices: a label and the value `onSelectValue` reports.
+{-| A dropdown's or picker's choices: a label, and the value that
+`onSelectValue` (dropdown) or `onSubmitValue` (picker) reports.
 -}
 choices : List ( String, Value ) -> Attribute msg
 choices list =
     json "choices" (Encode.list (\( label, choice ) -> Encode.list identity [ Encode.string label, choice ]) list)
+
+
+{-| Whether a picker filters its choices as you type.
+-}
+filterable : Bool -> Attribute msg
+filterable =
+    bool "filterable"
+
+
+{-| Whether a picker's cursor wraps from the last choice to the first (default
+`True`).
+-}
+wrapAround : Bool -> Attribute msg
+wrapAround =
+    bool "wrapAround"
 
 
 {-| A table's columns.

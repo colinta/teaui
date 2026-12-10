@@ -1,0 +1,26 @@
+{
+  "width": 20,
+  "height": 4,
+  "tree": {
+    "t": "tui-picker",
+    "p": {
+      "choices": [
+        [
+          "Red",
+          "red"
+        ],
+        [
+          "Blue",
+          "blue"
+        ]
+      ],
+      "multiple": true,
+      "selected": [
+        "blue"
+      ]
+    },
+    "on": [
+      "onSubmit"
+    ]
+  }
+}

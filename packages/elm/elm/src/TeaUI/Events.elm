@@ -2,7 +2,7 @@ module TeaUI.Events exposing
     ( on, onArgs
     , onClick, onPress, onDismiss, onClose, onActivate
     , onInput, onSubmit, onCheck, onSlide, onChangeIndex, onChangeValue, onToggleGroup
-    , onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
+    , onSelectRow, onSelectValue, onSelectValues, onSubmitValue, onSubmitValues, onSelectionChange, onSort
     , onToggle, onMinimize, onMaximize, onMove, onWindowResize, onLayout, onOffsetChange
     , onDateRange, onVisibleDate, onSubmitForm
     , KeyEvent, onKey, onPressKey, decodeKeyEvent
@@ -34,7 +34,7 @@ never reach your program.
 
 # Lists and tables
 
-@docs onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
+@docs onSelectRow, onSelectValue, onSelectValues, onSubmitValue, onSubmitValues, onSelectionChange, onSort
 
 
 # Layout
@@ -200,6 +200,21 @@ onSelectValue decoder toMsg =
 onSelectValues : Decoder a -> (List a -> msg) -> Attribute msg
 onSelectValues decoder toMsg =
     on "onSelect" (Decode.map toMsg (Decode.list decoder))
+
+
+{-| A picker's choice was submitted (Enter or click): the value you sent with
+it.
+-}
+onSubmitValue : Decoder a -> (a -> msg) -> Attribute msg
+onSubmitValue decoder toMsg =
+    on "onSubmit" (Decode.map toMsg decoder)
+
+
+{-| A multiple picker's choices were submitted.
+-}
+onSubmitValues : Decoder a -> (List a -> msg) -> Attribute msg
+onSubmitValues decoder toMsg =
+    on "onSubmit" (Decode.map toMsg (Decode.list decoder))
 
 
 {-| The selection of a selectable table changed: the rows you sent.

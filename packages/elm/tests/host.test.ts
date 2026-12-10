@@ -250,6 +250,30 @@ describe('ElmHost', () => {
     })
   })
 
+  describe('values chosen in a view', () => {
+    it("sends a picker's submitted value, as sent in its choices", async () => {
+      const h = mountHost({width: 20, height: 3})
+      h.render({
+        t: 'tui-picker',
+        id: 'picker',
+        p: {
+          choices: [
+            ['Red', {hex: '#f00'}],
+            ['Blue', {hex: '#00f'}],
+          ],
+        },
+        on: ['onSubmit'],
+      })
+      h.root.screen!.requestFocus(h.view('picker'))
+      h.t.sendKey('down')
+      h.t.sendKey('return')
+      await settle()
+      expect(h.sent.flatMap(message => message.events)).toEqual([
+        {path: [], name: 'onSubmit', args: [{hex: '#00f'}]},
+      ])
+    })
+  })
+
   describe('controlled props', () => {
     function mountInput() {
       const h = mountHost({width: 20, height: 1})

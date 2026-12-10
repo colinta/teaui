@@ -7,7 +7,7 @@ module TeaUI exposing
     , box, pane, callout, alert, modal, collapsible, drawer, geometry, trackMouse, space, separator, skeleton, spinner, progress
     , scrollable, scrollableDown, scrollableUp, scrollableLeft, scrollableRight, scrollableList
     , button, pressable, hotKey, keyboard, mouse
-    , input, checkbox, toggle, toggleGroup, slider, radioGroup, radio, dropdown, fontStyle, calendar, form, formSubmitButton
+    , input, checkbox, toggle, toggleGroup, slider, radioGroup, radio, dropdown, picker, fontStyle, calendar, form, formSubmitButton
     , table, tree, treeItem, grid, gridRow
     , tabs, tabsSection, accordion, accordionSection, page, pageSection
     , desktop, window, windowTitleBar
@@ -78,7 +78,7 @@ handlers, and can set it through props.
 
 # Inputs
 
-@docs input, checkbox, toggle, toggleGroup, slider, radioGroup, radio, dropdown, fontStyle, calendar, form, formSubmitButton
+@docs input, checkbox, toggle, toggleGroup, slider, radioGroup, radio, dropdown, picker, fontStyle, calendar, form, formSubmitButton
 
 
 # Data
@@ -641,6 +641,20 @@ radio attributes =
 dropdown : List (Attribute msg) -> Node msg
 dropdown attributes =
     node "tui-dropdown" attributes []
+
+
+{-| A list of choices, picked with the keyboard or mouse: `Attr.choices`,
+`Attr.selectedValue` (or `Attr.selectedValues`), and
+`TeaUI.Events.onSubmitValue` (or `onSubmitValues`). `Attr.filterable` adds
+type-to-filter.
+
+`Attr.multiple` is read when the picker is created: give the picker an
+`Attr.key` that changes with it to switch between single and multiple.
+
+-}
+picker : List (Attribute msg) -> Node msg
+picker attributes =
+    node "tui-picker" attributes []
 
 
 {-| -}

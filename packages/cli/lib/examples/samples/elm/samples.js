@@ -7258,6 +7258,127 @@ var $author$project$Samples$Placement$main = $author$project$TeaUI$program(
 			return $author$project$Samples$Placement$view;
 		}
 	});
+var $author$project$Samples$Picker$update = F2(
+	function (msg, _v0) {
+		if (!msg.$) {
+			var value = msg.a;
+			return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+		} else {
+			var values = msg.a;
+			return _Utils_Tuple2(
+				A2($elm$core$String$join, ', ', values),
+				$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Picker$Picked = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Picker$PickedMany = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$Samples$Picker$choices = A2(
+	$elm$core$List$map,
+	$elm$core$Tuple$mapSecond($elm$json$Json$Encode$string),
+	_List_fromArray(
+		[
+			_Utils_Tuple2('Apple', 'apple'),
+			_Utils_Tuple2('Banana', 'banana'),
+			_Utils_Tuple2('Cherry', 'cherry'),
+			_Utils_Tuple2('Durian', 'durian')
+		]));
+var $author$project$TeaUI$Attr$choices = function (list) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'choices',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (_v0) {
+				var label = _v0.a;
+				var choice = _v0.b;
+				return A2(
+					$elm$json$Json$Encode$list,
+					$elm$core$Basics$identity,
+					_List_fromArray(
+						[
+							$elm$json$Json$Encode$string(label),
+							choice
+						]));
+			},
+			list));
+};
+var $author$project$TeaUI$Attr$filterable = $author$project$TeaUI$Attr$bool('filterable');
+var $author$project$TeaUI$Events$onSubmitValue = F2(
+	function (decoder, toMsg) {
+		return A2(
+			$author$project$TeaUI$Events$on,
+			'onSubmit',
+			A2($elm$json$Json$Decode$map, toMsg, decoder));
+	});
+var $author$project$TeaUI$Events$onSubmitValues = F2(
+	function (decoder, toMsg) {
+		return A2(
+			$author$project$TeaUI$Events$on,
+			'onSubmit',
+			A2(
+				$elm$json$Json$Decode$map,
+				toMsg,
+				$elm$json$Json$Decode$list(decoder)));
+	});
+var $author$project$TeaUI$picker = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-picker', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$selectedValues = function (values) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'selected',
+		A2($elm$json$Json$Encode$list, $elm$core$Basics$identity, values));
+};
+var $author$project$Samples$Picker$view = function (picked) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(30),
+				$author$project$TeaUI$Attr$height(12)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Single selection'),
+				$author$project$TeaUI$picker(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$choices($author$project$Samples$Picker$choices),
+						A2($author$project$TeaUI$Events$onSubmitValue, $elm$json$Json$Decode$string, $author$project$Samples$Picker$Picked)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Multiple, filterable'),
+				$author$project$TeaUI$picker(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$choices($author$project$Samples$Picker$choices),
+						$author$project$TeaUI$Attr$multiple(true),
+						$author$project$TeaUI$Attr$filterable(true),
+						$author$project$TeaUI$Attr$selectedValues(
+						_List_fromArray(
+							[
+								$elm$json$Json$Encode$string('banana')
+							])),
+						A2($author$project$TeaUI$Events$onSubmitValues, $elm$json$Json$Decode$string, $author$project$Samples$Picker$PickedMany)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Picked: ' + picked)
+			]));
+};
+var $author$project$Samples$Picker$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2('nothing yet', $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Picker$update,
+		aI: $author$project$Samples$Picker$view
+	});
 var $author$project$TeaUI$pane = $author$project$TeaUI$node('tui-pane');
 var $author$project$Samples$Pane$view = A2(
 	$author$project$TeaUI$stackDown,
@@ -8836,26 +8957,6 @@ var $author$project$Samples$Dropdown$choices = A2(
 			_Utils_Tuple2('Banana', 'banana'),
 			_Utils_Tuple2('Cherry', 'cherry')
 		]));
-var $author$project$TeaUI$Attr$choices = function (list) {
-	return A2(
-		$author$project$TeaUI$Attr$json,
-		'choices',
-		A2(
-			$elm$json$Json$Encode$list,
-			function (_v0) {
-				var label = _v0.a;
-				var choice = _v0.b;
-				return A2(
-					$elm$json$Json$Encode$list,
-					$elm$core$Basics$identity,
-					_List_fromArray(
-						[
-							$elm$json$Json$Encode$string(label),
-							choice
-						]));
-			},
-			list));
-};
 var $author$project$TeaUI$dropdown = function (attributes) {
 	return A3($author$project$TeaUI$node, 'tui-dropdown', attributes, _List_Nil);
 };
@@ -10255,4 +10356,4 @@ var $author$project$Samples$Accordion$main = $author$project$TeaUI$program(
 			return $author$project$Samples$Accordion$view;
 		}
 	});
-_Platform_export({'Samples':{'Accordion':{'init':$author$project$Samples$Accordion$main($elm$json$Json$Decode$value)(0)},'Zstack':{'init':$author$project$Samples$Zstack$main($elm$json$Json$Decode$value)(0)},'Window':{'init':$author$project$Samples$Window$main($elm$json$Json$Decode$value)(0)},'Tree':{'init':$author$project$Samples$Tree$main($elm$json$Json$Decode$value)(0)},'TrackMouse':{'init':$author$project$Samples$TrackMouse$main($elm$json$Json$Decode$value)(0)},'ToggleGroup':{'init':$author$project$Samples$ToggleGroup$main($elm$json$Json$Decode$value)(0)},'Toggle':{'init':$author$project$Samples$Toggle$main($elm$json$Json$Decode$value)(0)},'Text':{'init':$author$project$Samples$Text$main($elm$json$Json$Decode$value)(0)},'Tabs':{'init':$author$project$Samples$Tabs$main($elm$json$Json$Decode$value)(0)},'Table':{'init':$author$project$Samples$Table$main($elm$json$Json$Decode$value)(0)},'Stack':{'init':$author$project$Samples$Stack$main($elm$json$Json$Decode$value)(0)},'Spinner':{'init':$author$project$Samples$Spinner$main($elm$json$Json$Decode$value)(0)},'Space':{'init':$author$project$Samples$Space$main($elm$json$Json$Decode$value)(0)},'Slider':{'init':$author$project$Samples$Slider$main($elm$json$Json$Decode$value)(0)},'Skeleton':{'init':$author$project$Samples$Skeleton$main($elm$json$Json$Decode$value)(0)},'Separator':{'init':$author$project$Samples$Separator$main($elm$json$Json$Decode$value)(0)},'ScrollableList':{'init':$author$project$Samples$ScrollableList$main($elm$json$Json$Decode$value)(0)},'Scrollable':{'init':$author$project$Samples$Scrollable$main($elm$json$Json$Decode$value)(0)},'RadioGroup':{'init':$author$project$Samples$RadioGroup$main($elm$json$Json$Decode$value)(0)},'Radio':{'init':$author$project$Samples$Radio$main($elm$json$Json$Decode$value)(0)},'Progress':{'init':$author$project$Samples$Progress$main($elm$json$Json$Decode$value)(0)},'Pressable':{'init':$author$project$Samples$Pressable$main($elm$json$Json$Decode$value)(0)},'Plot':{'init':$author$project$Samples$Plot$main($elm$json$Json$Decode$value)(0)},'Placement':{'init':$author$project$Samples$Placement$main($elm$json$Json$Decode$value)(0)},'Pane':{'init':$author$project$Samples$Pane$main($elm$json$Json$Decode$value)(0)},'Page':{'init':$author$project$Samples$Page$main($elm$json$Json$Decode$value)(0)},'Mouse':{'init':$author$project$Samples$Mouse$main($elm$json$Json$Decode$value)(0)},'Modal':{'init':$author$project$Samples$Modal$main($elm$json$Json$Decode$value)(0)},'Logo':{'init':$author$project$Samples$Logo$main($elm$json$Json$Decode$value)(0)},'Log':{'init':$author$project$Samples$Log$main($elm$json$Json$Decode$value)(0)},'LineChart':{'init':$author$project$Samples$LineChart$main($elm$json$Json$Decode$value)(0)},'Legend':{'init':$author$project$Samples$Legend$main($elm$json$Json$Decode$value)(0)},'Keyboard':{'init':$author$project$Samples$Keyboard$main($elm$json$Json$Decode$value)(0)},'Input':{'init':$author$project$Samples$Input$main($elm$json$Json$Decode$value)(0)},'Hotkey':{'init':$author$project$Samples$Hotkey$main($elm$json$Json$Decode$value)(0)},'Header':{'init':$author$project$Samples$Header$main($elm$json$Json$Decode$value)(0)},'Grid':{'init':$author$project$Samples$Grid$main($elm$json$Json$Decode$value)(0)},'Geometry':{'init':$author$project$Samples$Geometry$main($elm$json$Json$Decode$value)(0)},'Form':{'init':$author$project$Samples$Form$main($elm$json$Json$Decode$value)(0)},'FontStyle':{'init':$author$project$Samples$FontStyle$main($elm$json$Json$Decode$value)(0)},'Dropdown':{'init':$author$project$Samples$Dropdown$main($elm$json$Json$Decode$value)(0)},'Drawer':{'init':$author$project$Samples$Drawer$main($elm$json$Json$Decode$value)(0)},'Digits':{'init':$author$project$Samples$Digits$main($elm$json$Json$Decode$value)(0)},'Desktop':{'init':$author$project$Samples$Desktop$main($elm$json$Json$Decode$value)(0)},'ConsoleLog':{'init':$author$project$Samples$ConsoleLog$main($elm$json$Json$Decode$value)(0)},'CollapsibleText':{'init':$author$project$Samples$CollapsibleText$main($elm$json$Json$Decode$value)(0)},'Collapsible':{'init':$author$project$Samples$Collapsible$main($elm$json$Json$Decode$value)(0)},'Checkbox':{'init':$author$project$Samples$Checkbox$main($elm$json$Json$Decode$value)(0)},'Canvas':{'init':$author$project$Samples$Canvas$main($elm$json$Json$Decode$value)(0)},'Callout':{'init':$author$project$Samples$Callout$main($elm$json$Json$Decode$value)(0)},'Calendar':{'init':$author$project$Samples$Calendar$main($elm$json$Json$Decode$value)(0)},'Button':{'init':$author$project$Samples$Button$main($elm$json$Json$Decode$value)(0)},'Breadcrumb':{'init':$author$project$Samples$Breadcrumb$main($elm$json$Json$Decode$value)(0)},'Box':{'init':$author$project$Samples$Box$main($elm$json$Json$Decode$value)(0)},'BarChart':{'init':$author$project$Samples$BarChart$main($elm$json$Json$Decode$value)(0)},'Badge':{'init':$author$project$Samples$Badge$main($elm$json$Json$Decode$value)(0)},'AutoLegend':{'init':$author$project$Samples$AutoLegend$main($elm$json$Json$Decode$value)(0)},'At':{'init':$author$project$Samples$At$main($elm$json$Json$Decode$value)(0)},'Alignment':{'init':$author$project$Samples$Alignment$main($elm$json$Json$Decode$value)(0)},'Align':{'init':$author$project$Samples$Align$main($elm$json$Json$Decode$value)(0)},'Alert':{'init':$author$project$Samples$Alert$main($elm$json$Json$Decode$value)(0)}}});}(this));
+_Platform_export({'Samples':{'Accordion':{'init':$author$project$Samples$Accordion$main($elm$json$Json$Decode$value)(0)},'Zstack':{'init':$author$project$Samples$Zstack$main($elm$json$Json$Decode$value)(0)},'Window':{'init':$author$project$Samples$Window$main($elm$json$Json$Decode$value)(0)},'Tree':{'init':$author$project$Samples$Tree$main($elm$json$Json$Decode$value)(0)},'TrackMouse':{'init':$author$project$Samples$TrackMouse$main($elm$json$Json$Decode$value)(0)},'ToggleGroup':{'init':$author$project$Samples$ToggleGroup$main($elm$json$Json$Decode$value)(0)},'Toggle':{'init':$author$project$Samples$Toggle$main($elm$json$Json$Decode$value)(0)},'Text':{'init':$author$project$Samples$Text$main($elm$json$Json$Decode$value)(0)},'Tabs':{'init':$author$project$Samples$Tabs$main($elm$json$Json$Decode$value)(0)},'Table':{'init':$author$project$Samples$Table$main($elm$json$Json$Decode$value)(0)},'Stack':{'init':$author$project$Samples$Stack$main($elm$json$Json$Decode$value)(0)},'Spinner':{'init':$author$project$Samples$Spinner$main($elm$json$Json$Decode$value)(0)},'Space':{'init':$author$project$Samples$Space$main($elm$json$Json$Decode$value)(0)},'Slider':{'init':$author$project$Samples$Slider$main($elm$json$Json$Decode$value)(0)},'Skeleton':{'init':$author$project$Samples$Skeleton$main($elm$json$Json$Decode$value)(0)},'Separator':{'init':$author$project$Samples$Separator$main($elm$json$Json$Decode$value)(0)},'ScrollableList':{'init':$author$project$Samples$ScrollableList$main($elm$json$Json$Decode$value)(0)},'Scrollable':{'init':$author$project$Samples$Scrollable$main($elm$json$Json$Decode$value)(0)},'RadioGroup':{'init':$author$project$Samples$RadioGroup$main($elm$json$Json$Decode$value)(0)},'Radio':{'init':$author$project$Samples$Radio$main($elm$json$Json$Decode$value)(0)},'Progress':{'init':$author$project$Samples$Progress$main($elm$json$Json$Decode$value)(0)},'Pressable':{'init':$author$project$Samples$Pressable$main($elm$json$Json$Decode$value)(0)},'Plot':{'init':$author$project$Samples$Plot$main($elm$json$Json$Decode$value)(0)},'Placement':{'init':$author$project$Samples$Placement$main($elm$json$Json$Decode$value)(0)},'Picker':{'init':$author$project$Samples$Picker$main($elm$json$Json$Decode$value)(0)},'Pane':{'init':$author$project$Samples$Pane$main($elm$json$Json$Decode$value)(0)},'Page':{'init':$author$project$Samples$Page$main($elm$json$Json$Decode$value)(0)},'Mouse':{'init':$author$project$Samples$Mouse$main($elm$json$Json$Decode$value)(0)},'Modal':{'init':$author$project$Samples$Modal$main($elm$json$Json$Decode$value)(0)},'Logo':{'init':$author$project$Samples$Logo$main($elm$json$Json$Decode$value)(0)},'Log':{'init':$author$project$Samples$Log$main($elm$json$Json$Decode$value)(0)},'LineChart':{'init':$author$project$Samples$LineChart$main($elm$json$Json$Decode$value)(0)},'Legend':{'init':$author$project$Samples$Legend$main($elm$json$Json$Decode$value)(0)},'Keyboard':{'init':$author$project$Samples$Keyboard$main($elm$json$Json$Decode$value)(0)},'Input':{'init':$author$project$Samples$Input$main($elm$json$Json$Decode$value)(0)},'Hotkey':{'init':$author$project$Samples$Hotkey$main($elm$json$Json$Decode$value)(0)},'Header':{'init':$author$project$Samples$Header$main($elm$json$Json$Decode$value)(0)},'Grid':{'init':$author$project$Samples$Grid$main($elm$json$Json$Decode$value)(0)},'Geometry':{'init':$author$project$Samples$Geometry$main($elm$json$Json$Decode$value)(0)},'Form':{'init':$author$project$Samples$Form$main($elm$json$Json$Decode$value)(0)},'FontStyle':{'init':$author$project$Samples$FontStyle$main($elm$json$Json$Decode$value)(0)},'Dropdown':{'init':$author$project$Samples$Dropdown$main($elm$json$Json$Decode$value)(0)},'Drawer':{'init':$author$project$Samples$Drawer$main($elm$json$Json$Decode$value)(0)},'Digits':{'init':$author$project$Samples$Digits$main($elm$json$Json$Decode$value)(0)},'Desktop':{'init':$author$project$Samples$Desktop$main($elm$json$Json$Decode$value)(0)},'ConsoleLog':{'init':$author$project$Samples$ConsoleLog$main($elm$json$Json$Decode$value)(0)},'CollapsibleText':{'init':$author$project$Samples$CollapsibleText$main($elm$json$Json$Decode$value)(0)},'Collapsible':{'init':$author$project$Samples$Collapsible$main($elm$json$Json$Decode$value)(0)},'Checkbox':{'init':$author$project$Samples$Checkbox$main($elm$json$Json$Decode$value)(0)},'Canvas':{'init':$author$project$Samples$Canvas$main($elm$json$Json$Decode$value)(0)},'Callout':{'init':$author$project$Samples$Callout$main($elm$json$Json$Decode$value)(0)},'Calendar':{'init':$author$project$Samples$Calendar$main($elm$json$Json$Decode$value)(0)},'Button':{'init':$author$project$Samples$Button$main($elm$json$Json$Decode$value)(0)},'Breadcrumb':{'init':$author$project$Samples$Breadcrumb$main($elm$json$Json$Decode$value)(0)},'Box':{'init':$author$project$Samples$Box$main($elm$json$Json$Decode$value)(0)},'BarChart':{'init':$author$project$Samples$BarChart$main($elm$json$Json$Decode$value)(0)},'Badge':{'init':$author$project$Samples$Badge$main($elm$json$Json$Decode$value)(0)},'AutoLegend':{'init':$author$project$Samples$AutoLegend$main($elm$json$Json$Decode$value)(0)},'At':{'init':$author$project$Samples$At$main($elm$json$Json$Decode$value)(0)},'Alignment':{'init':$author$project$Samples$Alignment$main($elm$json$Json$Decode$value)(0)},'Align':{'init':$author$project$Samples$Align$main($elm$json$Json$Decode$value)(0)},'Alert':{'init':$author$project$Samples$Alert$main($elm$json$Json$Decode$value)(0)}}});}(this));

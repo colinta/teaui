@@ -79,6 +79,15 @@ samples =
                 ]
             ]
       )
+    , ( "picker"
+      , { width = 20, height = 4 }
+      , TeaUI.picker
+            [ Attr.choices [ ( "Red", Encode.string "red" ), ( "Blue", Encode.string "blue" ) ]
+            , Attr.multiple True
+            , Attr.selectedValues [ Encode.string "blue" ]
+            , Events.onSubmitValues Json.Decode.string (String.join "," >> Picked)
+            ]
+      )
     , ( "table"
       , { width = 24, height = 5 }
       , TeaUI.table

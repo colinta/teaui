@@ -57,6 +57,7 @@ export const ELM_EXAMPLES: Readonly<Record<string, ElmExample>> = {
   mouse: {module: 'Mouse', width: 40, height: 4},
   page: {module: 'Page', width: 36, height: 11, tick: 1000},
   pane: {module: 'Pane', width: 44, height: 8},
+  picker: {module: 'Picker', width: 30, height: 12},
   placement: {module: 'Placement', width: 40, height: 8},
   plot: {module: 'Plot', width: 27, height: 9},
   pressable: {module: 'Pressable', width: 40, height: 6},
