@@ -75,3 +75,4 @@ export {
   setLocale,
 } from '@teaui/term'
 export * from './util.js'
+export * from './elements.js'
