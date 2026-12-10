@@ -127,8 +127,10 @@ type alias Program model msg =
     Platform.Program Value (Runtime.Model model msg) (Runtime.Msg msg)
 
 
-{-| The terminal size when the program started. Subscribe to
-[`onResize`](#onResize) for changes.
+{-| The size the program draws in: the terminal, or in an inline display, the
+region. `init` receives it before the screen starts (for an inline display
+with a natural height, that is the terminal's size); subscribe to
+[`onResize`](#onResize) for the size the program gets, and for changes.
 -}
 type alias Context =
     { width : Int
@@ -136,7 +138,7 @@ type alias Context =
     }
 
 
-{-| What `program` takes. `init` receives the terminal size and the `flags`
+{-| What `program` takes. `init` receives the starting size and the `flags`
 passed to `run()`, as JSON.
 
 The same record can be passed to `TeaUI.Test.start`.
@@ -219,7 +221,8 @@ focus id =
     Ports.teauiOut (Protocol.encodeFocus id)
 
 
-{-| The terminal changed size.
+{-| The size the program draws in changed: the terminal was resized, or an
+inline display's region grew or shrank.
 -}
 onResize : (Context -> msg) -> Sub msg
 onResize =

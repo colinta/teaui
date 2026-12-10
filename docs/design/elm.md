@@ -31,6 +31,11 @@ msg`, not `effect -> Cmd msg`: queries (`measure`) must be visible to the
 - **ScrollableList** ignored `data` (and `keepAtBottom`, `showScrollbars`) in
   `update()`, so items added to a React list's `data` never appeared. Fixed in
   core: `update()` applies every prop, with defaults for missing ones.
+- **Inline displays.** Core `Root` asked for the whole terminal, so an inline
+  display with `height: 'natural'` was always full height, in React too. A
+  `Root` now fills unless it is the root of such a display (`fill`, which
+  `TerminalProgram.setupRootView` turns off). `TeaUI.onResize` reports the
+  region's size, which grows and shrinks with the content.
 - **Input `onSubmit`** needs `multiline: 'submit'`; `Attr.multiline` takes the
   mode string.
 - **New adapters,** found while writing the Elm examples: an input's

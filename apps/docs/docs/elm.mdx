@@ -120,7 +120,9 @@ Use `Attr.id` to name an element for `TeaUI.focus "id"` and
 
 - `TeaUI.exit code` restores the terminal and exits.
 - `TeaUI.focus "id"` focuses an element, even one added by the same update.
-- `TeaUI.onResize` reports the terminal size; `init` receives the starting size.
+- `TeaUI.onResize` reports the size the program draws in: the terminal, or in
+  an inline display, the region, which grows and shrinks with a natural height.
+  `init` receives the starting size.
 - Global keys are a `TeaUI.hotKey` in the view; keys that nothing handles reach
   a `TeaUI.keyboard`'s `Events.onKey`.
 

@@ -96,6 +96,17 @@ describe('run', () => {
     })
   })
 
+  it('passes the height of a fixed-height inline display to init', async () => {
+    useTestScreen()
+    const elm = fakeElm()
+    await run(elm.main, {
+      mode: 'interactive',
+      interceptConsole: false,
+      screen: {display: {mode: 'inline', height: 5}},
+    })
+    expect(elm.flags).toMatchObject({teaui: {height: 5}})
+  })
+
   it('renders the first tree, sent from init', async () => {
     useTestScreen()
     const elm = fakeElm()

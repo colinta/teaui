@@ -1,7 +1,7 @@
 port module Main exposing (main)
 
-{-| A stopwatch: `Time.every` drives it, `TeaUI.onResize` reports the
-terminal size, and two ports of its own talk to `run.mjs`.
+{-| A stopwatch: `Time.every` drives it, `TeaUI.onResize` reports the size
+it draws in, and two ports of its own talk to `run.mjs`.
 -}
 
 import Json.Decode exposing (Value)
@@ -113,7 +113,7 @@ view model =
             , TeaUI.button [ Attr.title "Lap", Attr.hotKey "l", Events.onClick Lap ] []
             ]
         , TeaUI.stackDown [] (List.indexedMap viewLap (List.reverse model.laps))
-        , TeaUI.text [] ("Terminal: " ++ String.fromInt model.size.width ++ "×" ++ String.fromInt model.size.height)
+        , TeaUI.text [] ("Size: " ++ String.fromInt model.size.width ++ "×" ++ String.fromInt model.size.height)
         , TeaUI.hotKey [ Attr.hotKey "q", Events.onPress Quit ]
         ]
 

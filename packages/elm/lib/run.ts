@@ -29,7 +29,8 @@ export interface RunOptions {
    */
   ports?: (ports: ElmPorts) => void
   /**
-   * The size reported to `init`. Defaults to the size of stdout.
+   * The size reported to `init`. Defaults to the size of stdout, or the height
+   * of an inline display with a fixed height.
    */
   size?: {width: number; height: number}
   /**
@@ -84,7 +85,7 @@ export async function run(
   main: ElmMain,
   options: RunOptions = {},
 ): Promise<Running | RanOnce> {
-  const size = options.size ?? terminalSize()
+  const size = options.size ?? startingSize(options.screen?.display)
   const flags: Flags = {
     teaui: {protocol: PROTOCOL_VERSION, ...size},
     app: options.flags ?? null,
@@ -260,6 +261,19 @@ function terminalSize() {
     width: process.stdout.columns || 80,
     height: process.stdout.rows || 24,
   }
+}
+
+/**
+ * The size the program will draw in, as far as it is known before the screen
+ * starts: an inline region with a fixed height is that tall. A natural height
+ * is not known until the view renders, and arrives through onResize.
+ */
+function startingSize(display: ScreenOptions['display']) {
+  const terminal = terminalSize()
+  if (display?.mode === 'inline' && typeof display.height === 'number') {
+    return {...terminal, height: Math.min(display.height, terminal.height)}
+  }
+  return terminal
 }
 
 function debugLog(file: string | undefined) {

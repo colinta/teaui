@@ -1,4 +1,4 @@
-import {afterEach, beforeAll, describe, expect, it} from 'vitest'
+import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 import type {ElmModules, ElmPorts} from '../lib/loadElm.js'
 import {compileExample} from './compile.js'
 import {ELM} from './elm.js'
@@ -60,7 +60,7 @@ describe.skipIf(!ELM)('examples/clock', () => {
     expect(app.text()).not.toContain('Lap 1:')
   })
 
-  it('hears about the terminal size through TeaUI.onResize', async () => {
+  it('hears about its size through TeaUI.onResize', async () => {
     const app = await startElm(Elm.Main, {
       cols: 40,
       rows: 16,
@@ -68,6 +68,38 @@ describe.skipIf(!ELM)('examples/clock', () => {
       size: {width: 80, height: 24},
     })
     stop = app.stop
-    await app.waitFor('Terminal: 40×16')
+    await app.waitFor('Size: 40×16')
+  })
+
+  describe("in an inline display with height: 'natural'", () => {
+    it('is as tall as its view, and grows with it', async () => {
+      const app = await startElm(Elm.Main, {
+        cols: 40,
+        rows: 30,
+        inline: true,
+      })
+      stop = app.stop
+      // padding, digits (5 rows), buttons (3 rows), the size, and gaps
+      await app.waitFor('Pause')
+      const rows = app.program.rows
+      expect(rows).toBeLessThan(30)
+
+      app.key('l')
+      await app.waitFor('Lap 1:')
+      await vi.waitFor(() => expect(app.program.rows).toBe(rows + 1))
+    })
+
+    it('reports the size of the region, not the terminal', async () => {
+      const app = await startElm(Elm.Main, {
+        cols: 40,
+        rows: 30,
+        inline: true,
+      })
+      stop = app.stop
+      await app.waitFor('Pause')
+      await vi.waitFor(() =>
+        expect(app.text()).toContain(`Size: 40×${app.program.rows}`),
+      )
+    })
   })
 })

@@ -4,7 +4,7 @@ title: Root
 
 # Root
 
-The root container. Fills the entire terminal. Typically the outermost element of your app, created by `run()` or `Screen.start()`. You don't really need to think about or use this one.
+The root container. Fills the entire terminal, or in an inline display with `height: 'natural'`, is as tall as its content. Typically the outermost element of your app, created by `run()` or `Screen.start()`. You don't really need to think about or use this one.
 
 ## React Example
 
@@ -26,7 +26,11 @@ run(<App />)
 | ---------- | ----------- | ------------- |
 | `children` | `ReactNode` | Child content |
 
-Root always fills available space. It inherits from Container.
+Root asks for all of the space it is given, so it fills the screen. In an
+inline display with `height: 'natural'` (`run(app, {display: {mode: 'inline',
+height: 'natural'}})`), it asks only for its children's size, so the region fits
+the content and grows with it. Core's `fill` prop (default `true`) controls
+this; the inline display turns it off. It inherits from Container.
 
 <details>
 <summary>Core API</summary>

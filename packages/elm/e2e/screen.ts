@@ -1,23 +1,44 @@
-import {Screen, TestProgram, type View} from '@teaui/core'
+import {vi} from 'vitest'
+import {
+  type Program,
+  removeAnsi,
+  Screen,
+  type SystemEvent,
+  TerminalProgram,
+  TestProgram,
+  type View,
+} from '@teaui/core'
 import type {ElmMain} from '../lib/loadElm.js'
 import {run, type RunOptions, type Running} from '../lib/run.js'
 
 /**
  * Runs an Elm program on a TestProgram, the way `run()` runs it on a
  * terminal, and drives it with keys and mouse events.
+ *
+ * With `inline`, it runs on a TerminalProgram with an inline display of
+ * `height: 'natural'`, in a terminal of `cols` × `rows` that is never
+ * written to.
  */
 export async function startElm(
   main: ElmMain,
   {
     cols = 40,
     rows = 10,
+    inline = false,
     ...options
-  }: {cols?: number; rows?: number} & RunOptions = {},
+  }: {cols?: number; rows?: number; inline?: boolean} & RunOptions = {},
 ) {
   const originalStart = Screen.start
-  let program: TestProgram | undefined
+  let program: Program | undefined
   Screen.start = (async (view: View, screenOptions?: {exit?: () => void}) => {
-    program = new TestProgram({cols, rows})
+    if (inline) {
+      const inlineProgram = inlineTerminalProgram(cols, rows)
+      await inlineProgram.setup()
+      await inlineProgram.setupRootView(view)
+      program = inlineProgram
+    } else {
+      program = new TestProgram({cols, rows})
+    }
     const screen = new Screen(program, view, {exit: screenOptions?.exit})
     screen.start()
     return [screen, program, view]
@@ -37,16 +58,22 @@ export async function startElm(
     Screen.start = originalStart
   }
   const testProgram = program!
+  const send = (event: SystemEvent) => running.screen.dispatch(event)
 
   const harness = {
     running,
     program: testProgram,
     exits,
     text() {
-      return testProgram.terminal.textContent()
+      return testProgram instanceof TestProgram
+        ? testProgram.terminal.textContent()
+        : removeAnsi(running.screen.snapshot())
+            .split('\n')
+            .map(line => line.trimEnd())
+            .join('\n')
     },
     key(name: string, {ctrl = false} = {}) {
-      testProgram.sendEvent({
+      send({
         type: 'key',
         name: name as any,
         char: name === 'space' ? ' ' : name.length === 1 ? name : '',
@@ -64,7 +91,7 @@ export async function startElm(
     },
     click(x: number, y: number) {
       for (const name of ['mouse.button.down', 'mouse.button.up'] as const) {
-        testProgram.sendEvent({
+        send({
           type: 'mouse',
           name,
           x,
@@ -106,4 +133,34 @@ export async function startElm(
     },
   }
   return harness
+}
+
+function inlineTerminalProgram(cols: number, rows: number) {
+  const stdout = {
+    columns: cols,
+    rows,
+    isTTY: true,
+    write: () => true,
+    on() {},
+    off() {},
+    once() {},
+    removeListener() {},
+  }
+  const program = new TerminalProgram(
+    {mode: 'inline', height: 'natural'},
+    {stdout: stdout as any},
+  )
+  const terminal = program.terminal
+  vi.spyOn(terminal, 'reserveRows').mockResolvedValue({x: 0, y: 0})
+  for (const method of [
+    'startInput',
+    'stopInput',
+    'enterApplication',
+    'exitApplication',
+    'flushWrites',
+    'clearRows',
+  ] as const) {
+    vi.spyOn(terminal, method).mockReturnValue(terminal)
+  }
+  return program
 }
