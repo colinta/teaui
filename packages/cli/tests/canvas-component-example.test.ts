@@ -11,34 +11,41 @@ afterEach(() => {
 
 describe('canvas CLI component example', () => {
   it('documents drawing and terminal dimensions, not drawing methods as props', () => {
-    expect(canvasExample.name).toBe('canvas')
     expect(canvasExample.availability).toBe('both')
     expect(canvasExample.description).toContain('2×4 pixels')
-    expect(canvasExample.props).toEqual([
-      expect.objectContaining({
-        name: 'draw',
-        type: '(canvas: Canvas) => void',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'ref',
-        type: 'React.Ref<Canvas>',
-        availability: 'react',
-      }),
-    ])
-    expect(canvasExample.props[0].description).toContain('cleared before each')
-    expect(canvasExample.props[1].description).toContain('terminal columns')
-    expect(canvasExample.props[2].description).toContain('terminal rows')
+    expect(canvasExample.props).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'draw',
+          type: '(canvas: Canvas) => void',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'ref',
+          type: 'React.Ref<Canvas>',
+          availability: 'react',
+        }),
+      ]),
+    )
+    const description = (name: string) =>
+      canvasExample.props.find(prop => prop.name === name)?.description
+    expect(description('draw')).toContain('cleared before each')
+    expect(description('width')).toContain('terminal columns')
+    expect(description('height')).toContain('terminal rows')
+    const names = canvasExample.props.map(prop => prop.name)
+    for (const method of ['rect', 'line', 'circle']) {
+      expect(names).not.toContain(method)
+    }
   })
 
   it.each(['core', 'react'] as const)(

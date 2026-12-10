@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('digits CLI component example', () => {
   it('documents supported shared props and the public React-only ref', () => {
-    expect(digitsExample.name).toBe('digits')
     expect(digitsExample.availability).toBe('both')
     expect(
       digitsExample.props.map(({name, type, availability}) => ({
@@ -21,14 +20,16 @@ describe('digits CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'text', type: 'string | number', availability: 'both'},
-      {name: 'style', type: 'Style', availability: 'both'},
-      {name: 'bold', type: 'boolean', availability: 'both'},
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'ref', type: 'React.Ref<Digits>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'text', type: 'string | number', availability: 'both'},
+        {name: 'style', type: 'Style', availability: 'both'},
+        {name: 'bold', type: 'boolean', availability: 'both'},
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'ref', type: 'React.Ref<Digits>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       digitsExample.props.find(prop => prop.name === name)?.description
     expect(description('text')).toContain('Required')

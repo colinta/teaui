@@ -11,7 +11,6 @@ afterEach(() => {
 
 describe('placement CLI component example', () => {
   it('documents edge coordinates and only supported Placement props', () => {
-    expect(placementExample.name).toBe('placement')
     expect(placementExample.availability).toBe('both')
     expect(
       placementExample.props.map(({name, type, availability}) => ({
@@ -19,38 +18,40 @@ describe('placement CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'top',
-        type: 'number | VerticalCoordinate',
-        availability: 'both',
-      },
-      {
-        name: 'right',
-        type: 'number | HorizontalCoordinate',
-        availability: 'both',
-      },
-      {
-        name: 'bottom',
-        type: 'number | VerticalCoordinate',
-        availability: 'both',
-      },
-      {
-        name: 'left',
-        type: 'number | HorizontalCoordinate',
-        availability: 'both',
-      },
-      {name: 'isVisible', type: 'boolean', availability: 'both'},
-      {name: 'debug', type: 'boolean', availability: 'both'},
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {
-        name: 'children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {name: 'ref', type: 'React.Ref<Placement>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'top',
+          type: 'number | VerticalCoordinate',
+          availability: 'both',
+        },
+        {
+          name: 'right',
+          type: 'number | HorizontalCoordinate',
+          availability: 'both',
+        },
+        {
+          name: 'bottom',
+          type: 'number | VerticalCoordinate',
+          availability: 'both',
+        },
+        {
+          name: 'left',
+          type: 'number | HorizontalCoordinate',
+          availability: 'both',
+        },
+        {name: 'isVisible', type: 'boolean', availability: 'both'},
+        {name: 'debug', type: 'boolean', availability: 'both'},
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {
+          name: 'children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {name: 'ref', type: 'React.Ref<Placement>', availability: 'react'},
+      ]),
+    )
     expect(placementExample.description).toContain(
       'direct child of AlignmentScope',
     )

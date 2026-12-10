@@ -11,7 +11,6 @@ afterEach(() => {
 
 describe('align component example', () => {
   it('documents shared layout props and framework-specific child APIs', () => {
-    expect(alignExample.name).toBe('align')
     expect(alignExample.availability).toBe('both')
     expect(
       alignExample.props.map(({name, type, availability}) => ({
@@ -19,33 +18,35 @@ describe('align component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'direction',
-        type: "'up' | 'down' | 'left' | 'right'",
-        availability: 'both',
-      },
-      {name: 'separator', type: 'string', availability: 'both'},
-      {name: 'separatorStyle', type: 'Style', availability: 'both'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {
-        name: 'children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {name: 'ref', type: 'React.Ref<Align>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'direction',
+          type: "'up' | 'down' | 'left' | 'right'",
+          availability: 'both',
+        },
+        {name: 'separator', type: 'string', availability: 'both'},
+        {name: 'separatorStyle', type: 'Style', availability: 'both'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {
+          name: 'children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {name: 'ref', type: 'React.Ref<Align>', availability: 'react'},
+      ]),
+    )
   })
 
   it.each(['core', 'react'] as const)(

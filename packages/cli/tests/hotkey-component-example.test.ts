@@ -23,7 +23,6 @@ afterEach(() => {
 
 describe('hotkey CLI component example', () => {
   it('documents the required shortcut, optional event callback, and non-visual label', () => {
-    expect(hotkeyExample.name).toBe('hotkey')
     expect(hotkeyExample.availability).toBe('both')
     expect(hotkeyExample.description).toContain('non-visual')
     expect(hotkeyExample.description).toContain('without requiring focus')
@@ -33,16 +32,18 @@ describe('hotkey CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'hotKey', type: 'HotKeyProp', availability: 'both'},
-      {name: 'label', type: 'string', availability: 'both'},
-      {
-        name: 'onPress',
-        type: '(event: KeyEvent) => void',
-        availability: 'both',
-      },
-      {name: 'ref', type: 'React.Ref<HotKey>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'hotKey', type: 'HotKeyProp', availability: 'both'},
+        {name: 'label', type: 'string', availability: 'both'},
+        {
+          name: 'onPress',
+          type: '(event: KeyEvent) => void',
+          availability: 'both',
+        },
+        {name: 'ref', type: 'React.Ref<HotKey>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       hotkeyExample.props.find(prop => prop.name === name)?.description
     expect(description('hotKey')).toContain('Required FullKeyName')

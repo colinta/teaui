@@ -20,7 +20,6 @@ afterEach(() => {
 
 describe('modal CLI component example', () => {
   it('documents dismissal callbacks and the non-portal React wrapper accurately', () => {
-    expect(modalExample.name).toBe('modal')
     expect(modalExample.availability).toBe('both')
     expect(modalExample.description).toContain('viewport.requestModal()')
     for (const framework of ['core', 'react'] as const) {
@@ -29,16 +28,20 @@ describe('modal CLI component example', () => {
       )
       const names = props.map(prop => prop.name)
       expect(new Set(names).size).toBe(names.length)
-      expect(names).toEqual([
-        'dim',
-        'dimStyle',
-        'dismissOnClick',
-        'dismissOnEsc',
-        'onDismiss',
-        'width',
-        'height',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'dim',
+          'dimStyle',
+          'dismissOnClick',
+          'dismissOnEsc',
+          'onDismiss',
+          'width',
+          'height',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
       expect(props.find(prop => prop.name === 'dim')).toEqual(
         expect.objectContaining({
           type: 'boolean',
@@ -81,18 +84,20 @@ describe('modal CLI component example', () => {
         framework === 'core' ? 'View[]' : 'React.ReactNode',
       )
     }
-    expect(modalExample.props.find(prop => prop.name === 'child')).toEqual({
-      name: 'child',
-      type: 'View',
-      description: 'Single modal content view',
-      availability: 'core',
-    })
-    expect(modalExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<Modal>',
-      description: 'Reference to the underlying Core Modal',
-      availability: 'react',
-    })
+    expect(modalExample.props.find(prop => prop.name === 'child')).toEqual(
+      expect.objectContaining({
+        name: 'child',
+        type: 'View',
+        availability: 'core',
+      }),
+    )
+    expect(modalExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        name: 'ref',
+        type: 'React.Ref<Modal>',
+        availability: 'react',
+      }),
+    )
     expect(
       modalExample.props.find(
         prop => prop.name === 'children' && prop.availability === 'react',

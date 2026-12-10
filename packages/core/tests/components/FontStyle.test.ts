@@ -14,7 +14,15 @@ const ALL: FontStyleValue = {
   underline: true,
   strikethrough: true,
 }
-const SELECTED_BACKGROUND = [97, 97, 97]
+function selectedBackground() {
+  const t = testRender(new FontStyle({value: ALL}), {width: 30, height: 3})
+  return t.terminal.styleOf('B')?.background
+}
+
+function unselectedBackground() {
+  const t = testRender(new FontStyle({value: NONE}), {width: 30, height: 3})
+  return t.terminal.styleOf('B')?.background
+}
 
 describe('FontStyle', () => {
   describe('rendering', () => {
@@ -28,7 +36,7 @@ describe('FontStyle', () => {
       expect(t.terminal.styleOf('S')?.strikeout).toBe(true)
       for (const label of ['B', 'I', 'U', 'S']) {
         expect(t.terminal.styleOf(label)?.background).not.toEqual(
-          SELECTED_BACKGROUND,
+          selectedBackground(),
         )
       }
     })
@@ -40,10 +48,10 @@ describe('FontStyle', () => {
       })
 
       expect(t.terminal.textContent()).toMatchSnapshot()
-      expect(t.terminal.styleOf('I')?.background).toEqual(SELECTED_BACKGROUND)
+      expect(t.terminal.styleOf('I')?.background).toEqual(selectedBackground())
       for (const label of ['B', 'U', 'S']) {
         expect(t.terminal.styleOf(label)?.background).not.toEqual(
-          SELECTED_BACKGROUND,
+          selectedBackground(),
         )
       }
     })
@@ -52,10 +60,10 @@ describe('FontStyle', () => {
       const t = testRender(new FontStyle({value: ALL}), {width: 30, height: 3})
 
       expect(t.terminal.textContent()).toMatchSnapshot()
+      const selected = t.terminal.styleOf('B')?.background
+      expect(selected).not.toEqual(unselectedBackground())
       for (const label of ['B', 'I', 'U', 'S']) {
-        expect(t.terminal.styleOf(label)?.background).toEqual(
-          SELECTED_BACKGROUND,
-        )
+        expect(t.terminal.styleOf(label)?.background).toEqual(selected)
       }
     })
   })
@@ -82,7 +90,7 @@ describe('FontStyle', () => {
     fontStyle.value = {...NONE, italic: true}
     t.render()
 
-    expect(t.terminal.styleOf('I')?.background).toEqual(SELECTED_BACKGROUND)
+    expect(t.terminal.styleOf('I')?.background).toEqual(selectedBackground())
   })
 
   describe('composition', () => {

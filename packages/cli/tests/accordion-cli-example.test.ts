@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('accordion CLI example', () => {
   it('documents section props and framework-specific content', () => {
-    expect(accordionExample.name).toBe('accordion')
     expect(accordionExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {

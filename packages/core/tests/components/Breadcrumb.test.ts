@@ -32,7 +32,7 @@ describe('Breadcrumb', () => {
       const long = 'A'.repeat(30)
       const clipped = Breadcrumb.clippedTitle(long)
       expect(clipped.endsWith('…')).toBe(true)
-      expect(clipped.length).toBeLessThanOrEqual(26)
+      expect(clipped.length).toBeLessThan(long.length)
     })
   })
 

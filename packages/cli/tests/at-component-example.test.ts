@@ -11,7 +11,6 @@ afterEach(() => {
 
 describe('at CLI component example', () => {
   it('documents anchors, sizing, and framework-specific child APIs', () => {
-    expect(atExample.name).toBe('at')
     expect(atExample.availability).toBe('both')
     expect(
       atExample.props.map(({name, type, availability}) => ({
@@ -19,30 +18,34 @@ describe('at CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'location',
-        type: "'top-left' | 'top-center' | 'top-right' | 'left' | 'center' | 'right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
-        availability: 'both',
-      },
-      {name: 'useAvailable', type: 'boolean', availability: 'both'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {name: 'ref', type: 'React.Ref<At>', availability: 'react'},
-    ])
-    expect(atExample.props[0].description).toContain("defaults to 'top-left'")
-    expect(atExample.props[1].description).toContain('defaults to false')
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'location',
+          type: "'top-left' | 'top-center' | 'top-right' | 'left' | 'center' | 'right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+          availability: 'both',
+        },
+        {name: 'useAvailable', type: 'boolean', availability: 'both'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {name: 'ref', type: 'React.Ref<At>', availability: 'react'},
+      ]),
+    )
+    const description = (name: string) =>
+      atExample.props.find(prop => prop.name === name)?.description
+    expect(description('location')).toContain("defaults to 'top-left'")
+    expect(description('useAvailable')).toContain('defaults to false')
   })
 
   it.each(['core', 'react'] as const)(

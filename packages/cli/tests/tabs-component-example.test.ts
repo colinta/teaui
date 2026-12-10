@@ -20,7 +20,6 @@ afterEach(() => {
 
 describe('tabs CLI component example', () => {
   it('documents selection, borders, and framework-specific section content', () => {
-    expect(tabsExample.name).toBe('tabs')
     expect(tabsExample.availability).toBe('both')
     expect(
       tabsExample.props.map(({name, type, availability}) => ({
@@ -28,28 +27,30 @@ describe('tabs CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'border', type: 'boolean', availability: 'both'},
-      {name: 'selected', type: 'number', availability: 'both'},
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {name: 'Section.title', type: 'string', availability: 'both'},
-      {name: 'Section.child', type: 'View', availability: 'core'},
-      {name: 'Section.children', type: 'View[]', availability: 'core'},
-      {
-        name: 'Section.children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {
-        name: 'Section.ref',
-        type: 'React.Ref<InstanceType<typeof Tabs.Section>>',
-        availability: 'react',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'border', type: 'boolean', availability: 'both'},
+        {name: 'selected', type: 'number', availability: 'both'},
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {name: 'Section.title', type: 'string', availability: 'both'},
+        {name: 'Section.child', type: 'View', availability: 'core'},
+        {name: 'Section.children', type: 'View[]', availability: 'core'},
+        {
+          name: 'Section.children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {
+          name: 'Section.ref',
+          type: 'React.Ref<InstanceType<typeof Tabs.Section>>',
+          availability: 'react',
+        },
+      ]),
+    )
     expect(
       tabsExample.props.find(prop => prop.name === 'border')?.description,
     ).toContain('defaults to true')

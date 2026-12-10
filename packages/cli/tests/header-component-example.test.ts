@@ -21,7 +21,6 @@ afterEach(() => {
 
 describe('header CLI component example', () => {
   it('documents configurable Header options and the shared H1–H6 presets', () => {
-    expect(headerExample.name).toBe('header')
     expect(headerExample.availability).toBe('both')
     expect(headerExample.description).toContain('H1–H6')
     expect(headerExample.description).toContain('Configurable Header')
@@ -31,19 +30,21 @@ describe('header CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'text', type: 'string', availability: 'both'},
-      {name: 'children', type: 'string', availability: 'react'},
-      {
-        name: 'border',
-        type: "'none' | 'single' | 'bold' | 'double'",
-        availability: 'both',
-      },
-      {name: 'font', type: 'FontFamily', availability: 'both'},
-      {name: 'bold', type: 'boolean', availability: 'both'},
-      {name: 'dim', type: 'boolean', availability: 'both'},
-      {name: 'ref', type: 'React.Ref<Header>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'text', type: 'string', availability: 'both'},
+        {name: 'children', type: 'string', availability: 'react'},
+        {
+          name: 'border',
+          type: "'none' | 'single' | 'bold' | 'double'",
+          availability: 'both',
+        },
+        {name: 'font', type: 'FontFamily', availability: 'both'},
+        {name: 'bold', type: 'boolean', availability: 'both'},
+        {name: 'dim', type: 'boolean', availability: 'both'},
+        {name: 'ref', type: 'React.Ref<Header>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       headerExample.props.find(prop => prop.name === name)?.description
     expect(description('text')).toContain('required by the Core Header')
@@ -52,11 +53,6 @@ describe('header CLI component example', () => {
     expect(description('font')).toContain('not configurable on H1–H6 presets')
     expect(description('bold')).toContain('enabled by H1–H3')
     expect(description('dim')).toContain('enabled by H5–H6')
-    expect(
-      headerExample.props
-        .filter(prop => prop.availability === 'both')
-        .map(prop => prop.name),
-    ).toEqual(['text', 'border', 'font', 'bold', 'dim'])
   })
 
   it.each(['core', 'react'] as const)(

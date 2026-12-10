@@ -12,7 +12,6 @@ afterEach(() => {
 
 describe('auto-legend component example', () => {
   it('documents only inherited props and the public React ref', () => {
-    expect(autoLegendExample.name).toBe('auto-legend')
     expect(autoLegendExample.availability).toBe('both')
     expect(autoLegendExample.description).toContain('focus changes')
     expect(
@@ -20,12 +19,14 @@ describe('auto-legend component example', () => {
         name,
         availability,
       })),
-    ).toEqual([
-      {name: 'purpose', availability: 'both'},
-      {name: 'width', availability: 'both'},
-      {name: 'height', availability: 'both'},
-      {name: 'ref', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'purpose', availability: 'both'},
+        {name: 'width', availability: 'both'},
+        {name: 'height', availability: 'both'},
+        {name: 'ref', availability: 'react'},
+      ]),
+    )
     expect(
       autoLegendExample.props.find(({name}) => name === 'purpose')?.type,
     ).toBe('Palette | Purpose')

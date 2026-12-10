@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('code CLI component example', () => {
   it('documents the separate package and only supported props for both APIs', () => {
-    expect(codeExample.name).toBe('code')
     expect(codeExample.availability).toBe('both')
     expect(codeExample.description).toContain('@teaui/code/react')
     expect(
@@ -22,23 +21,25 @@ describe('code CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'code', type: 'string', availability: 'both'},
-      {name: 'language', type: 'string', availability: 'both'},
-      {name: 'showLineNumbers', type: 'boolean', availability: 'both'},
-      {name: 'highlightLines', type: 'number[]', availability: 'both'},
-      {name: 'wrap', type: 'boolean', availability: 'both'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'code', type: 'string', availability: 'both'},
+        {name: 'language', type: 'string', availability: 'both'},
+        {name: 'showLineNumbers', type: 'boolean', availability: 'both'},
+        {name: 'highlightLines', type: 'number[]', availability: 'both'},
+        {name: 'wrap', type: 'boolean', availability: 'both'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+      ]),
+    )
     const description = (name: string) =>
       codeExample.props.find(prop => prop.name === name)?.description
     expect(description('code')).toContain('Required')

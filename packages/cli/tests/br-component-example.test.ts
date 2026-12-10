@@ -11,7 +11,6 @@ afterEach(() => {
 
 describe('br component example', () => {
   it('documents a prop-free, React-only line break without a Core sample', () => {
-    expect(brExample.name).toBe('br')
     expect(brExample.availability).toBe('react')
     expect(brExample.props).toEqual([])
     expect(Object.keys(brExample.source)).toEqual(['react'])

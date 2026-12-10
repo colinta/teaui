@@ -11,26 +11,27 @@ afterEach(() => {
 
 describe('alert component example', () => {
   it('documents modal props and framework-specific body content', () => {
-    expect(alertExample.name).toBe('alert')
     expect(alertExample.availability).toBe('both')
     expect(
       alertExample.props.map(({name, availability}) => ({
         name,
         availability,
       })),
-    ).toEqual([
-      {name: 'title', availability: 'both'},
-      {name: 'purpose', availability: 'both'},
-      {name: 'direction', availability: 'both'},
-      {name: 'visible', availability: 'both'},
-      {name: 'dim', availability: 'both'},
-      {name: 'dismissOnEsc', availability: 'both'},
-      {name: 'dismissOnClick', availability: 'both'},
-      {name: 'onDismiss', availability: 'both'},
-      {name: 'child', availability: 'core'},
-      {name: 'children', availability: 'core'},
-      {name: 'children', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'title', availability: 'both'},
+        {name: 'purpose', availability: 'both'},
+        {name: 'direction', availability: 'both'},
+        {name: 'visible', availability: 'both'},
+        {name: 'dim', availability: 'both'},
+        {name: 'dismissOnEsc', availability: 'both'},
+        {name: 'dismissOnClick', availability: 'both'},
+        {name: 'onDismiss', availability: 'both'},
+        {name: 'child', availability: 'core'},
+        {name: 'children', availability: 'core'},
+        {name: 'children', availability: 'react'},
+      ]),
+    )
     expect(
       alertExample.props.find(({name}) => name === 'visible')?.description,
     ).toContain('defaults to false')

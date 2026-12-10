@@ -20,7 +20,6 @@ afterEach(() => {
 
 describe('grid CLI component example', () => {
   it('documents padding, rows, and framework-specific children', () => {
-    expect(gridExample.name).toBe('grid')
     expect(gridExample.availability).toBe('both')
     expect(
       gridExample.props.map(({name, type, availability}) => ({
@@ -28,36 +27,38 @@ describe('grid CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'cellPadding', type: 'number', availability: 'both'},
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {name: 'Row.type', type: "'row' | 'header'", availability: 'both'},
-      {name: 'Row.children', type: 'View[]', availability: 'core'},
-      {name: 'Row.children', type: 'React.ReactNode', availability: 'react'},
-      {
-        name: 'Row.ref',
-        type: 'React.Ref<InstanceType<typeof Grid.Row>>',
-        availability: 'react',
-      },
-      {
-        name: 'Columns.children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {
-        name: 'Column.width',
-        type: "'natural' | 'shrink' | 'fill' | number",
-        availability: 'both',
-      },
-      {
-        name: 'Column.align',
-        type: "'left' | 'center' | 'right'",
-        availability: 'both',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'cellPadding', type: 'number', availability: 'both'},
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {name: 'Row.type', type: "'row' | 'header'", availability: 'both'},
+        {name: 'Row.children', type: 'View[]', availability: 'core'},
+        {name: 'Row.children', type: 'React.ReactNode', availability: 'react'},
+        {
+          name: 'Row.ref',
+          type: 'React.Ref<InstanceType<typeof Grid.Row>>',
+          availability: 'react',
+        },
+        {
+          name: 'Columns.children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {
+          name: 'Column.width',
+          type: "'natural' | 'shrink' | 'fill' | number",
+          availability: 'both',
+        },
+        {
+          name: 'Column.align',
+          type: "'left' | 'center' | 'right'",
+          availability: 'both',
+        },
+      ]),
+    )
     expect(
       gridExample.props.find(prop => prop.name === 'cellPadding')?.description,
     ).toContain('defaults to 1')

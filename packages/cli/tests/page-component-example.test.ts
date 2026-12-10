@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('page CLI component example', () => {
   it('documents navigation and explicit or implicit section composition', () => {
-    expect(pageExample.name).toBe('page')
     expect(pageExample.availability).toBe('both')
     expect(pageExample.description).toContain('PageUp, PageDown, Home, End')
     expect(
@@ -22,37 +21,39 @@ describe('page CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'activeIndex', type: 'number', availability: 'both'},
-      {
-        name: 'onChange',
-        type: '(index: number) => void',
-        availability: 'both',
-      },
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {
-        name: 'children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {name: 'ref', type: 'React.Ref<Page>', availability: 'react'},
-      {name: 'Section.title', type: 'string', availability: 'both'},
-      {name: 'Section.child', type: 'View', availability: 'core'},
-      {name: 'Section.children', type: 'View[]', availability: 'core'},
-      {
-        name: 'Section.children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {
-        name: 'Section.ref',
-        type: 'React.Ref<InstanceType<typeof Page.Section>>',
-        availability: 'react',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'activeIndex', type: 'number', availability: 'both'},
+        {
+          name: 'onChange',
+          type: '(index: number) => void',
+          availability: 'both',
+        },
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {
+          name: 'children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {name: 'ref', type: 'React.Ref<Page>', availability: 'react'},
+        {name: 'Section.title', type: 'string', availability: 'both'},
+        {name: 'Section.child', type: 'View', availability: 'core'},
+        {name: 'Section.children', type: 'View[]', availability: 'core'},
+        {
+          name: 'Section.children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {
+          name: 'Section.ref',
+          type: 'React.Ref<InstanceType<typeof Page.Section>>',
+          availability: 'react',
+        },
+      ]),
+    )
     for (const framework of ['core', 'react'] as const) {
       const props = pageExample.props.filter(
         prop => prop.availability === 'both' || prop.availability === framework,

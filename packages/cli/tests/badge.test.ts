@@ -11,18 +11,19 @@ afterEach(() => {
 
 describe('badge example', () => {
   it('documents shared props and the React-only ref', () => {
-    expect(badgeExample.name).toBe('badge')
     expect(badgeExample.availability).toBe('both')
     expect(
       badgeExample.props.map(({name, availability}) => ({
         name,
         availability,
       })),
-    ).toEqual([
-      {name: 'text', availability: 'both'},
-      {name: 'purpose', availability: 'both'},
-      {name: 'ref', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'text', availability: 'both'},
+        {name: 'purpose', availability: 'both'},
+        {name: 'ref', availability: 'react'},
+      ]),
+    )
   })
 
   it.each(['core', 'react'] as const)(

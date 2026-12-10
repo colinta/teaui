@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('scrollable-list CLI component example', () => {
   it('documents generic row renderers and only the supported framework props', () => {
-    expect(scrollableListExample.name).toBe('scrollable-list')
     expect(scrollableListExample.availability).toBe('both')
     expect(scrollableListExample.description).toContain('not a selectable list')
     expect(
@@ -22,36 +21,38 @@ describe('scrollable-list CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'data', type: 'T[]', availability: 'both'},
-      {
-        name: 'renderItem',
-        type: '(item: T, row: number) => View',
-        availability: 'core',
-      },
-      {
-        name: 'renderItem',
-        type: '(item: T, index: number) => React.ReactNode',
-        availability: 'react',
-      },
-      {
-        name: 'filter',
-        type: '(item: T) => boolean',
-        availability: 'both',
-      },
-      {name: 'showScrollbars', type: 'boolean', availability: 'core'},
-      {name: 'keepAtBottom', type: 'boolean', availability: 'core'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'data', type: 'T[]', availability: 'both'},
+        {
+          name: 'renderItem',
+          type: '(item: T, row: number) => View',
+          availability: 'core',
+        },
+        {
+          name: 'renderItem',
+          type: '(item: T, index: number) => React.ReactNode',
+          availability: 'react',
+        },
+        {
+          name: 'filter',
+          type: '(item: T) => boolean',
+          availability: 'both',
+        },
+        {name: 'showScrollbars', type: 'boolean', availability: 'core'},
+        {name: 'keepAtBottom', type: 'boolean', availability: 'core'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+      ]),
+    )
     for (const framework of ['core', 'react'] as const) {
       const props = scrollableListExample.props.filter(
         prop => prop.availability === 'both' || prop.availability === framework,

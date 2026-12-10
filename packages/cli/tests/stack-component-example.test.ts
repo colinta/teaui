@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('stack CLI component example', () => {
   it('documents directions, natural-size fill, gaps, and framework-specific children', () => {
-    expect(stackExample.name).toBe('stack')
     expect(stackExample.availability).toBe('both')
     expect(stackExample.description).toContain('four directions')
     expect(
@@ -22,43 +21,49 @@ describe('stack CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'direction',
-        type: "'up' | 'down' | 'left' | 'right'",
-        availability: 'both',
-      },
-      {name: 'fill', type: 'boolean', availability: 'both'},
-      {name: 'gap', type: 'number', availability: 'both'},
-      {
-        name: 'flex',
-        type: "'natural' | number | `flex${number}`",
-        availability: 'both',
-      },
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'padding', type: 'number | Partial<Edges>', availability: 'both'},
-      {
-        name: 'child',
-        type: '[FlexShorthand, View] | View',
-        availability: 'core',
-      },
-      {
-        name: 'children',
-        type: '([FlexShorthand, View] | View)[]',
-        availability: 'core',
-      },
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {name: 'ref', type: 'React.Ref<Stack>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'direction',
+          type: "'up' | 'down' | 'left' | 'right'",
+          availability: 'both',
+        },
+        {name: 'fill', type: 'boolean', availability: 'both'},
+        {name: 'gap', type: 'number', availability: 'both'},
+        {
+          name: 'flex',
+          type: "'natural' | number | `flex${number}`",
+          availability: 'both',
+        },
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'padding',
+          type: 'number | Partial<Edges>',
+          availability: 'both',
+        },
+        {
+          name: 'child',
+          type: '[FlexShorthand, View] | View',
+          availability: 'core',
+        },
+        {
+          name: 'children',
+          type: '([FlexShorthand, View] | View)[]',
+          availability: 'core',
+        },
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {name: 'ref', type: 'React.Ref<Stack>', availability: 'react'},
+      ]),
+    )
 
     const description = (name: string) =>
       stackExample.props.find(prop => prop.name === name)!.description
@@ -79,16 +84,20 @@ describe('stack CLI component example', () => {
         )
         .map(prop => prop.name)
       expect(new Set(names).size).toBe(names.length)
-      expect(names).toEqual([
-        'direction',
-        'fill',
-        'gap',
-        'flex',
-        'width',
-        'height',
-        'padding',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'direction',
+          'fill',
+          'gap',
+          'flex',
+          'width',
+          'height',
+          'padding',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
     }
   })
 

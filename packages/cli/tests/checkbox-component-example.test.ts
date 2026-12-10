@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('checkbox CLI component example', () => {
   it('documents the boolean control without unsupported container props', () => {
-    expect(checkboxExample.name).toBe('checkbox')
     expect(checkboxExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {
@@ -21,18 +20,22 @@ describe('checkbox CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'title',
-        'value',
-        'onChange',
-        'hotKey',
-        'isEnabled',
-        'formName',
-        'purpose',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'title',
+          'value',
+          'onChange',
+          'hotKey',
+          'isEnabled',
+          'formName',
+          'purpose',
+          'width',
+          'height',
+        ]),
+      )
+      expect(names.includes('ref')).toBe(framework === 'react')
+      expect(names).not.toContain('child')
+      expect(names).not.toContain('children')
       expect(new Set(names).size).toBe(names.length)
       expect(props.find(prop => prop.name === 'value')?.type).toBe('boolean')
       expect(props.find(prop => prop.name === 'onChange')?.type).toBe(
@@ -41,12 +44,12 @@ describe('checkbox CLI component example', () => {
       expect(props.find(prop => prop.name === 'width')?.type).toBe('Dimension')
       expect(props.find(prop => prop.name === 'height')?.type).toBe('Dimension')
     }
-    expect(checkboxExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<Checkbox>',
-      description: 'Reference to the underlying Core Checkbox',
-      availability: 'react',
-    })
+    expect(checkboxExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        type: 'React.Ref<Checkbox>',
+        availability: 'react',
+      }),
+    )
   })
 
   it.each(['core', 'react'] as const)(

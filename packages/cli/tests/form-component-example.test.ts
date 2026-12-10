@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('form CLI component example', () => {
   it('documents Form, Label, and FormSubmitButton props', () => {
-    expect(formExample.name).toBe('form')
     expect(formExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {
@@ -21,17 +20,25 @@ describe('form CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'onValidate',
-        'onSubmit',
-        'width',
-        'height',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-        'Label.for',
-        framework === 'core' ? 'Label.text' : 'Label.children',
-        'FormSubmitButton.title',
-        'FormSubmitButton.isEnabled',
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'onValidate',
+          'onSubmit',
+          'width',
+          'height',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+          'Label.for',
+          framework === 'core' ? 'Label.text' : 'Label.children',
+          'FormSubmitButton.title',
+          'FormSubmitButton.isEnabled',
+        ]),
+      )
+      expect(names.includes('child')).toBe(framework === 'core')
+      expect(names.includes('ref')).toBe(framework === 'react')
+      expect(names.includes('Label.text')).toBe(framework === 'core')
+      expect(names.includes('Label.children')).toBe(framework === 'react')
       expect(new Set(names).size).toBe(names.length)
       expect(names).not.toContain('FormSubmitButton.onClick')
     }

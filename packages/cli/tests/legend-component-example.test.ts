@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('legend CLI component example', () => {
   it('documents explicit items, inherited layout and palette, and the React ref', () => {
-    expect(legendExample.name).toBe('legend')
     expect(legendExample.availability).toBe('both')
     expect(legendExample.description).toContain('hints do not bind shortcuts')
     expect(
@@ -22,21 +21,23 @@ describe('legend CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'items', type: 'LegendItem[]', availability: 'both'},
-      {name: 'purpose', type: 'Palette | Purpose', availability: 'both'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'ref', type: 'React.Ref<Legend>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'items', type: 'LegendItem[]', availability: 'both'},
+        {name: 'purpose', type: 'Palette | Purpose', availability: 'both'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {name: 'ref', type: 'React.Ref<Legend>', availability: 'react'},
+      ]),
+    )
     const items = legendExample.props.find(prop => prop.name === 'items')
     expect(items?.description).toContain('Required array')
     expect(items?.description).toContain('key: string | string[]')

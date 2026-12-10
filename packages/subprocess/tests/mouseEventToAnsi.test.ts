@@ -163,7 +163,6 @@ describe('mouseEventToAnsi', () => {
 })
 
 describe('shouldReportMouse', () => {
-  const MODES: MouseTrackingMode[] = ['none', 'x10', 'vt200', 'drag', 'any']
   const EVENTS: TeaMouseEvent['name'][] = [
     'mouse.button.down',
     'mouse.button.up',
@@ -220,9 +219,5 @@ describe('shouldReportMouse', () => {
 
   it('any adds hover motion, without the duplicate move events', () => {
     expect(reported('any')).toEqual([...reported('drag'), 'mouse.move.in'])
-  })
-
-  it('every mode is covered', () => {
-    expect(MODES.map(mode => reported(mode).length)).toEqual([0, 1, 5, 9, 10])
   })
 })

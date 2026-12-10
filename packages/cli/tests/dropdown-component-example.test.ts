@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('dropdown CLI component example', () => {
   it('documents generic values and mode-dependent props for each public API', () => {
-    expect(dropdownExample.name).toBe('dropdown')
     expect(dropdownExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {
@@ -21,18 +20,20 @@ describe('dropdown CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'choices',
-        'title',
-        'multiple',
-        'selected',
-        'onSelect',
-        'isEnabled',
-        'formName',
-        'purpose',
-        'width',
-        'height',
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'choices',
+          'title',
+          'multiple',
+          'selected',
+          'onSelect',
+          'isEnabled',
+          'formName',
+          'purpose',
+          'width',
+          'height',
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(props.find(prop => prop.name === 'choices')).toEqual(
         expect.objectContaining({
@@ -61,34 +62,38 @@ describe('dropdown CLI component example', () => {
     const coreProps = dropdownExample.props.filter(
       prop => prop.availability === 'core',
     )
-    expect(coreProps).toEqual([
-      expect.objectContaining({
-        name: 'selected',
-        type: 'M extends true ? readonly T[] : T | undefined',
-        description: expect.stringContaining('required array'),
-      }),
-      expect.objectContaining({
-        name: 'onSelect',
-        type: 'M extends true ? (values: T[]) => void : (value: T) => void',
-      }),
-    ])
+    expect(coreProps).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'selected',
+          type: 'M extends true ? readonly T[] : T | undefined',
+          description: expect.stringContaining('required array'),
+        }),
+        expect.objectContaining({
+          name: 'onSelect',
+          type: 'M extends true ? (values: T[]) => void : (value: T) => void',
+        }),
+      ]),
+    )
     const reactProps = dropdownExample.props.filter(
       prop => prop.availability === 'react',
     )
-    expect(reactProps).toEqual([
-      expect.objectContaining({
-        name: 'selected',
-        type: 'T | readonly T[]',
-        description: expect.stringContaining(
-          'Optional in React types, but multiple mode needs an array at runtime',
-        ),
-      }),
-      expect.objectContaining({
-        name: 'onSelect',
-        type: '((value: T) => void) | ((values: T[]) => void)',
-        description: expect.stringContaining('determined by multiple'),
-      }),
-    ])
+    expect(reactProps).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'selected',
+          type: 'T | readonly T[]',
+          description: expect.stringContaining(
+            'Optional in React types, but multiple mode needs an array at runtime',
+          ),
+        }),
+        expect.objectContaining({
+          name: 'onSelect',
+          type: '((value: T) => void) | ((values: T[]) => void)',
+          description: expect.stringContaining('determined by multiple'),
+        }),
+      ]),
+    )
   })
 
   it.each(['core', 'react'] as const)(

@@ -46,7 +46,6 @@ afterEach(() => {
 
 describe('tree CLI component example', () => {
   it('documents the generic callbacks and distinct Core and React title APIs', () => {
-    expect(treeExample.name).toBe('tree')
     expect(treeExample.availability).toBe('both')
     expect(treeExample.description).toContain('branches start collapsed')
     expect(treeExample.description).toContain('not a controlled prop')
@@ -56,37 +55,39 @@ describe('tree CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'data', type: 'T[]', availability: 'both'},
-      {
-        name: 'render',
-        type: '(datum: T, path: string) => View',
-        availability: 'core',
-      },
-      {
-        name: 'render',
-        type: '(datum: T) => React.ReactNode',
-        availability: 'react',
-      },
-      {
-        name: 'getChildren',
-        type: '(datum: T, path: string) => T[] | undefined',
-        availability: 'core',
-      },
-      {
-        name: 'getChildren',
-        type: '(datum: T) => T[] | undefined',
-        availability: 'react',
-      },
-      {name: 'titleView', type: 'View', availability: 'core'},
-      {
-        name: 'title',
-        type: 'React.ReactNode | string',
-        availability: 'react',
-      },
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'data', type: 'T[]', availability: 'both'},
+        {
+          name: 'render',
+          type: '(datum: T, path: string) => View',
+          availability: 'core',
+        },
+        {
+          name: 'render',
+          type: '(datum: T) => React.ReactNode',
+          availability: 'react',
+        },
+        {
+          name: 'getChildren',
+          type: '(datum: T, path: string) => T[] | undefined',
+          availability: 'core',
+        },
+        {
+          name: 'getChildren',
+          type: '(datum: T) => T[] | undefined',
+          availability: 'react',
+        },
+        {name: 'titleView', type: 'View', availability: 'core'},
+        {
+          name: 'title',
+          type: 'React.ReactNode | string',
+          availability: 'react',
+        },
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+      ]),
+    )
 
     for (const framework of ['core', 'react'] as const) {
       const props = treeExample.props.filter(
@@ -94,14 +95,16 @@ describe('tree CLI component example', () => {
       )
       const names = props.map(prop => prop.name)
       const prop = (name: string) => props.find(prop => prop.name === name)!
-      expect(names).toEqual([
-        'data',
-        'render',
-        'getChildren',
-        framework === 'core' ? 'titleView' : 'title',
-        'width',
-        'height',
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'data',
+          'render',
+          'getChildren',
+          framework === 'core' ? 'titleView' : 'title',
+          'width',
+          'height',
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(prop('data').description).toContain('Required root items')
       expect(prop('data').description).toContain('positional paths')

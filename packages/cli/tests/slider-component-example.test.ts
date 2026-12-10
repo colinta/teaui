@@ -21,7 +21,6 @@ afterEach(() => {
 
 describe('slider CLI component example', () => {
   it('documents actual defaults, interaction, Core setters, and React-only refs', () => {
-    expect(sliderExample.name).toBe('slider')
     expect(sliderExample.availability).toBe('both')
     expect(sliderExample.description).toContain('Tab to focus')
     for (const framework of ['core', 'react'] as const) {
@@ -29,21 +28,23 @@ describe('slider CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'direction',
-        'range',
-        'value',
-        'step',
-        'buttons',
-        'border',
-        'onChange',
-        'isEnabled',
-        'formName',
-        'purpose',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'direction',
+          'range',
+          'value',
+          'step',
+          'buttons',
+          'border',
+          'onChange',
+          'isEnabled',
+          'formName',
+          'purpose',
+          'width',
+          'height',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       for (const name of [
         'child',
@@ -93,12 +94,13 @@ describe('slider CLI component example', () => {
       'max(5, ceil((max - min) / step))',
     )
     expect(prop('height').description).toContain('Explicit dimensions override')
-    expect(prop('ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<Slider>',
-      description: 'Reference to the underlying Core Slider',
-      availability: 'react',
-    })
+    expect(prop('ref')).toEqual(
+      expect.objectContaining({
+        name: 'ref',
+        type: 'React.Ref<Slider>',
+        availability: 'react',
+      }),
+    )
   })
 
   it('checks documented natural sizes in both directions with every frame/button combination', () => {

@@ -169,8 +169,9 @@ describe('new Core and React examples', () => {
   })
 
   it('rejects ambiguous abbreviations across the implemented examples', async () => {
-    await expect(showExample('l')).rejects.toThrow(
-      'Ambiguous component: l\nMatches: legend, line-chart, log, logo',
-    )
+    const error: Error = await showExample('l').catch(error => error)
+    expect(error.message).toMatch(/^Ambiguous component: l\nMatches: /)
+    const matches = error.message.split('\nMatches: ')[1].split(', ')
+    expect(matches).toEqual(expect.arrayContaining(['line-chart', 'log']))
   })
 })

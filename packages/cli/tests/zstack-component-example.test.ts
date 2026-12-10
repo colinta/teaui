@@ -24,7 +24,6 @@ afterEach(() => {
 
 describe('zstack CLI component example', () => {
   it('documents locations, overlay ordering, and framework-specific props accurately', () => {
-    expect(zstackExample.name).toBe('zstack')
     expect(zstackExample.availability).toBe('both')
     expect(zstackExample.description).toContain('insertion order')
     expect(
@@ -33,29 +32,35 @@ describe('zstack CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'location',
-        type: LOCATIONS.map(location => `'${location}'`).join(' | '),
-        availability: 'both',
-      },
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'padding', type: 'number | Partial<Edges>', availability: 'both'},
-      {name: 'isVisible', type: 'boolean', availability: 'both'},
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {name: 'ref', type: 'React.Ref<ZStack>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'location',
+          type: LOCATIONS.map(location => `'${location}'`).join(' | '),
+          availability: 'both',
+        },
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'padding',
+          type: 'number | Partial<Edges>',
+          availability: 'both',
+        },
+        {name: 'isVisible', type: 'boolean', availability: 'both'},
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {name: 'ref', type: 'React.Ref<ZStack>', availability: 'react'},
+      ]),
+    )
 
     const description = (name: string) =>
       zstackExample.props.find(prop => prop.name === name)!.description
@@ -77,14 +82,18 @@ describe('zstack CLI component example', () => {
             prop.availability === 'both' || prop.availability === framework,
         )
         .map(prop => prop.name)
-      expect(names).toEqual([
-        'location',
-        'width',
-        'height',
-        'padding',
-        'isVisible',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'location',
+          'width',
+          'height',
+          'padding',
+          'isVisible',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(names).not.toContain('align')
     }

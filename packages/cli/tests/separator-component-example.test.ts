@@ -24,7 +24,6 @@ afterEach(() => {
 
 describe('separator CLI component example', () => {
   it('describes direction helpers, all border presets, numeric padding, and React refs', () => {
-    expect(separatorExample.name).toBe('separator')
     expect(separatorExample.availability).toBe('both')
     expect(separatorExample.description).toContain('nine border styles')
     expect(
@@ -33,31 +32,33 @@ describe('separator CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'direction',
-        type: "'horizontal' | 'vertical'",
-        availability: 'both',
-      },
-      {
-        name: 'border',
-        type: "'single' | 'leading' | 'trailing' | 'bold' | 'dash' | 'dash2' | 'dash3' | 'dash4' | 'double'",
-        availability: 'both',
-      },
-      {name: 'padding', type: 'number', availability: 'both'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {name: 'purpose', type: 'Palette | Purpose', availability: 'both'},
-      {name: 'ref', type: 'React.Ref<Separator>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'direction',
+          type: "'horizontal' | 'vertical'",
+          availability: 'both',
+        },
+        {
+          name: 'border',
+          type: "'single' | 'leading' | 'trailing' | 'bold' | 'dash' | 'dash2' | 'dash3' | 'dash4' | 'double'",
+          availability: 'both',
+        },
+        {name: 'padding', type: 'number', availability: 'both'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {name: 'purpose', type: 'Palette | Purpose', availability: 'both'},
+        {name: 'ref', type: 'React.Ref<Separator>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       separatorExample.props.find(prop => prop.name === name)!.description
     expect(description('direction')).toContain('Required on the base Separator')

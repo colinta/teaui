@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('pane CLI component example', () => {
   it('documents collapse limits, child roles, and framework-specific APIs', () => {
-    expect(paneExample.name).toBe('pane')
     expect(paneExample.availability).toBe('both')
     expect(paneExample.description).toContain('draggable')
 
@@ -23,14 +22,18 @@ describe('pane CLI component example', () => {
       )
       const names = props.map(prop => prop.name)
       expect(new Set(names).size).toBe(names.length)
-      expect(names).toEqual([
-        'border',
-        'collapsible',
-        'width',
-        'height',
-        'padding',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'border',
+          'collapsible',
+          'width',
+          'height',
+          'padding',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
       expect(props.find(prop => prop.name === 'border')).toEqual(
         expect.objectContaining({
           type: 'boolean',

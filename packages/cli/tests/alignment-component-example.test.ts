@@ -10,35 +10,39 @@ afterEach(() => {
 
 describe('alignment CLI component example', () => {
   it('documents only marker props and the React-only ref', () => {
-    expect(alignmentExample.name).toBe('alignment')
     expect(alignmentExample.availability).toBe('both')
-    expect(alignmentExample.props).toEqual([
-      expect.objectContaining({
-        name: 'point',
-        type: 'AlignmentPoint',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'name',
-        type: 'string',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'isVisible',
-        type: 'boolean',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'debug',
-        type: 'boolean',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'ref',
-        type: 'React.Ref<Alignment>',
-        availability: 'react',
-      }),
-    ])
+    expect(alignmentExample.props).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'point',
+          type: 'AlignmentPoint',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'name',
+          type: 'string',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'isVisible',
+          type: 'boolean',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'debug',
+          type: 'boolean',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'ref',
+          type: 'React.Ref<Alignment>',
+          availability: 'react',
+        }),
+      ]),
+    )
+    const names = alignmentExample.props.map(prop => prop.name)
+    expect(names).not.toContain('child')
+    expect(names).not.toContain('children')
   })
 
   it.each(['core', 'react'] as const)(

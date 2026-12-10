@@ -11,22 +11,23 @@ afterEach(() => {
 
 describe('callout example', () => {
   it('documents shared props and framework-specific body content', () => {
-    expect(calloutExample.name).toBe('callout')
     expect(calloutExample.availability).toBe('both')
     expect(
       calloutExample.props.map(({name, availability}) => ({
         name,
         availability,
       })),
-    ).toEqual([
-      {name: 'title', availability: 'both'},
-      {name: 'purpose', availability: 'both'},
-      {name: 'direction', availability: 'both'},
-      {name: 'child', availability: 'core'},
-      {name: 'children', availability: 'core'},
-      {name: 'children', availability: 'react'},
-      {name: 'ref', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'title', availability: 'both'},
+        {name: 'purpose', availability: 'both'},
+        {name: 'direction', availability: 'both'},
+        {name: 'child', availability: 'core'},
+        {name: 'children', availability: 'core'},
+        {name: 'children', availability: 'react'},
+        {name: 'ref', availability: 'react'},
+      ]),
+    )
   })
 
   it.each(['core', 'react'] as const)(

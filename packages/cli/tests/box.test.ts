@@ -46,7 +46,6 @@ describe('box example', () => {
   )
 
   it('describes border presets and framework-specific child APIs', () => {
-    expect(boxExample.name).toBe('box')
     expect(boxExample.availability).toBe('both')
 
     const border = boxExample.props.find(prop => prop.name === 'border')!

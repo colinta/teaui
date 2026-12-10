@@ -18,7 +18,6 @@ afterEach(() => {
 
 describe('image CLI component example', () => {
   it('documents encoded sources, asynchronous loading, fit, and terminal dimensions', () => {
-    expect(imageExample.name).toBe('image')
     expect(imageExample.availability).toBe('both')
     expect(imageExample.description).toContain('@teaui/image')
     expect(imageExample.description).toContain('@teaui/image/react')
@@ -28,16 +27,18 @@ describe('image CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'source', type: 'string | Buffer', availability: 'both'},
-      {
-        name: 'fit',
-        type: "'contain' | 'cover' | 'stretch'",
-        availability: 'both',
-      },
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'source', type: 'string | Buffer', availability: 'both'},
+        {
+          name: 'fit',
+          type: "'contain' | 'cover' | 'stretch'",
+          availability: 'both',
+        },
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+      ]),
+    )
     const description = (name: string) =>
       imageExample.props.find(prop => prop.name === name)?.description
     expect(description('source')).toContain('Required local image file path')

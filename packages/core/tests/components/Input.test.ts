@@ -992,20 +992,18 @@ describe('Input', () => {
         width: 10,
         height: 1,
       })
-      expect(t.terminal.styleAt(0, 0)).toMatchObject({
-        foreground: [226, 226, 226],
-        background: [33, 54, 95],
-        bold: true,
-      })
-      expect(t.terminal.styleAt(9, 0).background).toEqual([33, 54, 95])
+      const rest = t.terminal.styleAt(0, 0)
+      expect(rest.bold).toBe(true)
+      expect(rest.background).not.toBe('default')
+      expect(t.terminal.styleAt(9, 0).background).toEqual(rest.background)
 
       t.sendKey('tab')
-      expect(t.terminal.styleAt(0, 0)).toMatchObject({
-        foreground: [226, 226, 226],
-        background: [39, 63, 112],
-      })
-      expect(t.terminal.styleAt(0, 0).bold).not.toBe(true)
-      expect(t.terminal.styleAt(9, 0).background).toEqual([39, 63, 112])
+      const focused = t.terminal.styleAt(0, 0)
+      expect(focused.foreground).toEqual(rest.foreground)
+      expect(focused.background).not.toBe('default')
+      expect(focused.background).not.toEqual(rest.background)
+      expect(focused.bold).not.toBe(true)
+      expect(t.terminal.styleAt(9, 0).background).toEqual(focused.background)
     })
 
     it('inherits the parent surface as its resting background', () => {
@@ -1019,8 +1017,10 @@ describe('Input', () => {
       )
       t.sendKey('tab')
 
-      expect(t.terminal.styleAt(1, 1).background).toEqual([39, 63, 112])
-      expect(t.terminal.styleAt(0, 0).background).toEqual([39, 63, 112])
+      expect(t.terminal.styleAt(0, 0).background).not.toBe('default')
+      expect(t.terminal.styleAt(1, 1).background).toEqual(
+        t.terminal.styleAt(0, 0).background,
+      )
     })
 
     it('uses the lighter hover background separately from focus', () => {
@@ -1029,9 +1029,11 @@ describe('Input', () => {
         height: 1,
       })
       t.sendKey('tab')
+      const focused = t.terminal.styleAt(0, 0).background
       t.sendMouse('mouse.move.in', {x: 0, y: 0})
 
-      expect(t.terminal.styleAt(0, 0).background).toEqual([90, 122, 194])
+      expect(t.terminal.styleAt(0, 0).background).not.toBe('default')
+      expect(t.terminal.styleAt(0, 0).background).not.toEqual(focused)
     })
 
     it('keeps placeholder text visible on resting and focused surfaces', () => {
@@ -1039,18 +1041,26 @@ describe('Input', () => {
         new Input({placeholder: 'Type here', purpose: 'primary'}),
         {width: 10, height: 1},
       )
+      const valued = testRender(
+        new Input({value: 'hello', purpose: 'primary'}),
+        {width: 10, height: 1},
+      )
 
-      expect(t.terminal.styleAt(0, 0)).toMatchObject({
-        foreground: [143, 166, 211],
-        background: [33, 54, 95],
-        bold: true,
-      })
+      const rest = t.terminal.styleAt(0, 0)
+      expect(rest.bold).toBe(true)
+      expect(rest.foreground).not.toEqual(rest.background)
+      expect(rest.foreground).not.toEqual(
+        valued.terminal.styleAt(0, 0).foreground,
+      )
+      expect(rest.background).toEqual(valued.terminal.styleAt(0, 0).background)
 
       t.sendKey('tab')
-      expect(t.terminal.styleAt(0, 0)).toMatchObject({
-        foreground: [143, 166, 211],
-        background: [39, 63, 112],
-      })
+      valued.sendKey('tab')
+      const focused = t.terminal.styleAt(0, 0)
+      expect(focused.foreground).toEqual(rest.foreground)
+      expect(focused.background).toEqual(
+        valued.terminal.styleAt(0, 0).background,
+      )
     })
 
     it('plain tab changes focus, not inserted', () => {

@@ -44,7 +44,7 @@ describe('renderToAnsi', () => {
   it('respects the given size', () => {
     const view = new Text({text: 'A very long text that should be clipped'})
     const output = renderToAnsi(view, {width: 10, height: 1})
-    // Output should not contain the full text since viewport is narrow
-    expect(output.length).toBeLessThan(200)
+    expect(output).toContain('A very lon')
+    expect(output).not.toContain('A very long')
   })
 })

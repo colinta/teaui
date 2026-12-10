@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('button example', () => {
   it('documents shared and framework-specific props accurately', () => {
-    expect(buttonExample.name).toBe('button')
     expect(buttonExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {

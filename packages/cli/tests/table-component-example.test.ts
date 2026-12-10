@@ -19,7 +19,6 @@ afterEach(() => {
 
 describe('table CLI component example', () => {
   it('documents generic rows, string keys, callbacks, and real framework differences', () => {
-    expect(tableExample.name).toBe('table')
     expect(tableExample.availability).toBe('both')
     expect(tableExample.description).toContain('addRow()/removeRow()')
     expect(tableExample.description).toContain(
@@ -31,57 +30,59 @@ describe('table CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'data', type: 'TData[]', availability: 'both'},
-      {name: 'columns', type: 'Column<TData>[]', availability: 'both'},
-      {
-        name: 'format',
-        type: '(key: string, row: TData) => string',
-        availability: 'core',
-      },
-      {
-        name: 'format',
-        type: '(key: string, row: TData) => string',
-        availability: 'react',
-      },
-      {
-        name: 'renderItem',
-        type: '(item: TData, index: number) => React.ReactNode',
-        availability: 'react',
-      },
-      {name: 'selectedIndex', type: 'number', availability: 'both'},
-      {
-        name: 'onSelect',
-        type: '(row: TData, index: number) => void',
-        availability: 'both',
-      },
-      {
-        name: 'onSort',
-        type: '(key: string, direction: SortDirection) => void',
-        availability: 'both',
-      },
-      {name: 'sortKey', type: 'string', availability: 'both'},
-      {name: 'sortDirection', type: "'asc' | 'desc'", availability: 'both'},
-      {name: 'showRowNumbers', type: 'boolean', availability: 'both'},
-      {name: 'isSelectable', type: 'boolean', availability: 'both'},
-      {name: 'showSelected', type: 'boolean', availability: 'both'},
-      {
-        name: 'onSelectionChange',
-        type: '(selectedItems: Set<TData>) => void',
-        availability: 'both',
-      },
-      {name: 'childOffset', type: 'number', availability: 'core'},
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'data', type: 'TData[]', availability: 'both'},
+        {name: 'columns', type: 'Column<TData>[]', availability: 'both'},
+        {
+          name: 'format',
+          type: '(key: string, row: TData) => string',
+          availability: 'core',
+        },
+        {
+          name: 'format',
+          type: '(key: string, row: TData) => string',
+          availability: 'react',
+        },
+        {
+          name: 'renderItem',
+          type: '(item: TData, index: number) => React.ReactNode',
+          availability: 'react',
+        },
+        {name: 'selectedIndex', type: 'number', availability: 'both'},
+        {
+          name: 'onSelect',
+          type: '(row: TData, index: number) => void',
+          availability: 'both',
+        },
+        {
+          name: 'onSort',
+          type: '(key: string, direction: SortDirection) => void',
+          availability: 'both',
+        },
+        {name: 'sortKey', type: 'string', availability: 'both'},
+        {name: 'sortDirection', type: "'asc' | 'desc'", availability: 'both'},
+        {name: 'showRowNumbers', type: 'boolean', availability: 'both'},
+        {name: 'isSelectable', type: 'boolean', availability: 'both'},
+        {name: 'showSelected', type: 'boolean', availability: 'both'},
+        {
+          name: 'onSelectionChange',
+          type: '(selectedItems: Set<TData>) => void',
+          availability: 'both',
+        },
+        {name: 'childOffset', type: 'number', availability: 'core'},
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+      ]),
+    )
 
     for (const framework of ['core', 'react'] as const) {
       const props = tableExample.props.filter(

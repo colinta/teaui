@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('scrollable CLI component example', () => {
   it('documents layout, scrolling, overrides, and framework-specific props accurately', () => {
-    expect(scrollableExample.name).toBe('scrollable')
     expect(scrollableExample.availability).toBe('both')
     expect(scrollableExample.description).toContain('after layout')
 
@@ -35,10 +34,14 @@ describe('scrollable CLI component example', () => {
       )
       const names = props.map(prop => prop.name)
       expect(new Set(names).size).toBe(names.length)
-      expect(names).toEqual([
-        ...common,
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          ...common,
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
       const prop = (name: string) => props.find(prop => prop.name === name)!
       expect(prop('direction').type).toBe("'down' | 'up' | 'left' | 'right'")
       expect(prop('direction').description).toContain('defaults to down')

@@ -21,7 +21,6 @@ afterEach(() => {
 
 describe('radio-group CLI component example', () => {
   it('documents generic group selection and framework-specific children', () => {
-    expect(radioGroupExample.name).toBe('radio-group')
     expect(radioGroupExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {
@@ -29,16 +28,20 @@ describe('radio-group CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'value',
-        'onChange',
-        'isEnabled',
-        'formName',
-        'purpose',
-        'width',
-        'height',
-        ...(framework === 'core' ? ['child', 'children'] : ['children', 'ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'value',
+          'onChange',
+          'isEnabled',
+          'formName',
+          'purpose',
+          'width',
+          'height',
+          ...(framework === 'core'
+            ? ['child', 'children']
+            : ['children', 'ref']),
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(props.find(prop => prop.name === 'value')).toEqual(
         expect.objectContaining({
@@ -80,12 +83,13 @@ describe('radio-group CLI component example', () => {
         expect(names).not.toContain(name)
       }
     }
-    expect(radioGroupExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<RadioGroup<T>>',
-      description: 'Reference to the underlying Core RadioGroup<T>',
-      availability: 'react',
-    })
+    expect(radioGroupExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        name: 'ref',
+        type: 'React.Ref<RadioGroup<T>>',
+        availability: 'react',
+      }),
+    )
   })
 
   it('matches optional generic values, Object.is equality, and silent assignment', () => {

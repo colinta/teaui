@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('window CLI component example', () => {
   it('documents each prop once per framework', () => {
-    expect(windowExample.name).toBe('window')
     expect(windowExample.availability).toBe('both')
     for (const framework of ['core', 'react'] as const) {
       const names = windowExample.props

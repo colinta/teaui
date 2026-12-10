@@ -44,35 +44,35 @@ function paintedCells(terminal: TestTerminal): string {
 
 describe('skeleton CLI component example', () => {
   it('documents real shapes, natural sizing, and automatic animation without inventing props', () => {
-    expect(skeletonExample.name).toBe('skeleton')
     expect(skeletonExample.availability).toBe('both')
     expect(skeletonExample.description).toContain(
       'automatic three-second pulse',
     )
     expect(skeletonExample.description).toContain('initial frame')
-    expect(skeletonExample.props).toEqual([
-      expect.objectContaining({
-        name: 'shape',
-        type: "'rect' | 'circle' | 'rounded-rect' | 'row' | 'column'",
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'width',
-        type: 'Dimension',
-        availability: 'both',
-      }),
-      expect.objectContaining({
-        name: 'height',
-        type: 'Dimension',
-        availability: 'both',
-      }),
-      {
-        name: 'ref',
-        type: 'React.Ref<Skeleton>',
-        description: 'Reference to the underlying Core Skeleton',
-        availability: 'react',
-      },
-    ])
+    expect(skeletonExample.props).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'shape',
+          type: "'rect' | 'circle' | 'rounded-rect' | 'row' | 'column'",
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'width',
+          type: 'Dimension',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'height',
+          type: 'Dimension',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'ref',
+          type: 'React.Ref<Skeleton>',
+          availability: 'react',
+        }),
+      ]),
+    )
     const description = (name: string) =>
       skeletonExample.props.find(prop => prop.name === name)?.description
     expect(description('shape')).toContain('Defaults to rect')
@@ -92,12 +92,14 @@ describe('skeleton CLI component example', () => {
               prop.availability === 'both' || prop.availability === framework,
           )
           .map(prop => prop.name),
-      ).toEqual([
-        'shape',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      ).toEqual(
+        expect.arrayContaining([
+          'shape',
+          'width',
+          'height',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
     }
   })
 

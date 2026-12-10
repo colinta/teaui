@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('collapsible-text CLI component example', () => {
   it('documents text preview and style without unsupported controlled state or children', () => {
-    expect(collapsibleTextExample.name).toBe('collapsible-text')
     expect(collapsibleTextExample.availability).toBe('both')
     expect(collapsibleTextExample.description).toContain('click')
 
@@ -22,15 +21,21 @@ describe('collapsible-text CLI component example', () => {
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'text',
-        'preview',
-        'style',
-        'purpose',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'text',
+          'preview',
+          'style',
+          'purpose',
+          'width',
+          'height',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
+      expect(names.includes('ref')).toBe(framework === 'react')
+      for (const name of ['isCollapsed', 'child', 'children']) {
+        expect(names).not.toContain(name)
+      }
       expect(new Set(names).size).toBe(names.length)
       expect(props.find(prop => prop.name === 'text')).toEqual(
         expect.objectContaining({
@@ -57,12 +62,12 @@ describe('collapsible-text CLI component example', () => {
 
     expect(
       collapsibleTextExample.props.find(prop => prop.name === 'ref'),
-    ).toEqual({
-      name: 'ref',
-      type: 'React.Ref<CollapsibleText>',
-      description: 'Reference to the underlying Core CollapsibleText',
-      availability: 'react',
-    })
+    ).toEqual(
+      expect.objectContaining({
+        type: 'React.Ref<CollapsibleText>',
+        availability: 'react',
+      }),
+    )
   })
 
   it.each(['core', 'react'] as const)(

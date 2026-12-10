@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('logo CLI component example', () => {
   it('documents animation, construction-only seeding, natural size, and the React ref', () => {
-    expect(logoExample.name).toBe('logo')
     expect(logoExample.availability).toBe('both')
     expect(logoExample.description).toContain('animated braille steam')
     expect(
@@ -22,13 +21,15 @@ describe('logo CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'isAnimating', type: 'boolean', availability: 'both'},
-      {name: 'seed', type: 'number', availability: 'both'},
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'ref', type: 'React.Ref<Logo>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'isAnimating', type: 'boolean', availability: 'both'},
+        {name: 'seed', type: 'number', availability: 'both'},
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'ref', type: 'React.Ref<Logo>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       logoExample.props.find(prop => prop.name === name)?.description
     expect(description('isAnimating')).toContain('defaults to false')

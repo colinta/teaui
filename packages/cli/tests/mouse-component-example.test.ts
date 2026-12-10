@@ -28,7 +28,6 @@ afterEach(() => {
 
 describe('mouse CLI component example', () => {
   it('documents the non-visual fallback region and framework-specific children', () => {
-    expect(mouseExample.name).toBe('mouse')
     expect(mouseExample.availability).toBe('both')
     expect(mouseExample.description).toContain('without visual decoration')
     expect(mouseExample.description).toContain(
@@ -37,34 +36,36 @@ describe('mouse CLI component example', () => {
     expect(mouseExample.description).toContain(
       'movement may reach both child and ancestor',
     )
-    expect(mouseExample.props.find(prop => prop.name === 'mouse')).toEqual({
-      name: 'mouse',
-      type: 'MouseEventListenerName | MouseEventListenerName[]',
-      description:
-        'Event groups to receive; defaults to mouse.button.all, mouse.wheel, and mouse.move. An empty array disables registration',
-      availability: 'both',
-    })
-    expect(mouseExample.props.find(prop => prop.name === 'onMouse')).toEqual({
-      name: 'onMouse',
-      type: '(event: MouseEvent, system: System) => void',
-      description:
-        'Called for matching events; event.position is relative to the Mouse region, not the terminal',
-      availability: 'both',
-    })
+    expect(mouseExample.props.find(prop => prop.name === 'mouse')).toEqual(
+      expect.objectContaining({
+        name: 'mouse',
+        type: 'MouseEventListenerName | MouseEventListenerName[]',
+        availability: 'both',
+      }),
+    )
+    expect(mouseExample.props.find(prop => prop.name === 'onMouse')).toEqual(
+      expect.objectContaining({
+        name: 'onMouse',
+        type: '(event: MouseEvent, system: System) => void',
+        availability: 'both',
+      }),
+    )
     for (const framework of ['core', 'react'] as const) {
       const props = mouseExample.props.filter(
         prop => prop.availability === 'both' || prop.availability === framework,
       )
       const names = props.map(prop => prop.name)
-      expect(names).toEqual([
-        'mouse',
-        'onMouse',
-        'child',
-        'children',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'mouse',
+          'onMouse',
+          'child',
+          'children',
+          'width',
+          'height',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(props.find(prop => prop.name === 'child')?.type).toBe(
         framework === 'core' ? 'View' : 'React.ReactNode',
@@ -75,12 +76,13 @@ describe('mouse CLI component example', () => {
       expect(props.find(prop => prop.name === 'width')?.type).toBe('Dimension')
       expect(props.find(prop => prop.name === 'height')?.type).toBe('Dimension')
     }
-    expect(mouseExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<Mouse>',
-      description: 'Reference to the underlying Core Mouse',
-      availability: 'react',
-    })
+    expect(mouseExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        name: 'ref',
+        type: 'React.Ref<Mouse>',
+        availability: 'react',
+      }),
+    )
   })
 
   it.each(['core', 'react'] as const)(

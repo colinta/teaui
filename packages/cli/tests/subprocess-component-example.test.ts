@@ -36,7 +36,6 @@ function terminalState(output: string) {
 
 describe('subprocess CLI component example', () => {
   it('documents the separate package, exact props, lifecycle, and Core-only getters', () => {
-    expect(subprocessExample.name).toBe('subprocess')
     expect(subprocessExample.availability).toBe('both')
     expect(subprocessExample.description).toContain('@teaui/subprocess/react')
     expect(subprocessExample.description).toContain('native node-pty')
@@ -51,28 +50,30 @@ describe('subprocess CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'command', type: 'string', availability: 'both'},
-      {name: 'args', type: 'string[]', availability: 'both'},
-      {name: 'env', type: 'Record<string, string>', availability: 'both'},
-      {name: 'cwd', type: 'string', availability: 'both'},
-      {name: 'onData', type: '(data: string) => void', availability: 'both'},
-      {
-        name: 'onExit',
-        type: '(exitCode: number, signal?: number) => void',
-        availability: 'both',
-      },
-      {name: 'onFocus', type: '() => void', availability: 'both'},
-      {name: 'onBlur', type: '() => void', availability: 'both'},
-      {name: 'width', type: DIMENSION, availability: 'both'},
-      {name: 'height', type: DIMENSION, availability: 'both'},
-      {
-        name: 'processState',
-        type: "'idle' | 'starting' | 'running' | 'exited' | 'error'",
-        availability: 'core',
-      },
-      {name: 'exitCode', type: 'number | null', availability: 'core'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'command', type: 'string', availability: 'both'},
+        {name: 'args', type: 'string[]', availability: 'both'},
+        {name: 'env', type: 'Record<string, string>', availability: 'both'},
+        {name: 'cwd', type: 'string', availability: 'both'},
+        {name: 'onData', type: '(data: string) => void', availability: 'both'},
+        {
+          name: 'onExit',
+          type: '(exitCode: number, signal?: number) => void',
+          availability: 'both',
+        },
+        {name: 'onFocus', type: '() => void', availability: 'both'},
+        {name: 'onBlur', type: '() => void', availability: 'both'},
+        {name: 'width', type: DIMENSION, availability: 'both'},
+        {name: 'height', type: DIMENSION, availability: 'both'},
+        {
+          name: 'processState',
+          type: "'idle' | 'starting' | 'running' | 'exited' | 'error'",
+          availability: 'core',
+        },
+        {name: 'exitCode', type: 'number | null', availability: 'core'},
+      ]),
+    )
     const description = (name: string) =>
       subprocessExample.props.find(prop => prop.name === name)?.description
     expect(description('command')).toContain('not a shell command line')

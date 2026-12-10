@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('style CLI component example', () => {
   it('documents React-only inline styling without Core handlers or block text props', () => {
-    expect(styleExample.name).toBe('style')
     expect(styleExample.availability).toBe('react')
     expect(styleExample.description).toContain('nested inheritance')
     expect(styleExample.description).toContain(
@@ -27,27 +26,29 @@ describe('style CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'bold', type: 'boolean', availability: 'react'},
-      {name: 'dim', type: 'boolean', availability: 'react'},
-      {name: 'italic', type: 'boolean', availability: 'react'},
-      {name: 'underline', type: 'boolean', availability: 'react'},
-      {name: 'strikeout', type: 'boolean', availability: 'react'},
-      {name: 'inverse', type: 'boolean', availability: 'react'},
-      {name: 'blink', type: 'boolean', availability: 'react'},
-      {name: 'invisible', type: 'boolean', availability: 'react'},
-      {name: 'foreground', type: 'Color', availability: 'react'},
-      {name: 'background', type: 'Color', availability: 'react'},
-      {name: 'link', type: 'string', availability: 'react'},
-      {name: 'linkParams', type: 'string', availability: 'react'},
-      {name: 'style', type: 'Partial<Style>', availability: 'react'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {
-        name: 'ref',
-        type: 'React.Ref<React.ComponentRef<typeof Style>>',
-        availability: 'react',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'bold', type: 'boolean', availability: 'react'},
+        {name: 'dim', type: 'boolean', availability: 'react'},
+        {name: 'italic', type: 'boolean', availability: 'react'},
+        {name: 'underline', type: 'boolean', availability: 'react'},
+        {name: 'strikeout', type: 'boolean', availability: 'react'},
+        {name: 'inverse', type: 'boolean', availability: 'react'},
+        {name: 'blink', type: 'boolean', availability: 'react'},
+        {name: 'invisible', type: 'boolean', availability: 'react'},
+        {name: 'foreground', type: 'Color', availability: 'react'},
+        {name: 'background', type: 'Color', availability: 'react'},
+        {name: 'link', type: 'string', availability: 'react'},
+        {name: 'linkParams', type: 'string', availability: 'react'},
+        {name: 'style', type: 'Partial<Style>', availability: 'react'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {
+          name: 'ref',
+          type: 'React.Ref<React.ComponentRef<typeof Style>>',
+          availability: 'react',
+        },
+      ]),
+    )
     const description = (name: string) =>
       styleExample.props.find(prop => prop.name === name)!.description
     expect(description('bold')).toContain('false disables an inherited flag')

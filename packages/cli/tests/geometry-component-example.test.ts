@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('geometry CLI component example', () => {
   it('documents changed content-size callbacks and framework-specific children', () => {
-    expect(geometryExample.name).toBe('geometry')
     expect(geometryExample.availability).toBe('both')
     expect(geometryExample.description).toContain('fills available space')
     expect(
@@ -22,36 +21,38 @@ describe('geometry CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {
-        name: 'onLayout',
-        type: '(size: Size) => void',
-        availability: 'both',
-      },
-      {
-        name: 'width',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: "number | 'fill' | 'shrink' | 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'padding',
-        type: 'number | Partial<Edges>',
-        availability: 'both',
-      },
-      {name: 'child', type: 'View', availability: 'core'},
-      {name: 'children', type: 'View[]', availability: 'core'},
-      {
-        name: 'children',
-        type: 'React.ReactNode',
-        availability: 'react',
-      },
-      {name: 'ref', type: 'React.Ref<Geometry>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'onLayout',
+          type: '(size: Size) => void',
+          availability: 'both',
+        },
+        {
+          name: 'width',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'height',
+          type: "number | 'fill' | 'shrink' | 'natural'",
+          availability: 'both',
+        },
+        {
+          name: 'padding',
+          type: 'number | Partial<Edges>',
+          availability: 'both',
+        },
+        {name: 'child', type: 'View', availability: 'core'},
+        {name: 'children', type: 'View[]', availability: 'core'},
+        {
+          name: 'children',
+          type: 'React.ReactNode',
+          availability: 'react',
+        },
+        {name: 'ref', type: 'React.Ref<Geometry>', availability: 'react'},
+      ]),
+    )
     const description = (name: string) =>
       geometryExample.props.find(prop => prop.name === name)?.description
     expect(description('onLayout')).toContain(

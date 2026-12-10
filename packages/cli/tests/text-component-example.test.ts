@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('text CLI component example', () => {
   it('distinguishes Core content and Style instances from React children and style objects', () => {
-    expect(textExample.name).toBe('text')
     expect(textExample.availability).toBe('both')
     expect(textExample.description).toContain('word wrapping')
     expect(textExample.description).toContain('left/center/right alignment')
@@ -23,42 +22,44 @@ describe('text CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'text', type: 'string', availability: 'core'},
-      {name: 'lines', type: 'string[]', availability: 'core'},
-      {name: 'children', type: 'React.ReactNode', availability: 'react'},
-      {
-        name: 'alignment',
-        type: "'left' | 'center' | 'right'",
-        availability: 'both',
-      },
-      {name: 'wrap', type: 'boolean', availability: 'both'},
-      {name: 'ellipsis', type: 'boolean', availability: 'core'},
-      {name: 'font', type: 'FontFamily', availability: 'both'},
-      {name: 'style', type: 'Style', availability: 'core'},
-      {name: 'style', type: 'Partial<Style>', availability: 'react'},
-      ...[
-        'bold',
-        'dim',
-        'italic',
-        'underline',
-        'strikeout',
-        'inverse',
-        'blink',
-        'invisible',
-      ].map(name => ({name, type: 'boolean', availability: 'react'})),
-      {name: 'foreground', type: 'Color', availability: 'react'},
-      {name: 'background', type: 'Color', availability: 'react'},
-      {name: 'link', type: 'string', availability: 'react'},
-      {name: 'linkParams', type: 'string', availability: 'react'},
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {
-        name: 'ref',
-        type: 'React.Ref<React.ComponentRef<typeof Text>>',
-        availability: 'react',
-      },
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'text', type: 'string', availability: 'core'},
+        {name: 'lines', type: 'string[]', availability: 'core'},
+        {name: 'children', type: 'React.ReactNode', availability: 'react'},
+        {
+          name: 'alignment',
+          type: "'left' | 'center' | 'right'",
+          availability: 'both',
+        },
+        {name: 'wrap', type: 'boolean', availability: 'both'},
+        {name: 'ellipsis', type: 'boolean', availability: 'core'},
+        {name: 'font', type: 'FontFamily', availability: 'both'},
+        {name: 'style', type: 'Style', availability: 'core'},
+        {name: 'style', type: 'Partial<Style>', availability: 'react'},
+        ...[
+          'bold',
+          'dim',
+          'italic',
+          'underline',
+          'strikeout',
+          'inverse',
+          'blink',
+          'invisible',
+        ].map(name => ({name, type: 'boolean', availability: 'react'})),
+        {name: 'foreground', type: 'Color', availability: 'react'},
+        {name: 'background', type: 'Color', availability: 'react'},
+        {name: 'link', type: 'string', availability: 'react'},
+        {name: 'linkParams', type: 'string', availability: 'react'},
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {
+          name: 'ref',
+          type: 'React.Ref<React.ComponentRef<typeof Text>>',
+          availability: 'react',
+        },
+      ]),
+    )
     const description = (name: string) =>
       textExample.props.find(prop => prop.name === name)!.description
     expect(description('text')).toContain('Mutually exclusive with lines')

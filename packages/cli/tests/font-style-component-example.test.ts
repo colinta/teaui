@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('font-style CLI component example', () => {
   it('documents named boolean styles, not the managed ToggleGroup props', () => {
-    expect(fontStyleExample.name).toBe('font-style')
     expect(fontStyleExample.availability).toBe('both')
     expect(fontStyleExample.description).toContain('independently with a mouse')
 
@@ -21,16 +20,20 @@ describe('font-style CLI component example', () => {
       const props = fontStyleExample.props.filter(
         prop => prop.availability === 'both' || prop.availability === framework,
       )
-      expect(props.map(prop => prop.name)).toEqual([
-        'value',
-        'onChange',
-        'isEnabled',
-        'formName',
-        'purpose',
-        'width',
-        'height',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      const names = props.map(prop => prop.name)
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'value',
+          'onChange',
+          'isEnabled',
+          'formName',
+          'purpose',
+          'width',
+          'height',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
+      expect(names.includes('ref')).toBe(framework === 'react')
       expect(props.find(prop => prop.name === 'value')?.type).toBe(
         'FontStyleValue',
       )
@@ -44,12 +47,12 @@ describe('font-style CLI component example', () => {
       expect(props.find(prop => prop.name === 'height')?.type).toBe('Dimension')
     }
 
-    expect(fontStyleExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<FontStyle>',
-      description: 'Reference to the underlying Core FontStyle',
-      availability: 'react',
-    })
+    expect(fontStyleExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        type: 'React.Ref<FontStyle>',
+        availability: 'react',
+      }),
+    )
   })
 
   it.each(['core', 'react'] as const)(

@@ -8,67 +8,62 @@ describe('Palette', () => {
   })
 
   describe('ui', () => {
+    const p = Palette.primary
+
     it('uses flat controls by default and raises controls explicitly', () => {
-      expect(Palette.primary.ui().background).toBe('#273F70')
-      expect(Palette.primary.ui({variant: 'raised'}).background).toBe('#3B5EA7')
+      expect(p.ui().background).toBe(p.flatBackgroundColor)
+      expect(p.ui({variant: 'raised'}).background).toBe(p.raisedBackgroundColor)
     })
 
     it('resolves pressed, focus, hover, and rest in precedence order', () => {
-      expect(Palette.primary.ui({isHover: true}).background).toBe('#5A7AC2')
+      expect(p.ui({isHover: true}).background).toBe(p.hoverBackgroundColor)
+      expect(p.ui({isHover: true, hasFocus: true}).background).toBe(
+        p.focusBackgroundColor,
+      )
       expect(
-        Palette.primary.ui({isHover: true, hasFocus: true}).background,
-      ).toBe('#21365F')
-      expect(
-        Palette.primary.ui({
+        p.ui({
           isHover: true,
           hasFocus: true,
           isPressed: true,
         }).background,
-      ).toBe('#1B2C4E')
+      ).toBe(p.pressedBackgroundColor)
     })
 
     it('bolds focused controls and ornaments', () => {
-      expect(Palette.primary.ui().bold).toBe(false)
-      expect(Palette.primary.ui({hasFocus: true}).bold).toBe(true)
-      expect(Palette.primary.ui({hasFocus: true, isSelected: true}).bold).toBe(
-        true,
-      )
-      expect(Palette.primary.ui({hasFocus: true, isOrnament: true}).bold).toBe(
-        true,
-      )
+      expect(p.ui().bold).toBe(false)
+      expect(p.ui({hasFocus: true}).bold).toBe(true)
+      expect(p.ui({hasFocus: true, isSelected: true}).bold).toBe(true)
+      expect(p.ui({hasFocus: true, isOrnament: true}).bold).toBe(true)
     })
 
     it('uses explicit placeholder and selection colors', () => {
       expect(
-        Palette.primary.ui({
+        p.ui({
           variant: 'flat',
           isPlaceholder: true,
         }).foreground,
-      ).toBe('#8FA6D3')
-      expect(Palette.primary.ui({isSelected: true}).toDebug()).toMatchObject({
-        foreground: '#738CC1',
-        background: '#21365F',
-      })
-      expect(
-        Palette.primary.ui({isSelected: true, hasFocus: true}).toDebug(),
-      ).toMatchObject({
-        foreground: '#E2E2E2(253)',
-        background: '#5A7AC2',
-      })
+      ).toBe(p.placeholderTextColor)
+      const inactive = p.ui({isSelected: true})
+      expect(inactive.foreground).toBe(p.inactiveSelectionTextColor)
+      expect(inactive.background).toBe(p.inactiveSelectionBackgroundColor)
+      const active = p.ui({isSelected: true, hasFocus: true})
+      expect(active.foreground).toBe(p.selectionTextColor)
+      expect(active.background).toBe(p.selectionBackgroundColor)
     })
   })
 
   describe('text', () => {
+    const p = Palette.primary
+
     it('resolves semantic text tones on the passive surface', () => {
-      expect(Palette.primary.text().toDebug()).toMatchObject({
-        foreground: '#E2E2E2(253)',
-        background: '#273F70',
-      })
-      expect(Palette.primary.text({tone: 'muted'}).foreground).toBe('#738CC1')
-      expect(Palette.primary.text({tone: 'placeholder'}).foreground).toBe(
-        '#8FA6D3',
+      const text = p.text()
+      expect(text.foreground).toBe(p.textColor)
+      expect(text.background).toBe(p.flatBackgroundColor)
+      expect(p.text({tone: 'muted'}).foreground).toBe(p.mutedTextColor)
+      expect(p.text({tone: 'placeholder'}).foreground).toBe(
+        p.placeholderTextColor,
       )
-      expect(Palette.primary.text({tone: 'accent'}).foreground).toBe('#5A7AC2')
+      expect(p.text({tone: 'accent'}).foreground).toBe(p.accentTextColor)
     })
   })
 })

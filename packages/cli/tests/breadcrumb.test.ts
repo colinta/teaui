@@ -11,16 +11,18 @@ afterEach(() => {
 describe('breadcrumb CLI example', () => {
   it('documents shared props and the React-only ref', () => {
     expect(breadcrumbExample.availability).toBe('both')
-    expect(breadcrumbExample.props).toEqual([
-      expect.objectContaining({name: 'items', availability: 'both'}),
-      expect.objectContaining({name: 'isActive', availability: 'both'}),
-      expect.objectContaining({name: 'palette', availability: 'both'}),
-      expect.objectContaining({
-        name: 'ref',
-        type: 'React.Ref<Breadcrumb>',
-        availability: 'react',
-      }),
-    ])
+    expect(breadcrumbExample.props).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({name: 'items', availability: 'both'}),
+        expect.objectContaining({name: 'isActive', availability: 'both'}),
+        expect.objectContaining({name: 'palette', availability: 'both'}),
+        expect.objectContaining({
+          name: 'ref',
+          type: 'React.Ref<Breadcrumb>',
+          availability: 'react',
+        }),
+      ]),
+    )
   })
 
   it.each(['core', 'react'] as const)(

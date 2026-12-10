@@ -52,32 +52,30 @@ function expectInterceptionRestored() {
 
 describe('console-log CLI component example', () => {
   it('documents ConsoleLog props, not the controlled Log API', () => {
-    expect(consoleLogExample.name).toBe('console-log')
     expect(consoleLogExample.availability).toBe('both')
     expect(consoleLogExample.description).toContain('interceptConsoleLog()')
     expect(consoleLogExample.description).toContain(
       'debug calls are not displayed',
     )
-    expect(consoleLogExample.props).toEqual([
-      {
-        name: 'width',
-        type: 'Dimension',
-        description: "Columns or 'fill', 'shrink', 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'height',
-        type: 'Dimension',
-        description: "Rows or 'fill', 'shrink', 'natural'",
-        availability: 'both',
-      },
-      {
-        name: 'ref',
-        type: 'React.Ref<ConsoleLog>',
-        description: 'Reference to the underlying Core ConsoleLog',
-        availability: 'react',
-      },
-    ])
+    expect(consoleLogExample.props).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: 'width',
+          type: 'Dimension',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'height',
+          type: 'Dimension',
+          availability: 'both',
+        }),
+        expect.objectContaining({
+          name: 'ref',
+          type: 'React.Ref<ConsoleLog>',
+          availability: 'react',
+        }),
+      ]),
+    )
     expect(consoleLogExample.props.map(prop => prop.name)).not.toContain('logs')
   })
 

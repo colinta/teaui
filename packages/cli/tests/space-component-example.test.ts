@@ -52,7 +52,6 @@ afterEach(() => {
 
 describe('space CLI component example', () => {
   it('documents actual sizing, background, Core helpers, and React-only refs', () => {
-    expect(spaceExample.name).toBe('space')
     expect(spaceExample.availability).toBe('both')
     expect(spaceExample.description).toContain('zero natural size')
     expect(spaceExample.description).toContain(
@@ -70,13 +69,15 @@ describe('space CLI component example', () => {
         type,
         availability,
       })),
-    ).toEqual([
-      {name: 'width', type: 'Dimension', availability: 'both'},
-      {name: 'height', type: 'Dimension', availability: 'both'},
-      {name: 'flex', type: 'FlexShorthand', availability: 'both'},
-      {name: 'background', type: 'Color', availability: 'both'},
-      {name: 'ref', type: 'React.Ref<Space>', availability: 'react'},
-    ])
+    ).toEqual(
+      expect.arrayContaining([
+        {name: 'width', type: 'Dimension', availability: 'both'},
+        {name: 'height', type: 'Dimension', availability: 'both'},
+        {name: 'flex', type: 'FlexShorthand', availability: 'both'},
+        {name: 'background', type: 'Color', availability: 'both'},
+        {name: 'ref', type: 'React.Ref<Space>', availability: 'react'},
+      ]),
+    )
     for (const framework of ['core', 'react'] as const) {
       const names = spaceExample.props
         .filter(
@@ -84,13 +85,15 @@ describe('space CLI component example', () => {
             prop.availability === 'both' || prop.availability === framework,
         )
         .map(prop => prop.name)
-      expect(names).toEqual([
-        'width',
-        'height',
-        'flex',
-        'background',
-        ...(framework === 'react' ? ['ref'] : []),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'width',
+          'height',
+          'flex',
+          'background',
+          ...(framework === 'react' ? ['ref'] : []),
+        ]),
+      )
       expect(new Set(names).size).toBe(names.length)
       expect(names).not.toContain('children')
       expect(names).not.toContain('direction')

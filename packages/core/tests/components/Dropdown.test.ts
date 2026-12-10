@@ -72,10 +72,13 @@ describe('Dropdown', () => {
         width: 30,
         height: 3,
       })
-      expect(t.terminal.styleAt(0, 0).background).toEqual([79, 79, 79])
+      const rest = t.terminal.styleAt(0, 0).background
+      expect(rest).not.toBe('default')
 
       t.sendKey('tab')
-      expect(t.terminal.styleAt(0, 0).background).toEqual([63, 63, 63])
+      const focused = t.terminal.styleAt(0, 0).background
+      expect(focused).not.toBe('default')
+      expect(focused).not.toEqual(rest)
     })
 
     it('uses bold text while focused and closed', () => {

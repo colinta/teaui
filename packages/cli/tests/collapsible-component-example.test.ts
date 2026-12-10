@@ -13,7 +13,6 @@ afterEach(() => {
 
 describe('collapsible CLI component example', () => {
   it('documents preview state and framework-specific content slots', () => {
-    expect(collapsibleExample.name).toBe('collapsible')
     expect(collapsibleExample.availability).toBe('both')
 
     for (const framework of ['core', 'react'] as const) {
@@ -22,16 +21,21 @@ describe('collapsible CLI component example', () => {
       )
       const names = props.map(prop => prop.name)
       expect(new Set(names).size).toBe(names.length)
-      expect(names).toEqual([
-        'isCollapsed',
-        'showCollapsed',
-        'preview',
-        'collapsed',
-        'expanded',
-        'width',
-        'height',
-        ...(framework === 'core' ? ['child', 'children'] : ['ref']),
-      ])
+      expect(names).toEqual(
+        expect.arrayContaining([
+          'isCollapsed',
+          'showCollapsed',
+          'preview',
+          'collapsed',
+          'expanded',
+          'width',
+          'height',
+          ...(framework === 'core' ? ['child', 'children'] : ['ref']),
+        ]),
+      )
+      expect(names.includes('child')).toBe(framework === 'core')
+      expect(names.includes('children')).toBe(framework === 'core')
+      expect(names.includes('ref')).toBe(framework === 'react')
       expect(props.find(prop => prop.name === 'isCollapsed')).toEqual(
         expect.objectContaining({
           type: 'boolean',
@@ -62,12 +66,12 @@ describe('collapsible CLI component example', () => {
     expect(
       collapsibleExample.props.find(prop => prop.name === 'children'),
     ).toEqual(expect.objectContaining({type: 'View[]', availability: 'core'}))
-    expect(collapsibleExample.props.find(prop => prop.name === 'ref')).toEqual({
-      name: 'ref',
-      type: 'React.Ref<Collapsible>',
-      description: 'Reference to the underlying Core Collapsible',
-      availability: 'react',
-    })
+    expect(collapsibleExample.props.find(prop => prop.name === 'ref')).toEqual(
+      expect.objectContaining({
+        type: 'React.Ref<Collapsible>',
+        availability: 'react',
+      }),
+    )
   })
 
   it.each(['core', 'react'] as const)(
