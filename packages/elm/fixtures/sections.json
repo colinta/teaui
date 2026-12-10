@@ -1,0 +1,37 @@
+{
+  "width": 30,
+  "height": 6,
+  "tree": {
+    "t": "tui-tabs",
+    "c": [
+      {
+        "t": "tui-tabs-section",
+        "p": {
+          "title": "One"
+        },
+        "c": [
+          {
+            "t": "elm-text",
+            "p": {
+              "text": "first tab"
+            }
+          }
+        ]
+      },
+      {
+        "t": "tui-tabs-section",
+        "p": {
+          "title": "Two"
+        },
+        "c": [
+          {
+            "t": "elm-text",
+            "p": {
+              "text": "second tab"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

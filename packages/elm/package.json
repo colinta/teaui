@@ -39,7 +39,10 @@
     "build": "node ../../shared/check.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:elm": "cd elm && elm-test"
+    "test:elm": "cd elm && elm-test && cd ../examples/todos && elm-test",
+    "fixtures": "node scripts/fixtures.mjs",
+    "check:elm": "elm-format --validate elm/src elm/tests examples/*/src examples/*/tests fixtures/src",
+    "format:elm": "elm-format --yes elm/src elm/tests examples/*/src examples/*/tests fixtures/src"
   },
   "keywords": [
     "elm",

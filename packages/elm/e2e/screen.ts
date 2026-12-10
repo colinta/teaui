@@ -49,7 +49,7 @@ export async function startElm(
       testProgram.sendEvent({
         type: 'key',
         name: name as any,
-        char: name.length === 1 ? name : '',
+        char: name === 'space' ? ' ' : name.length === 1 ? name : '',
         full: ((ctrl ? 'C-' : '') + name) as any,
         ctrl,
         alt: false,

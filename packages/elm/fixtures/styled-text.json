@@ -1,0 +1,50 @@
+{
+  "width": 30,
+  "height": 2,
+  "tree": {
+    "t": "tui-stack",
+    "p": {
+      "direction": "down"
+    },
+    "c": [
+      {
+        "t": "elm-text",
+        "p": {
+          "spans": [
+            {
+              "text": "plain "
+            },
+            {
+              "text": "bold ",
+              "style": {
+                "bold": true
+              }
+            },
+            {
+              "text": "red",
+              "style": {
+                "foreground": "red",
+                "underline": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "styled prop",
+          "style": {
+            "$teaui": "style",
+            "italic": true,
+            "background": [
+              0,
+              0,
+              128
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

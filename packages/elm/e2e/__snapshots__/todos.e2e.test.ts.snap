@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`examples/todos > focuses the input from init, so typing goes into it 1`] = `
+"
+  Todos
+ ═══════
+
+ What needs doing?
+
+ ☐ Try @teaui/elm  ×
+ ☐ Buy milk  ×
+
+ 2 left · list is 2 rows
+
+ [ Clear done ⌃d ] [ Quit ⌃q ]"
+`;

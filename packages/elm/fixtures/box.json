@@ -1,0 +1,22 @@
+{
+  "width": 20,
+  "height": 4,
+  "tree": {
+    "t": "tui-box",
+    "p": {
+      "border": "rounded",
+      "title": "Box",
+      "background": {
+        "sgr": 17
+      }
+    },
+    "c": [
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "inside"
+        }
+      }
+    ]
+  }
+}

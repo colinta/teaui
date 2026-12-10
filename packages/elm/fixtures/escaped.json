@@ -1,0 +1,10 @@
+{
+  "width": 20,
+  "height": 1,
+  "tree": {
+    "t": "elm-text",
+    "p": {
+      "text": "no \u001b[31mred"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "width": 16,
+  "height": 4,
+  "tree": {
+    "t": "elm-list",
+    "on": [
+      "onSelect"
+    ],
+    "c": [
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "one"
+        }
+      },
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "two"
+        }
+      },
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "three"
+        }
+      }
+    ]
+  }
+}

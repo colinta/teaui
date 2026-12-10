@@ -1,0 +1,29 @@
+{
+  "width": 24,
+  "height": 5,
+  "tree": {
+    "t": "tui-stack",
+    "p": {
+      "direction": "down",
+      "gap": 1
+    },
+    "c": [
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "Count: 0"
+        }
+      },
+      {
+        "t": "tui-button",
+        "p": {
+          "title": "+1",
+          "hotKey": "c"
+        },
+        "on": [
+          "onClick"
+        ]
+      }
+    ]
+  }
+}

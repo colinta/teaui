@@ -1,0 +1,36 @@
+{
+  "width": 24,
+  "height": 5,
+  "tree": {
+    "t": "elm-table",
+    "p": {
+      "columns": [
+        {
+          "key": "name",
+          "title": "Name",
+          "sortable": false
+        },
+        {
+          "key": "size",
+          "title": "Size",
+          "width": 6,
+          "align": "right",
+          "sortable": false
+        }
+      ],
+      "rows": [
+        {
+          "name": "core",
+          "size": "12k"
+        },
+        {
+          "name": "elm",
+          "size": "3k"
+        }
+      ]
+    },
+    "on": [
+      "onSelect"
+    ]
+  }
+}

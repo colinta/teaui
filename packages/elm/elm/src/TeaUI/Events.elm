@@ -129,7 +129,8 @@ onInput toMsg =
     on "onChange" (Decode.map toMsg Decode.string)
 
 
-{-| Enter was pressed in an input.
+{-| Enter was pressed in an input. The input needs
+`TeaUI.Attr.multiline "submit"` (or `"mixed"`).
 -}
 onSubmit : (String -> msg) -> Attribute msg
 onSubmit toMsg =

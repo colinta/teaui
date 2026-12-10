@@ -1,0 +1,88 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contract fixtures > renders 'alignment' 1`] = `"left of card    card"`;
+
+exports[`contract fixtures > renders 'box' 1`] = `
+"╭─ Box ────────────╮
+│inside            │
+│                  │
+╰──────────────────╯"
+`;
+
+exports[`contract fixtures > renders 'calendar' 1`] = `
+" ◃  January   2024  ▹
+╭Su─Mo─Tu─We─Th─Fr─Sa╮
+│31  1  2  3  4  5  6│
+│ 7  8  9 10 11 12 13│
+│14 15 16 17 18 19 20│
+│21 22 23 24 25 26 27│
+│28 29 30 31  1  2  3│
+╰ 4─ 5─ 6─ 7─ 8─ 9─10╯"
+`;
+
+exports[`contract fixtures > renders 'canvas' 1`] = `
+"⠉⠉⠉⠉
+⡀⠀⠀⠀"
+`;
+
+exports[`contract fixtures > renders 'chart' 1`] = `
+"5 │          █
+4 │          █
+3 │   ▅      █
+2 │   █      █
+1 │   █      █      ▂
+0 │   █      █      █
+  └─────────────────────
+      a      b      c"
+`;
+
+exports[`contract fixtures > renders 'counter' 1`] = `
+"Count: 0
+
+         [ +1 ]"
+`;
+
+exports[`contract fixtures > renders 'escaped' 1`] = `"no [31mred"`;
+
+exports[`contract fixtures > renders 'inputs' 1`] = `
+"hello
+◼︎ Agree
+┏━┓──┐
+┗━┛──┘
+──────────────╴█╶─────────────
+ Color                     ▏▽"
+`;
+
+exports[`contract fixtures > renders 'list' 1`] = `
+"one            █
+two            █
+three          █
+               █"
+`;
+
+exports[`contract fixtures > renders 'sections' 1`] = `
+"   One  Two
+┌╴━━━━━╶────╶────────────────┐
+│first tab                   │
+│                            │
+│                            │
+└────────────────────────────┘"
+`;
+
+exports[`contract fixtures > renders 'styled-text' 1`] = `
+"plain bold red
+styled prop"
+`;
+
+exports[`contract fixtures > renders 'table' 1`] = `
+" Name          │   Size
+────────────────────────
+▶core          │    12k◀
+ elm           │     3k"
+`;
+
+exports[`contract fixtures > renders 'tree' 1`] = `
+"Files
+├─╴▹src
+└──╴elm.json"
+`;

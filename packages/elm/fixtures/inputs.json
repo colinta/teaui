@@ -1,0 +1,71 @@
+{
+  "width": 30,
+  "height": 6,
+  "tree": {
+    "t": "tui-stack",
+    "p": {
+      "direction": "down"
+    },
+    "c": [
+      {
+        "t": "tui-input",
+        "p": {
+          "value": "hello",
+          "placeholder": "name"
+        },
+        "on": [
+          "onChange"
+        ]
+      },
+      {
+        "t": "tui-checkbox",
+        "p": {
+          "title": "Agree",
+          "value": true
+        },
+        "on": [
+          "onChange"
+        ]
+      },
+      {
+        "t": "tui-toggle",
+        "p": {
+          "value": false
+        }
+      },
+      {
+        "t": "tui-slider",
+        "p": {
+          "range": [
+            0,
+            10
+          ],
+          "value": 5,
+          "direction": "horizontal"
+        },
+        "on": [
+          "onChange"
+        ]
+      },
+      {
+        "t": "tui-dropdown",
+        "p": {
+          "choices": [
+            [
+              "Red",
+              "red"
+            ],
+            [
+              "Blue",
+              "blue"
+            ]
+          ],
+          "title": "Color"
+        },
+        "on": [
+          "onSelect"
+        ]
+      }
+    ]
+  }
+}

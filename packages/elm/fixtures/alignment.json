@@ -1,0 +1,60 @@
+{
+  "width": 20,
+  "height": 3,
+  "tree": {
+    "t": "tui-alignment-scope",
+    "c": [
+      {
+        "t": "tui-at",
+        "p": {
+          "location": "top-right"
+        },
+        "c": [
+          {
+            "t": "tui-stack",
+            "p": {
+              "direction": "down"
+            },
+            "c": [
+              {
+                "t": "tui-alignment",
+                "p": {
+                  "point": {
+                    "$teaui": "alignment",
+                    "name": "card"
+                  }
+                }
+              },
+              {
+                "t": "elm-text",
+                "p": {
+                  "text": "card"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": "tui-placement",
+        "p": {
+          "left": 0,
+          "right": {
+            "$teaui": "coordinate",
+            "name": "card",
+            "axis": "x",
+            "offset": -1
+          }
+        },
+        "c": [
+          {
+            "t": "elm-text",
+            "p": {
+              "text": "left of card"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

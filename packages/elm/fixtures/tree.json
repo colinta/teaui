@@ -1,0 +1,48 @@
+{
+  "width": 20,
+  "height": 4,
+  "tree": {
+    "t": "elm-tree",
+    "c": [
+      {
+        "t": "elm-text",
+        "p": {
+          "text": "Files"
+        }
+      },
+      {
+        "t": "elm-tree-item",
+        "c": [
+          {
+            "t": "elm-text",
+            "p": {
+              "text": "src"
+            }
+          },
+          {
+            "t": "elm-tree-item",
+            "c": [
+              {
+                "t": "elm-text",
+                "p": {
+                  "text": "Main.elm"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": "elm-tree-item",
+        "c": [
+          {
+            "t": "elm-text",
+            "p": {
+              "text": "elm.json"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -467,10 +467,13 @@ ellipsis =
     bool "ellipsis"
 
 
-{-| -}
-multiline : Bool -> Attribute msg
+{-| How an input treats Enter: `"disabled"` (the default, single-line),
+`"submit"` (Enter calls `TeaUI.Events.onSubmit`), `"multiline"`, or
+`"mixed"` (Shift+Enter is a newline, Enter submits).
+-}
+multiline : String -> Attribute msg
 multiline =
-    bool "multiline"
+    string "multiline"
 
 
 {-| -}

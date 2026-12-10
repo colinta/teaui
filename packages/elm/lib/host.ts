@@ -451,20 +451,20 @@ export function syncChildren(
     return false
   })
 
-  for (let index = next.length - 1; index >= 0; index--) {
+  // front to back, so that new children are appended in order (some
+  // containers, like Tabs, keep extra views in the order children arrive)
+  for (let index = 0; index < next.length; index++) {
     const child = next[index]
-    const before = next[index + 1]
-    const at = current.indexOf(child)
-    if (at !== -1 && current[at + 1] === before) {
+    if (current[index] === child) {
       continue
     }
 
-    insertView(parent, child, before)
+    insertView(parent, child, current[index])
+    const at = current.indexOf(child)
     if (at !== -1) {
       current.splice(at, 1)
     }
-    const beforeIndex = before ? current.indexOf(before) : -1
-    current.splice(beforeIndex === -1 ? current.length : beforeIndex, 0, child)
+    current.splice(index, 0, child)
   }
 }
 
