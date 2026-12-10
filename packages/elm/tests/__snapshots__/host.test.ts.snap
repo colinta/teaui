@@ -1,0 +1,6 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ElmHost > trees > renders a tree of core views 1`] = `
+"Count: 0
+ [ +1 ]"
+`;

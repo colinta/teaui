@@ -1,0 +1,8 @@
+{
+  "extends": "@teaui/shared/tsconfig.json",
+  "include": ["lib"],
+  "exclude": ["node_modules", ".dist", "**/*.test.ts", "tests", "e2e"],
+  "compilerOptions": {
+    "outDir": ".dist"
+  }
+}

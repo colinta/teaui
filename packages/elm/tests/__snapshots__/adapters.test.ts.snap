@@ -1,0 +1,55 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adapters > charts > draws a bar chart from points and labels 1`] = `
+"5 │          █
+4 │          █
+3 │   ▅      █
+2 │   █      █
+1 │   █      █      ▂
+0 │   █      █      █
+  └─────────────────────
+      a      b      c"
+`;
+
+exports[`adapters > charts > draws a line chart 1`] = `
+"   4 │⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠊
+3.20 │⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠊⠁⠀⠀
+2.40 │⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠊⠁⠀⠀⠀⠀⠀
+1.60 │⠀⠀⠀⠀⠀⠀⢀⠤⠒⠁⠀⠀⠀⠀⠀⠀⠀⠀
+0.80 │⠀⠀⠀⣀⠤⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+   0 │⡠⠔⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+     └──────────────────"
+`;
+
+exports[`adapters > elm-canvas > replays drawing operations 1`] = `
+"⠉⠉⠉⠉
+⡀⠀⠀⠀"
+`;
+
+exports[`adapters > elm-table > shows formatted cells by column key 1`] = `
+" Name      │      Size
+────────────────────────
+▶core      │       12k ◀
+ elm       │        3k"
+`;
+
+exports[`adapters > elm-tree > shows the title and top-level items, and expands on click > collapsed 1`] = `
+"Files
+├─╴▹src
+└──╴README"
+`;
+
+exports[`adapters > elm-tree > shows the title and top-level items, and expands on click > expanded 1`] = `
+"Files
+├─╴▾src
+│   └──╴main.ts
+└──╴README"
+`;
+
+exports[`adapters > tui-grid > configures columns by position 1`] = `
+"┌────┬────────┐
+│ a  │      1 │
+├────┼────────┤
+│ bb │     22 │
+└────┴────────┘"
+`;
