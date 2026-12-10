@@ -1,6 +1,6 @@
 {
   "name": "@teaui/term",
-  "version": "1.31.29",
+  "version": "1.32.30",
   "description": "Zero-dependency TypeScript terminal library for modern terminals",
   "type": "module",
   "main": "./.dist/index.js",

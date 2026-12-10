@@ -2,7 +2,7 @@
   "name": "@teaui/image",
   "description": "Terminal image viewer for TeaUI",
   "author": "Colin T.A. Gray <colinta@colinta.com>",
-  "version": "1.31.29",
+  "version": "1.32.30",
   "license": "MIT",
   "type": "module",
   "repository": {
