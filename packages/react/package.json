@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@teaui/shared": "workspace:*",
+    "@teaui/term": "workspace:*",
     "@types/react": "^18.2.39",
     "@types/react-reconciler": "^0.28.8"
   },

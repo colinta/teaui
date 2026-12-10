@@ -46,6 +46,29 @@ export type ScreenDisplay =
       clearOnExit?: boolean
     }
 
+/**
+ * A root view can implement this to hear about the display it is about to be
+ * the root of: `Screen.start` calls it before the first measure. `Root` uses
+ * it to fill a fullscreen display, and to fit an inline display with a
+ * natural height.
+ */
+export interface ScreenRoot {
+  screenDisplayWillStart(display: ScreenDisplay): void
+}
+
+export function isScreenRoot<T extends object>(
+  view: T,
+): view is T & ScreenRoot {
+  return (
+    typeof (view as Partial<ScreenRoot>).screenDisplayWillStart === 'function'
+  )
+}
+
+/** An inline display whose region is as tall as the root's content. */
+export function isNaturalHeightDisplay(display: ScreenDisplay): boolean {
+  return display.mode === 'inline' && display.height === 'natural'
+}
+
 export interface ScreenOptions {
   quitChar?: 'C-c' | 'C-q' | '' | undefined | false
   emoji?: boolean

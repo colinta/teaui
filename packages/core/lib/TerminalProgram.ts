@@ -20,7 +20,6 @@ import {
   translateTermKeyEvent,
   translateTermMouseEvent,
 } from './events/translate.js'
-import {Root} from './components/Root.js'
 
 export type ResolvedScreenDisplay =
   | {mode: 'fullscreen'}
@@ -101,13 +100,10 @@ export class TerminalProgram implements Program {
 
   /** Complete deferred inline setup once the root view is available to measure. */
   setupRootView(rootView: View): void | Promise<void> {
+    // setup() already set up the terminal, unless the height is natural: then
+    // reserving the region's rows has to wait until the root can be measured
     if (!this.#usesNaturalHeight) {
       return
-    }
-    // a Root fills the screen, unless it is the root of a natural-height
-    // region, which is as tall as the root's content
-    if (rootView instanceof Root) {
-      rootView.fill = false
     }
     this.#naturalHeightView = rootView
     return this.#terminal.setup()

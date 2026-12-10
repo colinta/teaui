@@ -19,6 +19,7 @@ import type {
 } from './events/index.js'
 import {isMouseWheel} from './events/index.js'
 import {TerminalProgram} from './TerminalProgram.js'
+import {isScreenRoot, type ScreenDisplay} from './types.js'
 import {FocusManager} from './managers/FocusManager.js'
 import type {Modal} from './components/Modal.js'
 import {ModalManager} from './managers/ModalManager.js'
@@ -103,6 +104,9 @@ export class Screen {
    * consumes all the available screen space) *or* an async function that creates the
    * root node, and accepts a small amount of options.
    *
+   * A root node that implements `ScreenRoot` hears which display it is the
+   * root of, before it is first measured.
+   *
    * @return the Screen, the TerminalProgram that controls the terminal, and the root node
    * instance.
    */
@@ -129,6 +133,10 @@ export class Screen {
 
       if (opts.emoji !== undefined) {
         rootView.purpose = rootView.purpose.merge({emoji: opts.emoji})
+      }
+
+      if (isScreenRoot(rootView)) {
+        rootView.screenDisplayWillStart(opts.display ?? FULLSCREEN)
       }
 
       await program.setupRootView(rootView)
@@ -697,3 +705,5 @@ function exitNodeProcess() {
     setTimeout(exitProcess, 0)
   }
 }
+
+const FULLSCREEN: ScreenDisplay = {mode: 'fullscreen'}

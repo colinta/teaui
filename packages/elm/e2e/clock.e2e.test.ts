@@ -81,12 +81,12 @@ describe.skipIf(!ELM)('examples/clock', () => {
       stop = app.stop
       // padding, digits (5 rows), buttons (3 rows), the size, and gaps
       await app.waitFor('Pause')
-      const rows = app.program.rows
+      const rows = app.regionRows()!
       expect(rows).toBeLessThan(30)
 
       app.key('l')
       await app.waitFor('Lap 1:')
-      await vi.waitFor(() => expect(app.program.rows).toBe(rows + 1))
+      await vi.waitFor(() => expect(app.regionRows()).toBe(rows + 1))
     })
 
     it('reports the size of the region, not the terminal', async () => {
@@ -98,7 +98,7 @@ describe.skipIf(!ELM)('examples/clock', () => {
       stop = app.stop
       await app.waitFor('Pause')
       await vi.waitFor(() =>
-        expect(app.text()).toContain(`Size: 40×${app.program.rows}`),
+        expect(app.text()).toContain(`Size: 40×${app.regionRows()}`),
       )
     })
   })

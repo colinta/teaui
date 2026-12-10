@@ -455,6 +455,9 @@ importers:
       '@teaui/shared':
         specifier: workspace:*
         version: link:../../shared
+      '@teaui/term':
+        specifier: workspace:*
+        version: link:../term
       vitest:
         specifier: 4.1.11
         version: 4.1.11(@types/node@20.17.6)(vite@7.3.1(@types/node@20.17.6)(jiti@1.21.7)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
@@ -517,6 +520,9 @@ importers:
       '@teaui/shared':
         specifier: workspace:*
         version: link:../../shared
+      '@teaui/term':
+        specifier: workspace:*
+        version: link:../term
       '@types/react':
         specifier: ^18.2.39
         version: 18.3.12

@@ -29,8 +29,10 @@ run(<App />)
 Root asks for all of the space it is given, so it fills the screen. In an
 inline display with `height: 'natural'` (`run(app, {display: {mode: 'inline',
 height: 'natural'}})`), it asks only for its children's size, so the region fits
-the content and grows with it. Core's `fill` prop (default `true`) controls
-this; the inline display turns it off. It inherits from Container.
+the content and grows with it. `Screen.start` tells the root which display it
+is starting (any root view can listen, by implementing `ScreenRoot`). Core's
+`fill` prop overrides the display: `true` always fills, `false` always fits.
+It inherits from Container.
 
 <details>
 <summary>Core API</summary>

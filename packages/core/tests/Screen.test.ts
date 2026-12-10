@@ -5,6 +5,8 @@ import {Input} from '../lib/components/Input.js'
 import {Text} from '../lib/components/Text.js'
 import {Root} from '../lib/components/Root.js'
 import {Stack} from '../lib/components/Stack.js'
+import {Size} from '../lib/geometry.js'
+import {fakeInlineTerminal} from './inline-terminal.js'
 import {Screen} from '../lib/Screen.js'
 import {TerminalProgram} from '../lib/TerminalProgram.js'
 import {TestProgram} from '../lib/TestProgram.js'
@@ -296,44 +298,39 @@ describe('TerminalProgram display options', () => {
   })
 
   test('fits a natural inline height to a Root, and grows with its content', async () => {
-    const program = new TerminalProgram({mode: 'inline', height: 'natural'})
-    vi.spyOn(program.terminal, 'reserveRows').mockResolvedValue({x: 0, y: 12})
-    vi.spyOn(program.terminal, 'startInput').mockReturnValue(program.terminal)
-    vi.spyOn(program.terminal, 'enterApplication').mockReturnValue(
-      program.terminal,
-    )
-    vi.spyOn(program.terminal, 'flushWrites').mockReturnValue(program.terminal)
-    vi.spyOn(program.terminal, 'clearRows').mockReturnValue(program.terminal)
+    const fake = fakeInlineTerminal(40, 24)
     const lines = Stack.down([new Text({text: 'one'}), new Text({text: 'two'})])
-    const root = new Root({child: lines})
-
-    await program.setupRootView(root)
+    const [screen, program] = await Screen.start(new Root({child: lines}), {
+      display: {mode: 'inline', height: 'natural'},
+      terminal: fake.terminal,
+      exit() {},
+    })
     expect(program.rows).toBe(2)
 
-    const screen = new Screen(program, root)
-    screen.start()
     lines.add(new Text({text: 'three'}))
     await vi.waitFor(() => expect(program.rows).toBe(3))
 
     screen.stop()
-    vi.spyOn(program.terminal, 'exitApplication').mockReturnValue(
-      program.terminal,
-    )
-    vi.spyOn(program.terminal, 'stopInput').mockReturnValue(program.terminal)
-    program.teardown()
+    fake.restore()
   })
 
-  test('a Root fills a fullscreen display', async () => {
-    const program = new TerminalProgram({mode: 'fullscreen'})
-    vi.spyOn(program.terminal, 'startInput').mockReturnValue(program.terminal)
-    vi.spyOn(program.terminal, 'enterApplication').mockReturnValue(
-      program.terminal,
+  test('a Root fills a fixed-height inline display', async () => {
+    const fake = fakeInlineTerminal(40, 24)
+    const [screen, program] = await Screen.start(
+      new Root({child: new Text({text: 'one line'})}),
+      {
+        display: {mode: 'inline', height: 5},
+        terminal: fake.terminal,
+        exit() {},
+      },
     )
-    vi.spyOn(program.terminal, 'flushWrites').mockReturnValue(program.terminal)
-    const root = new Root({child: new Text({text: 'one line'})})
+    expect(program.rows).toBe(5)
+    expect(screen.rootView.naturalSize(new Size(40, 5))).toEqual(
+      new Size(40, 5),
+    )
 
-    await program.setupRootView(root)
-    expect(root.fill).toBe(true)
+    screen.stop()
+    fake.restore()
   })
 
   test('clamps a natural inline height to the physical terminal', async () => {

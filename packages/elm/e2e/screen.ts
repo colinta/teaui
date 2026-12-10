@@ -1,13 +1,11 @@
-import {vi} from 'vitest'
 import {
-  type Program,
   removeAnsi,
   Screen,
   type SystemEvent,
-  TerminalProgram,
   TestProgram,
   type View,
 } from '@teaui/core'
+import {fakeInlineTerminal} from './inline-terminal.js'
 import type {ElmMain} from '../lib/loadElm.js'
 import {run, type RunOptions, type Running} from '../lib/run.js'
 
@@ -15,9 +13,9 @@ import {run, type RunOptions, type Running} from '../lib/run.js'
  * Runs an Elm program on a TestProgram, the way `run()` runs it on a
  * terminal, and drives it with keys and mouse events.
  *
- * With `inline`, it runs on a TerminalProgram with an inline display of
- * `height: 'natural'`, in a terminal of `cols` × `rows` that is never
- * written to.
+ * With `inline`, it runs through the real `Screen.start`, with an inline
+ * display of `height: 'natural'`, in a terminal of `cols` × `rows` that is
+ * never written to.
  */
 export async function startElm(
   main: ElmMain,
@@ -29,22 +27,19 @@ export async function startElm(
   }: {cols?: number; rows?: number; inline?: boolean} & RunOptions = {},
 ) {
   const originalStart = Screen.start
-  let program: Program | undefined
-  Screen.start = (async (view: View, screenOptions?: {exit?: () => void}) => {
-    if (inline) {
-      const inlineProgram = inlineTerminalProgram(cols, rows)
-      await inlineProgram.setup()
-      await inlineProgram.setupRootView(view)
-      program = inlineProgram
-    } else {
-      program = new TestProgram({cols, rows})
-    }
-    const screen = new Screen(program, view, {exit: screenOptions?.exit})
-    screen.start()
-    return [screen, program, view]
-  }) as unknown as typeof Screen.start
-
   const exits: number[] = []
+  // inline: the real Screen.start, on a terminal that is never written to
+  const fake = inline ? fakeInlineTerminal(cols, rows) : undefined
+  let program: TestProgram | undefined
+  if (!fake) {
+    Screen.start = (async (view: View, screenOptions?: {exit?: () => void}) => {
+      program = new TestProgram({cols, rows})
+      const screen = new Screen(program, view, {exit: screenOptions?.exit})
+      screen.start()
+      return [screen, program, view]
+    }) as unknown as typeof Screen.start
+  }
+
   let running: Running
   try {
     running = (await run(main, {
@@ -52,20 +47,30 @@ export async function startElm(
       mode: 'interactive',
       interceptConsole: false,
       ...options,
-      screen: {exit: () => exits.push(1), ...options.screen},
+      screen: {
+        exit: () => exits.push(1),
+        ...(fake && {
+          display: {mode: 'inline', height: 'natural'},
+          terminal: fake.terminal,
+        }),
+        ...options.screen,
+      },
     })) as Running
   } finally {
     Screen.start = originalStart
   }
-  const testProgram = program!
+  const testProgram = program
   const send = (event: SystemEvent) => running.screen.dispatch(event)
 
   const harness = {
     running,
-    program: testProgram,
     exits,
+    /** The height of the inline region (with `inline`). */
+    regionRows() {
+      return fake?.reservedRows()
+    },
     text() {
-      return testProgram instanceof TestProgram
+      return testProgram
         ? testProgram.terminal.textContent()
         : removeAnsi(running.screen.snapshot())
             .split('\n')
@@ -130,37 +135,8 @@ export async function startElm(
     },
     stop() {
       running.stop()
+      fake?.restore()
     },
   }
   return harness
-}
-
-function inlineTerminalProgram(cols: number, rows: number) {
-  const stdout = {
-    columns: cols,
-    rows,
-    isTTY: true,
-    write: () => true,
-    on() {},
-    off() {},
-    once() {},
-    removeListener() {},
-  }
-  const program = new TerminalProgram(
-    {mode: 'inline', height: 'natural'},
-    {stdout: stdout as any},
-  )
-  const terminal = program.terminal
-  vi.spyOn(terminal, 'reserveRows').mockResolvedValue({x: 0, y: 0})
-  for (const method of [
-    'startInput',
-    'stopInput',
-    'enterApplication',
-    'exitApplication',
-    'flushWrites',
-    'clearRows',
-  ] as const) {
-    vi.spyOn(terminal, method).mockReturnValue(terminal)
-  }
-  return program
 }
