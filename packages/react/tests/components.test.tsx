@@ -421,6 +421,55 @@ describe('component wrappers', () => {
       expect(t.terminal.textContent()).toMatchSnapshot()
     })
 
+    describe('ScrollableList data changes', () => {
+      async function renderList(initial: string[]) {
+        let setItems: (items: string[]) => void = () => {}
+        function App() {
+          const [items, _setItems] = React.useState(initial)
+          setItems = _setItems
+          return (
+            <Components.ScrollableList
+              data={items}
+              renderItem={item => <Components.Text>{item}</Components.Text>}
+            />
+          )
+        }
+        const {root} = renderToRoot(<App />)
+        await flush()
+        const t = testRender(root.children[0], {width: 12, height: 4})
+        return {
+          t,
+          async set(items: string[]) {
+            setItems(items)
+            await flush()
+            t.render()
+          },
+        }
+      }
+
+      it('shows items added to data', async () => {
+        const {t, set} = await renderList(['one', 'two'])
+        await set(['one', 'two', 'three'])
+        expect(t.terminal.textContent()).toContain('three')
+      })
+
+      it('stops showing items removed from data', async () => {
+        const {t, set} = await renderList(['one', 'two', 'three'])
+        await set(['one'])
+        expect(t.terminal.textContent()).toContain('one')
+        expect(t.terminal.textContent()).not.toContain('two')
+        expect(t.terminal.textContent()).not.toContain('three')
+      })
+
+      it('shows replaced items', async () => {
+        const {t, set} = await renderList(['one', 'two'])
+        await set(['uno', 'dos'])
+        expect(t.terminal.textContent()).toContain('uno')
+        expect(t.terminal.textContent()).toContain('dos')
+        expect(t.terminal.textContent()).not.toContain('one')
+      })
+    })
+
     it('Accordion renders with children', async () => {
       const {root} = renderToRoot(
         <Components.Accordion>

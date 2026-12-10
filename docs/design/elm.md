@@ -28,9 +28,9 @@ msg`, not `effect -> Cmd msg`: queries (`measure`) must be visible to the
 - **Props that need children.** A new view is updated once more after its
   children are added: a Page's `activeIndex` is ignored while it has no
   sections.
-- **ScrollableList** ignores `data` in `update()`; the `elm-list` adapter
-  calls `updateData`. The React `ScrollableList` has the bug: an item added
-  to `data` does not appear. Not fixed here.
+- **ScrollableList** ignored `data` (and `keepAtBottom`, `showScrollbars`) in
+  `update()`, so items added to a React list's `data` never appeared. Fixed in
+  core: `update()` applies every prop, with defaults for missing ones.
 - **Input `onSubmit`** needs `multiline: 'submit'`; `Attr.multiline` takes the
   mode string.
 - **New adapters,** found while writing the Elm examples: an input's

@@ -108,12 +108,7 @@ const listAdapter: Adapter = {
     return new ScrollableList(listProps(props, children) as any)
   },
   update(view, props, children) {
-    const list = view as ScrollableList<number>
-    const {data, ...listViewProps} = listProps(props, children)
-    list.update({...listViewProps, data} as any)
-    // update() does not read data; the rows (and their sizes) follow the
-    // children
-    list.updateData(data)
+    ;(view as ScrollableList<number>).update(listProps(props, children) as any)
   },
 }
 

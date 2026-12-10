@@ -60,13 +60,13 @@ export class ScrollableList<T> extends Container {
     ...viewProps
   }: Props<T>) {
     super(viewProps)
-    this.#showScrollbars = showScrollbars ?? true
+    this.#showScrollbars = showScrollbars ?? DEFAULTS.showScrollbars
     this.#contentOffset = {row: 0, offset: 0}
     this.#renderItem = renderItem
     this.#filter = filter
-    this.#data = data
-    this.#filteredData = filter ? data.filter(filter) : data
-    this.#keepAtBottom = keepAtBottom ?? false
+    this.#data = data ?? NO_DATA
+    this.#filteredData = filter ? this.#data.filter(filter) : this.#data
+    this.#keepAtBottom = keepAtBottom ?? DEFAULTS.keepAtBottom
   }
 
   update(props: Props<T>) {
@@ -74,9 +74,24 @@ export class ScrollableList<T> extends Container {
     super.update(props)
   }
 
-  #update({filter}: Props<T>) {
-    if (filter !== this.#filter) {
-      this.#filter = filter
+  /**
+   * Like every view, `update()` receives all of the props: a prop that is
+   * missing goes back to its default.
+   */
+  #update({data, filter, keepAtBottom, showScrollbars}: Props<T>) {
+    this.#keepAtBottom = keepAtBottom ?? DEFAULTS.keepAtBottom
+    this.#showScrollbars = showScrollbars ?? DEFAULTS.showScrollbars
+
+    const nextData = data ?? NO_DATA
+    const dataChanged = nextData !== this.#data
+    const filterChanged = filter !== this.#filter
+    this.#filter = filter
+    // compared by identity: a new array is new data, even when its items are
+    // the same (React keeps the identity until the data changes)
+    if (dataChanged) {
+      this.updateData(nextData)
+    }
+    if (filterChanged) {
       this.#applyFilter()
     }
   }
@@ -545,3 +560,10 @@ export class ScrollableList<T> extends Container {
     return {row: nextRow, offset: nextOffset}
   }
 }
+
+const DEFAULTS = {
+  keepAtBottom: false,
+  showScrollbars: true,
+} as const
+
+const NO_DATA: never[] = []
