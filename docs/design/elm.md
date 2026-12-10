@@ -1,37 +1,73 @@
 # `@teaui/elm`: build plan
 
-Status: plan, nothing built. Branch: `elm`. Written against `main` at `58c774e`
-(`@teaui/*` 1.31.29, Node 24, pnpm 12.6).
+Status: implemented on branch `elm` (all five phases). User docs:
+`packages/elm/README.md` and `apps/docs/docs/elm.mdx`. Written against `main`
+at `58c774e` (`@teaui/*` 1.31.29, Node 24, pnpm 12.6, Elm 0.19.2).
 
 `@teaui/elm` lets an Elm program drive a TeaUI screen. Elm holds the model and
 describes a tree of TeaUI components; TeaUI does layout, focus, mouse, text
 editing, and drawing.
 
-## Read this first
+### Implementation notes
 
-**No Elm code has been compiled for this plan.** The machine it was written on
-blocks the `elm` binary, so every statement about Elm's behavior comes from
-reading source. Phase 0 exists to check those statements before anything else is
-built on them. If Phase 0 contradicts this document, fix the document first.
+Where the build differs from the plan below, or the plan was silent:
 
-What was read, and where:
+- **Not private.** `@teaui/cli` depends on `@teaui/elm` (for `teaui example
+--elm`), so `@teaui/elm` cannot stay `"private": true`. It follows the other
+  packages; it must be published by hand once before the next release.
+- **Element table.** `packages/core/lib/elements.ts` has `createView`,
+  `updateView`, `registerElement`, and the child helpers (`insertView`,
+  `removeView`). React keeps only its text and Grid-column elements, and its
+  `registerElement` registers in the core table, so `@teaui/code/react` and
+  friends also work for Elm.
+- **`TeaUI.Effect.program`** takes `perform : effect -> TeaUI.Effect.Effect
+msg`, not `effect -> Cmd msg`: queries (`measure`) must be visible to the
+  wrapper. `TeaUI.Effect.cmd` wraps any `Cmd`.
+- **Children are placed front to back.** Tabs adds each section's title as it
+  arrives, so back-to-front insertion reversed the titles.
+- **Props that need children.** A new view is updated once more after its
+  children are added: a Page's `activeIndex` is ignored while it has no
+  sections.
+- **ScrollableList** ignores `data` in `update()`; the `elm-list` adapter
+  calls `updateData`. The React `ScrollableList` has the bug: an item added
+  to `data` does not appear. Not fixed here.
+- **Input `onSubmit`** needs `multiline: 'submit'`; `Attr.multiline` takes the
+  mode string.
+- **New adapters,** found while writing the Elm examples: an input's
+  `formatStyle` (for `format`), and a plot's `yLabelFormat` (for `yLabels`).
+- **`once` mode** ignores `NO_COLOR`: it disables color, not interaction.
+- **Tests that need the compiler** (`e2e/`, the fixture and sample-bundle
+  checks) skip, with a warning, when `elm` does not run. `pnpm test:elm` runs
+  `elm-test`. The CLI's compiled Elm examples (`samples.js`) are committed.
+- **`TeaUI.lazy`** is not implemented: memoizing on reference equality needs
+  kernel code, which only `elm/*` packages may have. Encoding is fast enough
+  for the examples.
+- **Open questions:** 1. moved the table into core; 2. compiler tests skip
+  when it is missing; 3. Elm examples are a separate registry in the CLI
+  (`lib/examples/elm.ts`), shown with `--elm`, with the Core props; 4. Ctrl+C exits immediately (TeaUI's `quitChar`), and `screen.quitChar` can
+  turn it off; 5. `TeaUI.*`.
 
-| Claim                                                                                                                                                                                        | Source                                                                                     | Status         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------- |
-| `Platform.worker` takes `init`, `update`, `subscriptions` and has no `view`                                                                                                                  | `elm/core` 1.0.5 `src/Platform.elm`                                                        | read in source |
-| Sending to an incoming port runs `update` before `send` returns                                                                                                                              | `elm/core` 1.0.5 `src/Elm/Kernel/Platform.js`, `_Platform_setupIncomingPort`               | read in source |
-| An outgoing port's manager starts with `Process.sleep 0` and goes back to `Process.sleep 0` after each delivery                                                                              | same file, `_Platform_setupOutgoingPort`                                                   | read in source |
-| Flags that fail to decode, and incoming port values that fail to decode, throw                                                                                                               | same file, `_Debug_crash(2)` and `_Debug_crash(4)`                                         | read in source |
-| elm-pages `Tui` is a `Platform.worker` program that sends styled spans to a Node renderer                                                                                                    | `dillonkearns/elm-pages` at `eaa51a8` (12.4.0)                                             | read in source |
-| `dillonkearns/elm-tui` 1.0.0 is a widget library on top of elm-pages `Tui`                                                                                                                   | `dillonkearns/elm-tui` at `6bed832`                                                        | read in source |
-| Compiled Elm attaches its modules to `scope['Elm']`                                                                                                                                          | `Platform.js`, `_Platform_export`                                                          | read in source |
-| The compiled file is wrapped as `(function(scope){…}(this));`, so `scope` is `undefined` in an ES module                                                                                     | recalled, not looked up                                                                    | **unverified** |
-| The first outgoing port message after an idle tick is delivered inside `send`; a second one in the same tick waits for a timer                                                               | inferred from the two port rows above                                                      | **unverified** |
-| A command and a render returned from the same update reach the host in one synchronous loop                                                                                                  | `Platform.js`, `_Platform_dispatchEffects` and `_Platform_setupOutgoingPort`, read in part | **unverified** |
-| Elm packages cannot contain port modules; `elm make --output` accepts only `.js` and `.html`; `elm/http` needs `XMLHttpRequest`; ports that Elm code never uses are missing from `app.ports` | recalled, not looked up                                                                    | **unverified** |
-| An Elm package must have `elm.json` at the root of its own GitHub repository                                                                                                                 | recalled, not looked up                                                                    | **unverified** |
-| The `xhr2` npm package provides an `XMLHttpRequest` that `elm/http` can use under Node                                                                                                       | recalled, not looked up                                                                    | **unverified** |
-| Core `Text` renders SGR sequences embedded in its `text`                                                                                                                                     | `packages/core/lib/components/Text.ts` has per-character styles                            | **unverified** |
+### Phase 0 answers
+
+All ten questions, answered with Elm 0.19.2 and `elm make` output run under
+Node 24:
+
+1. `elm --version` prints `0.19.2` (from Nix; Santa blocks the npm binary on
+   the machine the plan was written on).
+2. Evaluating the compiled file with `new Function(source).call(scope)` works
+   from an ES module; `loadElm` does that.
+3. Yes: `init`'s commands arrive after a timer, so a subscriber attached right
+   after `init()` gets the first render.
+4. The first update's port messages arrive inside `send`. A second `send` in
+   the same tick delivers its messages after a timer. Messages from one
+   `Cmd.batch` arrive in reverse order, so nothing may depend on their order.
+5. Yes, through a symlink in `node_modules` too.
+6. Yes, core `Text` renders embedded SGR.
+7. Yes, a port no Elm code uses is missing from `app.ports`.
+8. Yes, `Time.every` fires under Node and its renders reach the host.
+9. Yes, with `globalThis.XMLHttpRequest` from `xhr2` (`e2e/http.e2e.test.ts`).
+10. Yes: a command and the render from one update are delivered in one
+    synchronous loop, before a microtask runs.
 
 ## Goal
 

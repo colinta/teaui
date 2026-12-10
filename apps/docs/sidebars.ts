@@ -115,6 +115,7 @@ const sidebars: SidebarsConfig = {
     'core-api',
     'remote-control',
     'web',
+    'elm',
     'themes',
   ],
 }

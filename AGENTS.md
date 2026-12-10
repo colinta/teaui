@@ -16,6 +16,7 @@ packages/
   react/         React reconciler + JSX component wrappers
   subprocess/    Embed terminal subprocesses as views
   web/           Run TeaUI in the browser inside wterm
+  elm/           Run Elm programs as TeaUI apps (JS host + Elm library in elm/src)
   cli/           CLI entry point
 
 apps/
