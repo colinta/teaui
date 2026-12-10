@@ -2,7 +2,7 @@ module TeaUI.Events exposing
     ( on, onArgs
     , onClick, onPress, onDismiss, onClose, onActivate
     , onInput, onSubmit, onCheck, onSlide, onChangeIndex, onChangeValue, onToggleGroup
-    , onSelectIndex, onHighlightIndex, onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
+    , onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
     , onToggle, onMinimize, onMaximize, onMove, onWindowResize, onLayout, onOffsetChange
     , onDateRange, onVisibleDate, onSubmitForm
     , KeyEvent, onKey, onPressKey, decodeKeyEvent
@@ -34,7 +34,7 @@ never reach your program.
 
 # Lists and tables
 
-@docs onSelectIndex, onHighlightIndex, onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
+@docs onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
 
 
 # Layout
@@ -181,20 +181,6 @@ onToggleGroup toMsg =
 -- LISTS AND TABLES
 
 
-{-| A `TeaUI.scrollableList` item was selected (Enter or click): its index.
--}
-onSelectIndex : (Int -> msg) -> Attribute msg
-onSelectIndex toMsg =
-    onArgs "onSelect" (Decode.index 1 (Decode.map toMsg Decode.int))
-
-
-{-| The highlighted item of a `TeaUI.scrollableList` changed.
--}
-onHighlightIndex : (Int -> msg) -> Attribute msg
-onHighlightIndex toMsg =
-    onArgs "onHighlight" (Decode.index 1 (Decode.map toMsg Decode.int))
-
-
 {-| A `TeaUI.table` row was selected: its index in the rows you sent.
 -}
 onSelectRow : (Int -> msg) -> Attribute msg
@@ -216,8 +202,7 @@ onSelectValues decoder toMsg =
     on "onSelect" (Decode.map toMsg (Decode.list decoder))
 
 
-{-| The selection of a selectable list or table changed. List items are
-their indexes; table items are the rows you sent.
+{-| The selection of a selectable table changed: the rows you sent.
 -}
 onSelectionChange : Decoder a -> (List a -> msg) -> Attribute msg
 onSelectionChange decoder toMsg =

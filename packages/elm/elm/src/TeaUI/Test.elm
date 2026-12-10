@@ -302,7 +302,7 @@ check selector value =
     fire selector "onChange" [ Encode.bool value ]
 
 
-{-| Selects an item of a scrollable list or a row of a table: calls its
+{-| Selects a row of a table: calls its
 `onSelect` with the index.
 -}
 selectIndex : Selector -> Int -> ProgramTest model msg effect -> ProgramTest model msg effect

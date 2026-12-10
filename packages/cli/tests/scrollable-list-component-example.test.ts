@@ -69,8 +69,8 @@ describe('scrollable-list CLI component example', () => {
         'not the number of data items',
       )
       expect(prop('height').description).toContain('initial layout')
-      // The React wrapper declares selection/rowHeight options but does not
-      // implement them in the Core ScrollableList it mounts; no forwarded ref.
+      // ScrollableList has no selection. The React wrapper declares rowHeight
+      // but the Core ScrollableList it mounts ignores it; no forwarded ref.
       for (const name of [
         'rowHeight',
         'selectedIndex',

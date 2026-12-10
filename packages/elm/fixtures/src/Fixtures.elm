@@ -92,7 +92,7 @@ samples =
       )
     , ( "list"
       , { width = 16, height = 4 }
-      , TeaUI.scrollableList [ Events.onSelectIndex Selected ]
+      , TeaUI.scrollableList []
             (List.map (\item -> TeaUI.text [] item) [ "one", "two", "three" ])
       )
     , ( "tree"

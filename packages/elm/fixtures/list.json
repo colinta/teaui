@@ -3,9 +3,6 @@
   "height": 4,
   "tree": {
     "t": "elm-list",
-    "on": [
-      "onSelect"
-    ],
     "c": [
       {
         "t": "elm-text",

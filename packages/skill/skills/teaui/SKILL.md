@@ -148,7 +148,7 @@ Interactive components (`Button`, `Input`, `Checkbox`, `Slider`, `Dropdown`, …
 - `onClick` — Button (click or Enter when focused)
 - `onChange` — Input, Checkbox, Toggle, Slider, ToggleGroup, Calendar
 - `onSubmit` — Input (Enter)
-- `onSelect` / `onSelectionChange` — Table, ScrollableList, Dropdown
+- `onSelect` / `onSelectionChange` — Table, Dropdown
 - `onPress` — HotKey, Breadcrumb items
 
 > Callbacks are compared by reference — un-memoized closures re-render on every commit. Use `useCallback` for hot paths.
@@ -596,11 +596,10 @@ Props: `data`, `columns` (`{key, title, width?, align?, sortable?}`), `format`, 
 <ScrollableList
   data={items}
   renderItem={(item, i) => <Text>{item.name}</Text>}
-  onSelect={item => console.info('selected', item)}
 />
 ```
 
-Props: `data`, `renderItem`, `filter`, `rowHeight`, `selectedIndex`, `onSelect`, `onHighlight`, `isSelectable`, `showSelected`, `onSelectionChange`.
+Props: `data`, `renderItem`, `filter`, `rowHeight`. It has no selection; use `Table` to select rows.
 
 #### `Canvas` — pixel drawing via Braille (2×4 px per cell)
 

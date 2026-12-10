@@ -534,8 +534,8 @@ scrollableRight =
     directed "tui-scrollable" "right"
 
 
-{-| A scrolling list with one item per child. `TeaUI.Events.onSelectIndex`
-reports which.
+{-| A scrolling list with one item per child. It has no selection: use
+`table` to let users select rows.
 -}
 scrollableList : List (Attribute msg) -> List (Node msg) -> Node msg
 scrollableList =

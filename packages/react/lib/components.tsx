@@ -1327,41 +1327,20 @@ export interface ReactListProps<TData>
    * Height of each row. Default: 1.
    */
   rowHeight?: number
-  selectedIndex?: number
-  /**
-   * Fired when the user presses Enter on a row, or clicks a data row.
-   */
-  onSelect?: (item: TData, index: number) => void
-  /**
-   * Fired when the highlighted row changes (keyboard navigation or click).
-   */
-  onHighlight?: (item: TData, index: number) => void
-  /**
-   * Enable multi-selection (space bar or click to toggle). Default: false.
-   */
-  isSelectable?: boolean
-  /**
-   * Show a checkbox column ([ ]/[✕]) for multi-selection. Implies isSelectable. Default: false.
-   */
-  showSelected?: boolean
-  /**
-   * Notification fired when the set of selected items changes.
-   */
-  onSelectionChange?: (selectedItems: Set<TData>) => void
 }
 
 /**
- * Lets users browse and select items in a scrolling list, with custom JSX
- * content for each item. Use it when a list needs richer entries than plain text.
+ * A scrolling list, with custom JSX content for each item. Use it when a list
+ * needs richer entries than plain text. It has no selection: use Table to let
+ * users select rows.
  *
- * `renderItem` defines each entry's content; `filter` limits which items appear.
- * Supports keyboard and mouse navigation, with selection highlighting.
+ * `renderItem` defines each entry's content; `filter` limits which items
+ * appear. Scrolls with the mouse wheel and the scrollbar.
  *
  * ```tsx
  * <ScrollableList
  *   data={items}
  *   renderItem={(item, index) => <Text>{item.name}</Text>}
- *   onSelect={(item) => console.info('Selected:', item)}
  * />
  * ```
  */

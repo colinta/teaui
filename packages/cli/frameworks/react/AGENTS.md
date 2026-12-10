@@ -63,7 +63,7 @@ Most components accept common view props: `purpose`, `heading`, `x/y`, `width/he
 - `Mouse` — fallback mouse handler. Props: `children`, `mouse?`, `onMouse?`.
 - `Calendar` — date picker. Props: `date?`, `visibleDate?`, `onChangeVisible?`, `onChange?`, `selection?`, `firstDayOfWeek?`, `now?`.
 - `Tree<T>` — simple expandable tree. Props: `title`, `data`, `render`, `getChildren?`.
-- `ScrollableList<T>` — virtualized list. Props: `data`, `renderItem`, `filter?`, `rowHeight?`, `selectedIndex?`, `onSelect?`, `onHighlight?`, `isSelectable?`, `showSelected?`, `onSelectionChange?`.
+- `ScrollableList<T>` — virtualized list, without selection (use `Table` for that). Props: `data`, `renderItem`, `filter?`, `rowHeight?`.
 - `Table<T>` — tabular data. Props: `data`, `columns`, `renderItem?`, `format?`, `selectedIndex?`, `onSelect?`, `onSort?`, `sortKey?`, `sortDirection?`, `showRowNumbers?`, `isSelectable?`, `showSelected?`, `onSelectionChange?`.
 - `Canvas` — pixel-style drawing surface. Props: `draw?`.
 - `Digits` — big segmented text / numbers. Props: `text`, `style?`, `bold?`.
