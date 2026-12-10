@@ -5,6 +5,7 @@ import {Button} from '../../lib/components/Button.js'
 import {Stack} from '../../lib/components/Stack.js'
 import {Text} from '../../lib/components/Text.js'
 import {Palette} from '../../lib/Palette.js'
+import {Style} from '../../lib/Style.js'
 
 const palette = Palette.plain
 // The terminal reports colors as [r, g, b]; the palette uses '#rrggbb(sgr)'
@@ -83,6 +84,47 @@ describe('Pressable', () => {
       })
       const t = testRender(pressable, {width: 6, height: 1})
       expect(t.terminal.styleAt(5, 0).foreground).toBe('red')
+    })
+
+    it('paints behind children that replace their drawing pen', () => {
+      const child = new Text({
+        text: 'styled',
+        style: new Style({dim: true}),
+      })
+      const t = testRender(new Pressable({child}), {width: 10, height: 1})
+
+      expect(t.terminal.styleOf('styled')).toMatchObject({
+        dim: true,
+        background: rgb(raised().background),
+      })
+    })
+
+    it('paints every row around inline style resets', () => {
+      const child = Stack.down([
+        new Text({
+          text: `Keyboard + ${new Style({foreground: 'cyan'}).toSGR(Style.NONE, 'mouse')}`,
+        }),
+        new Text({text: 'Activations: 0'}),
+      ])
+      const t = testRender(new Pressable({child}), {width: 40, height: 2})
+      const background = rgb(raised().background)
+
+      expect(t.terminal.styleOf('Keyboard')).toMatchObject({background})
+      expect(t.terminal.styleOf('mouse')).toMatchObject({background})
+      expect(t.terminal.styleOf('Activations')).toMatchObject({background})
+    })
+
+    it('does not paint over an explicit child background', () => {
+      const child = new Text({
+        text: 'styled',
+        style: new Style({background: 'red'}),
+      })
+      const t = testRender(new Pressable({child}), {width: 10, height: 1})
+
+      expect(t.terminal.styleOf('styled')).toMatchObject({background: 'red'})
+      expect(t.terminal.styleAt(9, 0).background).toEqual(
+        rgb(raised().background),
+      )
     })
 
     it('merges background when not hovered or focused', () => {

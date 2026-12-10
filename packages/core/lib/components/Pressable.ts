@@ -196,8 +196,6 @@ export class Pressable extends Container {
   }
 
   #paint(viewport: Viewport, {text}: PressableStyles) {
-    viewport.visibleRect.forEachPoint(pt => {
-      viewport.write(' ', pt, text)
-    })
+    viewport.paint(text)
   }
 }

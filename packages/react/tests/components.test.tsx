@@ -242,6 +242,66 @@ describe('component wrappers', () => {
       }
     })
 
+    it('Pressable children inherit its background, including inline styles', async () => {
+      const {root} = renderToRoot(
+        <Components.Pressable>
+          <Components.Stack.down>
+            <Components.Text>
+              main <Components.Style foreground="cyan">zone</Components.Style>
+            </Components.Text>
+            <Components.Text dim>branch · clean</Components.Text>
+          </Components.Stack.down>
+        </Components.Pressable>,
+      )
+      await flush()
+      const t = testRender(root.children[0], {width: 20, height: 2})
+      const background = t.terminal.styleAt(19, 0).background
+
+      for (const [text, x, y] of [
+        ['main', 0, 0],
+        ['zone', 5, 0],
+        ['branch', 0, 1],
+      ] as const) {
+        expect(t.terminal.styleAt(x, y), text).toMatchObject({background})
+      }
+    })
+
+    it('Pressable preserves explicit child backgrounds', async () => {
+      const {root} = renderToRoot(
+        <Components.Pressable>
+          <Components.Text>
+            <Components.Style background="red">zone</Components.Style>
+          </Components.Text>
+        </Components.Pressable>,
+      )
+      await flush()
+      const t = testRender(root.children[0], {width: 20, height: 1})
+
+      expect(t.terminal.styleOf('zone')).toMatchObject({background: 'red'})
+      expect(t.terminal.styleAt(19, 0).background).not.toBe('red')
+    })
+
+    it('Button custom children inherit its background unless they override it', async () => {
+      const {root} = renderToRoot(
+        <Components.Button border="none" align="left">
+          <Components.Text>
+            main <Components.Style foreground="cyan">zone</Components.Style>
+            <Components.Style background="red">!</Components.Style>
+          </Components.Text>
+        </Components.Button>,
+      )
+      await flush()
+      const t = testRender(root.children[0], {width: 20, height: 1})
+      const background = t.terminal.styleAt(19, 0).background
+
+      expect(t.terminal.styleOf('main')).toMatchObject({background})
+      expect(t.terminal.styleOf('zone')).toMatchObject({
+        foreground: 'cyan',
+        background,
+      })
+      expect(t.terminal.styleOf('!')).toMatchObject({background: 'red'})
+    })
+
     it('Pressable renders with children, and is not a Button', async () => {
       const {root} = renderToRoot(
         <Components.Pressable>
