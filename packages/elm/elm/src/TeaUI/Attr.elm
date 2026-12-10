@@ -7,9 +7,9 @@ module TeaUI.Attr exposing
     , padding, paddingEdges, paddingTop, paddingRight, paddingBottom, paddingLeft
     , gap, direction, location, alignment, background, purpose, heading, isVisible, isEnabled, debug
     , title, text, placeholder, value, boolValue, floatValue, jsonValue, hotKey
-    , style, font, wrap, ellipsis, multiline, secret, border, align
+    , style, formatStyle, font, wrap, ellipsis, multiline, secret, border, align
     , isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, activeIndex, selectedIndex
-    , range, step, formName, titles, choices, columns, rows, logs, points, xLabels, canvasOps, CanvasOp
+    , range, step, formName, titles, choices, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
     , canvasSet, canvasUnset, canvasLine, canvasRect, canvasFillRect, canvasCircle, canvasFillCircle, canvasClear
     , showScrollbars, keepAtBottom, cellPadding, dim, dismissOnEsc, dismissOnClick, hidesWhenClosed
     , layout, resizable, movable, showClose, showMinimize, showMaximize, isMinimized, isMaximized
@@ -50,13 +50,13 @@ Anything not covered here can be set with [`string`](#string), [`int`](#int),
 # Content
 
 @docs title, text, placeholder, value, boolValue, floatValue, jsonValue, hotKey
-@docs style, font, wrap, ellipsis, multiline, secret, border, align
+@docs style, formatStyle, font, wrap, ellipsis, multiline, secret, border, align
 
 
 # State
 
 @docs isOpen, isCollapsed, showCollapsed, preview, multiple, selected, selectedIndexes, activeIndex, selectedIndex
-@docs range, step, formName, titles, choices, columns, rows, logs, points, xLabels, canvasOps, CanvasOp
+@docs range, step, formName, titles, choices, columns, rows, logs, points, xLabels, yLabelFormat, canvasOps, CanvasOp
 @docs canvasSet, canvasUnset, canvasLine, canvasRect, canvasFillRect, canvasCircle, canvasFillCircle, canvasClear
 @docs showScrollbars, keepAtBottom, cellPadding, dim, dismissOnEsc, dismissOnClick, hidesWhenClosed
 @docs layout, resizable, movable, showClose, showMinimize, showMaximize, isMinimized, isMaximized
@@ -449,6 +449,13 @@ style value_ =
     json "style" (Style.encode value_)
 
 
+{-| Draws an input's text in this style (the `format` prop, for Elm).
+-}
+formatStyle : Style -> Attribute msg
+formatStyle value_ =
+    json "formatStyle" (Style.encode value_)
+
+
 {-| -}
 font : String -> Attribute msg
 font =
@@ -644,6 +651,21 @@ points list =
 xLabels : List String -> Attribute msg
 xLabels =
     strings "xLabels"
+
+
+{-| How a plot formats its y-axis labels: `decimals` places, between `prefix`
+and `suffix`, and no label for values below `hideBelow`.
+-}
+yLabelFormat : { decimals : Int, hideBelow : Maybe Float, prefix : String, suffix : String } -> Attribute msg
+yLabelFormat format =
+    json "yLabelFormat"
+        (Encode.object
+            [ ( "decimals", Encode.int format.decimals )
+            , ( "hideBelow", Maybe.map Encode.float format.hideBelow |> Maybe.withDefault Encode.null )
+            , ( "prefix", Encode.string format.prefix )
+            , ( "suffix", Encode.string format.suffix )
+            ]
+        )
 
 
 {-| A canvas drawing operation, in braille pixels (2 per column, 4 per

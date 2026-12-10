@@ -12,11 +12,74 @@ export interface ElmExample {
   module: string
   width: number
   height: number
+  /** Capture with a focused screen (default: unfocused) */
+  isFocused?: boolean
+  /** Milliseconds of animation to run before the capture */
+  tick?: number
 }
 
 export const ELM_EXAMPLES: Readonly<Record<string, ElmExample>> = {
+  accordion: {module: 'Accordion', width: 30, height: 5},
+  alert: {module: 'Alert', width: 48, height: 11},
+  align: {module: 'Align', width: 21, height: 4},
+  alignment: {module: 'Alignment', width: 40, height: 6},
+  at: {module: 'At', width: 28, height: 5},
+  'auto-legend': {module: 'AutoLegend', width: 48, height: 4, isFocused: true},
+  badge: {module: 'Badge', width: 7, height: 1},
+  'bar-chart': {module: 'BarChart', width: 16, height: 5},
+  box: {module: 'Box', width: 24, height: 5},
+  breadcrumb: {module: 'Breadcrumb', width: 40, height: 1},
   button: {module: 'Button', width: 24, height: 3},
+  calendar: {module: 'Calendar', width: 22, height: 8},
+  callout: {module: 'Callout', width: 32, height: 5},
+  canvas: {module: 'Canvas', width: 24, height: 8},
+  checkbox: {module: 'Checkbox', width: 24, height: 1},
+  collapsible: {module: 'Collapsible', width: 32, height: 8},
+  'collapsible-text': {module: 'CollapsibleText', width: 32, height: 4},
+  'console-log': {module: 'ConsoleLog', width: 36, height: 5},
+  desktop: {module: 'Desktop', width: 44, height: 17},
+  digits: {module: 'Digits', width: 12, height: 10},
+  drawer: {module: 'Drawer', width: 32, height: 10, tick: 1000},
+  dropdown: {module: 'Dropdown', width: 30, height: 12},
+  'font-style': {module: 'FontStyle', width: 48, height: 5},
+  form: {module: 'Form', width: 32, height: 10},
+  geometry: {module: 'Geometry', width: 32, height: 6},
+  grid: {module: 'Grid', width: 36, height: 12},
+  header: {module: 'Header', width: 48, height: 19},
+  hotkey: {module: 'Hotkey', width: 48, height: 3},
+  input: {module: 'Input', width: 36, height: 21},
+  keyboard: {module: 'Keyboard', width: 32, height: 3},
+  legend: {module: 'Legend', width: 48, height: 8},
+  'line-chart': {module: 'LineChart', width: 24, height: 6},
+  log: {module: 'Log', width: 36, height: 5},
+  logo: {module: 'Logo', width: 16, height: 7},
+  modal: {module: 'Modal', width: 36, height: 10},
+  mouse: {module: 'Mouse', width: 40, height: 4},
+  page: {module: 'Page', width: 36, height: 11, tick: 1000},
+  pane: {module: 'Pane', width: 44, height: 8},
+  placement: {module: 'Placement', width: 40, height: 8},
+  plot: {module: 'Plot', width: 27, height: 9},
+  pressable: {module: 'Pressable', width: 40, height: 6},
+  progress: {module: 'Progress', width: 36, height: 19},
+  radio: {module: 'Radio', width: 28, height: 5},
+  'radio-group': {module: 'RadioGroup', width: 32, height: 5},
+  scrollable: {module: 'Scrollable', width: 40, height: 17},
+  'scrollable-list': {module: 'ScrollableList', width: 36, height: 13},
+  separator: {module: 'Separator', width: 36, height: 20},
+  skeleton: {module: 'Skeleton', width: 44, height: 13},
+  slider: {module: 'Slider', width: 44, height: 27},
+  space: {module: 'Space', width: 40, height: 14},
+  spinner: {module: 'Spinner', width: 44, height: 16},
+  stack: {module: 'Stack', width: 44, height: 13},
+  table: {module: 'Table', width: 42, height: 18},
+  tabs: {module: 'Tabs', width: 36, height: 10},
   text: {module: 'Text', width: 36, height: 11},
+  toggle: {module: 'Toggle', width: 32, height: 9},
+  'toggle-group': {module: 'ToggleGroup', width: 36, height: 11},
+  'track-mouse': {module: 'TrackMouse', width: 24, height: 5},
+  tree: {module: 'Tree', width: 30, height: 10},
+  window: {module: 'Window', width: 44, height: 10},
+  zstack: {module: 'Zstack', width: 44, height: 15},
 }
 
 /**
@@ -63,7 +126,7 @@ export async function captureElmExample(example: ElmExample): Promise<string> {
   let screen: Screen | undefined
   Screen.start = (async (view: View) => {
     program = new HeadlessProgram({cols: example.width, rows: example.height})
-    screen = new Screen(program, view, {isFocused: false})
+    screen = new Screen(program, view, {isFocused: example.isFocused ?? false})
     screen.start()
     return [screen, program, view]
   }) as unknown as typeof Screen.start
@@ -90,6 +153,10 @@ export async function captureElmExample(example: ElmExample): Promise<string> {
     await firstRender
     // the host applies the tree (and init's commands) in a microtask
     await new Promise(resolve => setTimeout(resolve, 0))
+    if (example.tick) {
+      screen!.tick(example.tick)
+      screen!.render()
+    }
     return program!.terminal.output
   } finally {
     Screen.start = originalStart

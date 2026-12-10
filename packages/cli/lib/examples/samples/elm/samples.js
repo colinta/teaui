@@ -600,11 +600,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.m.i === region.s.i)
+	if (region.L.n === region.V.n)
 	{
-		return 'on line ' + region.m.i;
+		return 'on line ' + region.L.n;
 	}
-	return 'on lines ' + region.m.i + ' through ' + region.s.i;
+	return 'on lines ' + region.L.n + ' through ' + region.V.n;
 }
 
 
@@ -1861,9 +1861,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.Q,
-		impl.ad,
-		impl._,
+		impl.aq,
+		impl.aG,
+		impl.aB,
 		function() { return function() {} }
 	);
 });
@@ -2360,6 +2360,89 @@ function _Platform_mergeExportsDebug(moduleName, obj, exports)
 			: (obj[name] = exports[name]);
 	}
 }
+
+
+
+var _Bitwise_and = F2(function(a, b)
+{
+	return a & b;
+});
+
+var _Bitwise_or = F2(function(a, b)
+{
+	return a | b;
+});
+
+var _Bitwise_xor = F2(function(a, b)
+{
+	return a ^ b;
+});
+
+function _Bitwise_complement(a)
+{
+	return ~a;
+};
+
+var _Bitwise_shiftLeftBy = F2(function(offset, a)
+{
+	return a << offset;
+});
+
+var _Bitwise_shiftRightBy = F2(function(offset, a)
+{
+	return a >> offset;
+});
+
+var _Bitwise_shiftRightZfBy = F2(function(offset, a)
+{
+	return a >>> offset;
+});
+
+
+
+function _Time_now(millisToPosix)
+{
+	return _Scheduler_binding(function(callback)
+	{
+		callback(_Scheduler_succeed(millisToPosix(Date.now())));
+	});
+}
+
+var _Time_setInterval = F2(function(interval, task)
+{
+	return _Scheduler_binding(function(callback)
+	{
+		var id = setInterval(function() { _Scheduler_rawSpawn(task); }, interval);
+		return function() { clearInterval(id); };
+	});
+});
+
+function _Time_here()
+{
+	return _Scheduler_binding(function(callback)
+	{
+		callback(_Scheduler_succeed(
+			A2($elm$time$Time$customZone, -(new Date().getTimezoneOffset()), _List_Nil)
+		));
+	});
+}
+
+
+function _Time_getZoneName()
+{
+	return _Scheduler_binding(function(callback)
+	{
+		try
+		{
+			var name = $elm$time$Time$Name(Intl.DateTimeFormat().resolvedOptions().timeZone);
+		}
+		catch (e)
+		{
+			var name = $elm$time$Time$Offset(new Date().getTimezoneOffset());
+		}
+		callback(_Scheduler_succeed(name));
+	});
+}
 var $elm$core$Basics$EQ = 1;
 var $elm$core$Basics$LT = 0;
 var $elm$core$List$cons = _List_cons;
@@ -2844,7 +2927,7 @@ var $author$project$TeaUI$Internal$Runtime$Command = function (a) {
 };
 var $author$project$TeaUI$Internal$Protocol$Flags = F4(
 	function (protocol, width, height, app) {
-		return {F: app, P: height, V: protocol, ag: width};
+		return {ah: app, ao: height, aw: protocol, aJ: width};
 	});
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $elm$core$List$foldrHelper = F4(
@@ -2989,7 +3072,7 @@ var $elm$core$Basics$composeR = F3(
 	});
 var $author$project$TeaUI$Internal$Runtime$Frame = F4(
 	function (x, y, width, height) {
-		return {P: height, ag: width, n: x, o: y};
+		return {ao: height, aJ: width, aK: x, aL: y};
 	});
 var $author$project$TeaUI$Internal$Runtime$decodeFrame = A5(
 	$elm$json$Json$Decode$map4,
@@ -3027,9 +3110,9 @@ var $author$project$TeaUI$Internal$Protocol$encodeFocus = function (id) {
 			]));
 };
 var $author$project$TeaUI$Internal$Protocol$encodeQuery = function (_v0) {
-	var id = _v0.h;
-	var name = _v0.w;
-	var qid = _v0.z;
+	var id = _v0.k;
+	var name = _v0.x;
+	var qid = _v0.ab;
 	return $elm$json$Json$Encode$object(
 		_List_fromArray(
 			[
@@ -3220,12 +3303,12 @@ var $author$project$TeaUI$Internal$Runtime$performEffect = F2(
 			default:
 				var id = effect.a;
 				var toMsg = effect.b;
-				var qid = state.k + 1;
+				var qid = state.y + 1;
 				return _Utils_Tuple2(
 					_Utils_update(
 						state,
 						{
-							k: qid,
+							y: qid,
 							f: A3(
 								$elm$core$Dict$insert,
 								qid,
@@ -3237,23 +3320,23 @@ var $author$project$TeaUI$Internal$Runtime$performEffect = F2(
 						}),
 					$author$project$TeaUI$Internal$Ports$teauiOut(
 						$author$project$TeaUI$Internal$Protocol$encodeQuery(
-							{h: id, w: 'measure', z: qid})));
+							{k: id, x: 'measure', ab: qid})));
 		}
 	});
 var $author$project$TeaUI$Internal$Runtime$perform = F3(
 	function (config, effect, state) {
 		return A2(
 			$author$project$TeaUI$Internal$Runtime$performEffect,
-			config.U(effect),
+			config.au(effect),
 			state);
 	});
 var $author$project$TeaUI$Internal$Runtime$Running = function (a) {
 	return {$: 0, a: a};
 };
 var $author$project$TeaUI$Internal$Protocol$encodeRender = function (_v0) {
-	var tree = _v0.ac;
-	var ack = _v0.D;
-	var gen = _v0.t;
+	var tree = _v0.aF;
+	var ack = _v0.af;
+	var gen = _v0.X;
 	return $elm$json$Json$Encode$object(
 		_List_fromArray(
 			[
@@ -3380,7 +3463,7 @@ var $author$project$TeaUI$Internal$Protocol$encodeHelp = F3(
 							index + 1);
 					}),
 				_Utils_Tuple3(_List_Nil, handlers, 0),
-				el.j));
+				el.r));
 		var children = _v1.a;
 		var withChildren = _v1.b;
 		var fields = A2(
@@ -3391,7 +3474,7 @@ var $author$project$TeaUI$Internal$Protocol$encodeHelp = F3(
 					$elm$core$Maybe$Just(
 					_Utils_Tuple2(
 						't',
-						$elm$json$Json$Encode$string(el.l))),
+						$elm$json$Json$Encode$string(el.E))),
 					A2(
 					$elm$core$Maybe$map,
 					function (key) {
@@ -3399,7 +3482,7 @@ var $author$project$TeaUI$Internal$Protocol$encodeHelp = F3(
 							'k',
 							$elm$json$Json$Encode$string(key));
 					},
-					el.R),
+					el.ar),
 					A2(
 					$elm$core$Maybe$map,
 					function (id) {
@@ -3407,7 +3490,7 @@ var $author$project$TeaUI$Internal$Protocol$encodeHelp = F3(
 							'id',
 							$elm$json$Json$Encode$string(id));
 					},
-					el.h),
+					el.k),
 					A3(
 					$author$project$TeaUI$Internal$Protocol$nonEmpty,
 					'p',
@@ -3545,9 +3628,9 @@ var $author$project$TeaUI$Internal$Runtime$prune = F2(
 	});
 var $author$project$TeaUI$Internal$Runtime$render = F3(
 	function (config, state, cmd) {
-		var gen = state.t + 1;
+		var gen = state.X + 1;
 		var _v0 = $author$project$TeaUI$Internal$Protocol$encodeTree(
-			config.af(state.F));
+			config.aI(state.ah));
 		var tree = _v0.a;
 		var handlers = _v0.b;
 		return _Utils_Tuple2(
@@ -3555,7 +3638,7 @@ var $author$project$TeaUI$Internal$Runtime$render = F3(
 				_Utils_update(
 					state,
 					{
-						t: gen,
+						X: gen,
 						g: A2(
 							$author$project$TeaUI$Internal$Runtime$prune,
 							(gen - $author$project$TeaUI$Internal$Runtime$maxTrees) + 1,
@@ -3567,7 +3650,7 @@ var $author$project$TeaUI$Internal$Runtime$render = F3(
 						cmd,
 						$author$project$TeaUI$Internal$Ports$teauiOut(
 						$author$project$TeaUI$Internal$Protocol$encodeRender(
-							{D: state.D, t: gen, ac: tree}))
+							{af: state.af, X: gen, aF: tree}))
 					])));
 	});
 var $author$project$TeaUI$Internal$Protocol$version = 1;
@@ -3580,21 +3663,21 @@ var $author$project$TeaUI$Internal$Runtime$init = F2(
 				'@teaui/elm could not read its flags. Start the program with run() from @teaui/elm.\u000A\u000A' + $elm$json$Json$Decode$errorToString(error));
 		} else {
 			var flags = _v0.a;
-			if (!_Utils_eq(flags.V, $author$project$TeaUI$Internal$Protocol$version)) {
+			if (!_Utils_eq(flags.aw, $author$project$TeaUI$Internal$Protocol$version)) {
 				return $author$project$TeaUI$Internal$Runtime$fail(
-					'@teaui/elm protocol mismatch: the Elm side speaks version ' + ($elm$core$String$fromInt($author$project$TeaUI$Internal$Protocol$version) + (', the JS side speaks version ' + ($elm$core$String$fromInt(flags.V) + '. Use the Elm sources from the same @teaui/elm package.'))));
+					'@teaui/elm protocol mismatch: the Elm side speaks version ' + ($elm$core$String$fromInt($author$project$TeaUI$Internal$Protocol$version) + (', the JS side speaks version ' + ($elm$core$String$fromInt(flags.aw) + '. Use the Elm sources from the same @teaui/elm package.'))));
 			} else {
 				var _v1 = A2(
-					config.Q,
-					{P: flags.P, ag: flags.ag},
-					flags.F);
+					config.aq,
+					{ao: flags.ao, aJ: flags.aJ},
+					flags.ah);
 				var app = _v1.a;
 				var effect = _v1.b;
 				var _v2 = A3(
 					$author$project$TeaUI$Internal$Runtime$perform,
 					config,
 					effect,
-					{D: 0, F: app, t: 0, k: 0, f: $elm$core$Dict$empty, g: $elm$core$Dict$empty});
+					{af: 0, ah: app, X: 0, y: 0, f: $elm$core$Dict$empty, g: $elm$core$Dict$empty});
 				var state = _v2.a;
 				var cmd = _v2.b;
 				return A3($author$project$TeaUI$Internal$Runtime$render, config, state, cmd);
@@ -3619,21 +3702,21 @@ var $author$project$TeaUI$Internal$Runtime$subscriptions = F2(
 						A2(
 						$elm$core$Platform$Sub$map,
 						$author$project$TeaUI$Internal$Runtime$App,
-						config._(state.F))
+						config.aB(state.ah))
 					]));
 		}
 	});
 var $author$project$TeaUI$Internal$Protocol$Event = F3(
 	function (path, name, args) {
-		return {G: args, w: name, T: path};
+		return {ai: args, x: name, at: path};
 	});
 var $author$project$TeaUI$Internal$Protocol$Incoming = F4(
 	function (seq, gen, events, replies) {
-		return {N: events, t: gen, W: replies, Y: seq};
+		return {an: events, X: gen, ax: replies, az: seq};
 	});
 var $author$project$TeaUI$Internal$Protocol$Reply = F2(
 	function (qid, value) {
-		return {z: qid, ae: value};
+		return {ab: qid, aH: value};
 	});
 var $elm$json$Json$Decode$list = _Json_decodeList;
 var $elm$json$Json$Decode$map2 = _Json_map2;
@@ -4125,15 +4208,15 @@ var $author$project$TeaUI$Internal$Runtime$handle = F3(
 					$elm$core$Maybe$andThen,
 					function (decoder) {
 						return $elm$core$Result$toMaybe(
-							A2($elm$json$Json$Decode$decodeValue, decoder, reply.ae));
+							A2($elm$json$Json$Decode$decodeValue, decoder, reply.aH));
 					},
-					A2($elm$core$Dict$get, reply.z, state.f));
+					A2($elm$core$Dict$get, reply.ab, state.f));
 			},
-			incoming.W);
+			incoming.ax);
 		var handlers = A2(
 			$elm$core$Maybe$withDefault,
 			$elm$core$Dict$empty,
-			A2($elm$core$Dict$get, incoming.t, state.g));
+			A2($elm$core$Dict$get, incoming.X, state.g));
 		var eventMsgs = A2(
 			$elm$core$List$filterMap,
 			function (event) {
@@ -4141,23 +4224,23 @@ var $author$project$TeaUI$Internal$Runtime$handle = F3(
 					$elm$core$Maybe$andThen,
 					function (decoder) {
 						return $elm$core$Result$toMaybe(
-							A2($elm$json$Json$Decode$decodeValue, decoder, event.G));
+							A2($elm$json$Json$Decode$decodeValue, decoder, event.ai));
 					},
-					A3($author$project$TeaUI$Internal$Protocol$lookup, event.T, event.w, handlers));
+					A3($author$project$TeaUI$Internal$Protocol$lookup, event.at, event.x, handlers));
 			},
-			incoming.N);
+			incoming.an);
 		var answered = _Utils_update(
 			state,
 			{
-				D: incoming.Y,
+				af: incoming.az,
 				f: A3(
 					$elm$core$List$foldl,
 					function (reply) {
-						return $elm$core$Dict$remove(reply.z);
+						return $elm$core$Dict$remove(reply.ab);
 					},
 					state.f,
-					incoming.W),
-				g: A2($author$project$TeaUI$Internal$Runtime$prune, incoming.t, state.g)
+					incoming.ax),
+				g: A2($author$project$TeaUI$Internal$Runtime$prune, incoming.X, state.g)
 			});
 		return A2(
 			$elm$core$Tuple$mapSecond,
@@ -4168,7 +4251,7 @@ var $author$project$TeaUI$Internal$Runtime$handle = F3(
 					function (appMsg, _v0) {
 						var current = _v0.a;
 						var cmds = _v0.b;
-						var _v1 = A2(config.ad, appMsg, current.F);
+						var _v1 = A2(config.aG, appMsg, current.ah);
 						var app = _v1.a;
 						var effect = _v1.b;
 						var _v2 = A3(
@@ -4177,7 +4260,7 @@ var $author$project$TeaUI$Internal$Runtime$handle = F3(
 							effect,
 							_Utils_update(
 								current,
-								{F: app}));
+								{ah: app}));
 						var next = _v2.a;
 						var cmd = _v2.b;
 						return _Utils_Tuple2(
@@ -4195,7 +4278,7 @@ var $author$project$TeaUI$Internal$Runtime$update = F3(
 			var state = model.a;
 			if (msg.$ === 1) {
 				var appMsg = msg.a;
-				var _v2 = A2(config.ad, appMsg, state.F);
+				var _v2 = A2(config.aG, appMsg, state.ah);
 				var app = _v2.a;
 				var effect = _v2.b;
 				var _v3 = A3(
@@ -4204,7 +4287,7 @@ var $author$project$TeaUI$Internal$Runtime$update = F3(
 					effect,
 					_Utils_update(
 						state,
-						{F: app}));
+						{ah: app}));
 				var next = _v3.a;
 				var cmd = _v3.b;
 				return A3($author$project$TeaUI$Internal$Runtime$render, config, next, cmd);
@@ -4227,90 +4310,20 @@ var $elm$core$Platform$worker = _Platform_worker;
 var $author$project$TeaUI$Internal$Runtime$program = function (config) {
 	return $elm$core$Platform$worker(
 		{
-			Q: $author$project$TeaUI$Internal$Runtime$init(config),
-			_: $author$project$TeaUI$Internal$Runtime$subscriptions(config),
-			ad: $author$project$TeaUI$Internal$Runtime$update(config)
+			aq: $author$project$TeaUI$Internal$Runtime$init(config),
+			aB: $author$project$TeaUI$Internal$Runtime$subscriptions(config),
+			aG: $author$project$TeaUI$Internal$Runtime$update(config)
 		});
 };
 var $author$project$TeaUI$program = function (config) {
 	return $author$project$TeaUI$Internal$Runtime$program(
-		{Q: config.Q, U: $author$project$TeaUI$Internal$Runtime$Command, _: config._, ad: config.ad, af: config.af});
+		{aq: config.aq, au: $author$project$TeaUI$Internal$Runtime$Command, aB: config.aB, aG: config.aG, aI: config.aI});
 };
 var $author$project$TeaUI$Internal$Node$Prop = F2(
 	function (a, b) {
 		return {$: 0, a: a, b: b};
 	});
 var $author$project$TeaUI$Attr$json = $author$project$TeaUI$Internal$Node$Prop;
-var $author$project$TeaUI$Attr$string = F2(
-	function (name, v) {
-		return A2(
-			$author$project$TeaUI$Attr$json,
-			name,
-			$elm$json$Json$Encode$string(v));
-	});
-var $author$project$TeaUI$Attr$alignment = $author$project$TeaUI$Attr$string('alignment');
-var $author$project$TeaUI$Style$Setting = F2(
-	function (a, b) {
-		return {$: 0, a: a, b: b};
-	});
-var $author$project$TeaUI$Style$encodeColor = function (color) {
-	switch (color.$) {
-		case 0:
-			var name = color.a;
-			return $elm$json$Json$Encode$string(name);
-		case 1:
-			var r = color.a;
-			var g = color.b;
-			var b = color.c;
-			return A2(
-				$elm$json$Json$Encode$list,
-				$elm$json$Json$Encode$int,
-				_List_fromArray(
-					[r, g, b]));
-		case 2:
-			var value = color.a;
-			return $elm$json$Json$Encode$string(value);
-		case 3:
-			var index = color.a;
-			return $elm$json$Json$Encode$object(
-				_List_fromArray(
-					[
-						_Utils_Tuple2(
-						'sgr',
-						$elm$json$Json$Encode$int(index))
-					]));
-		default:
-			var level = color.a;
-			return $elm$json$Json$Encode$object(
-				_List_fromArray(
-					[
-						_Utils_Tuple2(
-						'grayscale',
-						$elm$json$Json$Encode$int(level))
-					]));
-	}
-};
-var $author$project$TeaUI$Style$background = function (color) {
-	return A2(
-		$author$project$TeaUI$Style$Setting,
-		'background',
-		$author$project$TeaUI$Style$encodeColor(color));
-};
-var $elm$json$Json$Encode$bool = _Json_wrap;
-var $author$project$TeaUI$Style$flag = function (name) {
-	return A2(
-		$author$project$TeaUI$Style$Setting,
-		name,
-		$elm$json$Json$Encode$bool(true));
-};
-var $author$project$TeaUI$Style$bold = $author$project$TeaUI$Style$flag('bold');
-var $author$project$TeaUI$Attr$font = $author$project$TeaUI$Attr$string('font');
-var $author$project$TeaUI$Style$foreground = function (color) {
-	return A2(
-		$author$project$TeaUI$Style$Setting,
-		'foreground',
-		$author$project$TeaUI$Style$encodeColor(color));
-};
 var $author$project$TeaUI$Attr$int = F2(
 	function (name, v) {
 		return A2(
@@ -4318,15 +4331,60 @@ var $author$project$TeaUI$Attr$int = F2(
 			name,
 			$elm$json$Json$Encode$int(v));
 	});
+var $author$project$TeaUI$Attr$gap = $author$project$TeaUI$Attr$int('gap');
 var $author$project$TeaUI$Attr$height = $author$project$TeaUI$Attr$int('height');
-var $author$project$TeaUI$Style$Hex = function (a) {
-	return {$: 2, a: a};
-};
-var $elm$core$String$startsWith = _String_startsWith;
-var $author$project$TeaUI$Style$hex = function (value) {
-	return A2($elm$core$String$startsWith, '#', value) ? $author$project$TeaUI$Style$Hex(value) : $author$project$TeaUI$Style$Hex('#' + value);
-};
-var $author$project$TeaUI$Style$italic = $author$project$TeaUI$Style$flag('italic');
+var $elm$json$Json$Encode$bool = _Json_wrap;
+var $author$project$TeaUI$Attr$bool = F2(
+	function (name, v) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			$elm$json$Json$Encode$bool(v));
+	});
+var $author$project$TeaUI$Attr$isVisible = $author$project$TeaUI$Attr$bool('isVisible');
+var $author$project$TeaUI$Attr$string = F2(
+	function (name, v) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			$elm$json$Json$Encode$string(v));
+	});
+var $author$project$TeaUI$Attr$location = $author$project$TeaUI$Attr$string('location');
+var $elm$core$List$repeatHelp = F3(
+	function (result, n, value) {
+		repeatHelp:
+		while (true) {
+			if (n <= 0) {
+				return result;
+			} else {
+				var $temp$result = A2($elm$core$List$cons, value, result),
+					$temp$n = n - 1,
+					$temp$value = value;
+				result = $temp$result;
+				n = $temp$n;
+				value = $temp$value;
+				continue repeatHelp;
+			}
+		}
+	});
+var $elm$core$List$repeat = F2(
+	function (n, value) {
+		return A3($elm$core$List$repeatHelp, _List_Nil, n, value);
+	});
+var $elm$core$Bitwise$and = _Bitwise_and;
+var $elm$core$Bitwise$shiftRightBy = _Bitwise_shiftRightBy;
+var $elm$core$String$repeatHelp = F3(
+	function (n, chunk, result) {
+		return (n <= 0) ? result : A3(
+			$elm$core$String$repeatHelp,
+			n >> 1,
+			_Utils_ap(chunk, chunk),
+			(!(n & 1)) ? result : _Utils_ap(result, chunk));
+	});
+var $elm$core$String$repeat = F2(
+	function (n, chunk) {
+		return A3($elm$core$String$repeatHelp, n, chunk, '');
+	});
 var $author$project$TeaUI$Internal$Node$Node = $elm$core$Basics$identity;
 var $elm$core$List$filter = F2(
 	function (isGood, list) {
@@ -4381,14 +4439,14 @@ var $author$project$TeaUI$Internal$Node$addAttribute = F2(
 				return _Utils_update(
 					el,
 					{
-						R: $elm$core$Maybe$Just(key)
+						ar: $elm$core$Maybe$Just(key)
 					});
 			case 3:
 				var id = attribute.a;
 				return _Utils_update(
 					el,
 					{
-						h: $elm$core$Maybe$Just(id)
+						k: $elm$core$Maybe$Just(id)
 					});
 			default:
 				var attributes = attribute.a;
@@ -4405,7 +4463,7 @@ var $author$project$TeaUI$Internal$Node$finish = function (el) {
 };
 var $author$project$TeaUI$Internal$Node$element = F3(
 	function (tag, attributes, children) {
-		var empty = {j: children, d: _List_Nil, h: $elm$core$Maybe$Nothing, R: $elm$core$Maybe$Nothing, e: _List_Nil, l: tag};
+		var empty = {r: children, d: _List_Nil, k: $elm$core$Maybe$Nothing, ar: $elm$core$Maybe$Nothing, e: _List_Nil, E: tag};
 		return $author$project$TeaUI$Internal$Node$finish(
 			A3($elm$core$List$foldl, $author$project$TeaUI$Internal$Node$addAttribute, empty, attributes));
 	});
@@ -4424,6 +4482,655 @@ var $author$project$TeaUI$directed = F3(
 				attributes));
 	});
 var $author$project$TeaUI$stackDown = A2($author$project$TeaUI$directed, 'tui-stack', 'down');
+var $author$project$TeaUI$text = F2(
+	function (attributes, value) {
+		return A3(
+			$author$project$TeaUI$node,
+			'elm-text',
+			A2(
+				$elm$core$List$cons,
+				A2(
+					$author$project$TeaUI$Internal$Node$Prop,
+					'text',
+					$elm$json$Json$Encode$string(value)),
+				attributes),
+			_List_Nil);
+	});
+var $author$project$TeaUI$Attr$width = $author$project$TeaUI$Attr$int('width');
+var $author$project$TeaUI$zstack = $author$project$TeaUI$node('tui-zstack');
+var $author$project$Samples$Zstack$locationExample = function (location) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(14)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, location),
+				A2(
+				$author$project$TeaUI$zstack,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(14),
+						$author$project$TeaUI$Attr$height(3),
+						$author$project$TeaUI$Attr$location(location)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$text,
+						_List_Nil,
+						A2(
+							$elm$core$String$join,
+							'\u000A',
+							A2(
+								$elm$core$List$repeat,
+								3,
+								A2($elm$core$String$repeat, 14, '.')))),
+						A2($author$project$TeaUI$text, _List_Nil, 'OK'),
+						A2(
+						$author$project$TeaUI$text,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$isVisible(false)
+							]),
+						'hidden')
+					]))
+			]));
+};
+var $author$project$TeaUI$stackRight = A2($author$project$TeaUI$directed, 'tui-stack', 'right');
+var $author$project$Samples$Zstack$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(15)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Later children overwrite earlier ones'),
+			A2(
+			$author$project$TeaUI$zstack,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, '0123456789'),
+					A2($author$project$TeaUI$text, _List_Nil, 'OVER')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'location: natural-size layers in 14x3 cells'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(1)
+				]),
+			A2(
+				$elm$core$List$map,
+				$author$project$Samples$Zstack$locationExample,
+				_List_fromArray(
+					['top-left', 'top-center', 'top-right']))),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(1)
+				]),
+			A2(
+				$elm$core$List$map,
+				$author$project$Samples$Zstack$locationExample,
+				_List_fromArray(
+					['left', 'center', 'right']))),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(1)
+				]),
+			A2(
+				$elm$core$List$map,
+				$author$project$Samples$Zstack$locationExample,
+				_List_fromArray(
+					['bottom-left', 'bottom-center', 'bottom-right'])))
+		]));
+var $author$project$Samples$Zstack$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Zstack$view;
+		}
+	});
+var $author$project$TeaUI$Attr$isMinimized = $author$project$TeaUI$Attr$bool('isMinimized');
+var $author$project$TeaUI$Attr$showClose = $author$project$TeaUI$Attr$bool('showClose');
+var $author$project$TeaUI$Attr$showMaximize = $author$project$TeaUI$Attr$bool('showMaximize');
+var $author$project$TeaUI$Attr$showMinimize = $author$project$TeaUI$Attr$bool('showMinimize');
+var $author$project$TeaUI$Attr$title = $author$project$TeaUI$Attr$string('title');
+var $author$project$TeaUI$window = $author$project$TeaUI$node('tui-window');
+var $author$project$TeaUI$windowTitleBar = $author$project$TeaUI$node('tui-window-title-bar');
+var $author$project$Samples$Window$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(10)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Inactive'),
+							$author$project$TeaUI$Attr$width(22),
+							$author$project$TeaUI$Attr$height(4)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'rounded border')
+						])),
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Active'),
+							$author$project$TeaUI$Attr$width(22),
+							$author$project$TeaUI$Attr$height(4)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'double border')
+						]))
+				])),
+			A2(
+			$author$project$TeaUI$window,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title('A title that is much too long'),
+					$author$project$TeaUI$Attr$width(44),
+					$author$project$TeaUI$Attr$height(3),
+					$author$project$TeaUI$Attr$showClose(false)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$windowTitleBar,
+					_List_Nil,
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, '[save]')
+						])),
+					A2($author$project$TeaUI$text, _List_Nil, 'title bar views sit before the buttons')
+				])),
+			A2(
+			$author$project$TeaUI$window,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title('No buttons'),
+					$author$project$TeaUI$Attr$width(44),
+					$author$project$TeaUI$Attr$height(2),
+					$author$project$TeaUI$Attr$showClose(false),
+					$author$project$TeaUI$Attr$showMinimize(false),
+					$author$project$TeaUI$Attr$showMaximize(false)
+				]),
+			_List_Nil),
+			A2(
+			$author$project$TeaUI$window,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title('Minimized to one row'),
+					$author$project$TeaUI$Attr$width(44),
+					$author$project$TeaUI$Attr$isMinimized(true)
+				]),
+			_List_Nil)
+		]));
+var $author$project$Samples$Window$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Window$view;
+		}
+	});
+var $author$project$TeaUI$treeItem = F2(
+	function (itemLabel, items) {
+		return A3(
+			$author$project$TeaUI$node,
+			'elm-tree-item',
+			_List_Nil,
+			A2($elm$core$List$cons, itemLabel, items));
+	});
+var $author$project$Samples$Tree$item = F2(
+	function (name, children) {
+		return A2(
+			$author$project$TeaUI$treeItem,
+			A2($author$project$TeaUI$text, _List_Nil, name),
+			children);
+	});
+var $author$project$TeaUI$tree = F3(
+	function (attributes, title, items) {
+		return A3(
+			$author$project$TeaUI$node,
+			'elm-tree',
+			attributes,
+			A2($elm$core$List$cons, title, items));
+	});
+var $author$project$Samples$Tree$view = A3(
+	$author$project$TeaUI$tree,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(30),
+			$author$project$TeaUI$Attr$height(10)
+		]),
+	A2($author$project$TeaUI$text, _List_Nil, 'Project'),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$Samples$Tree$item,
+			'src',
+			_List_fromArray(
+				[
+					A2(
+					$author$project$Samples$Tree$item,
+					'components',
+					_List_fromArray(
+						[
+							A2($author$project$Samples$Tree$item, 'App.tsx', _List_Nil),
+							A2($author$project$Samples$Tree$item, 'Button.tsx', _List_Nil)
+						])),
+					A2($author$project$Samples$Tree$item, 'index.ts', _List_Nil)
+				])),
+			A2(
+			$author$project$Samples$Tree$item,
+			'assets',
+			_List_fromArray(
+				[
+					A2($author$project$Samples$Tree$item, 'logo.svg', _List_Nil)
+				])),
+			A2($author$project$Samples$Tree$item, 'package.json', _List_Nil)
+		]));
+var $author$project$Samples$Tree$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Tree$view;
+		}
+	});
+var $author$project$TeaUI$trackMouse = $author$project$TeaUI$node('tui-track-mouse');
+var $author$project$Samples$TrackMouse$view = A2(
+	$author$project$TeaUI$trackMouse,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(24),
+			$author$project$TeaUI$Attr$height(5)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Move over this panel\u000ARulers show position.')
+		]));
+var $author$project$Samples$TrackMouse$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$TrackMouse$view;
+		}
+	});
+var $author$project$Samples$ToggleGroup$update = F2(
+	function (msg, model) {
+		if (!msg.$) {
+			var selected = msg.a;
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{C: selected}),
+				$elm$core$Platform$Cmd$none);
+		} else {
+			var selected = msg.a;
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{w: selected}),
+				$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$ToggleGroup$MultipleChanged = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$Samples$ToggleGroup$SingleChanged = function (a) {
+	return {$: 0, a: a};
+};
+var $elm$core$List$head = function (list) {
+	if (list.b) {
+		var x = list.a;
+		var xs = list.b;
+		return $elm$core$Maybe$Just(x);
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Samples$ToggleGroup$describeSelection = F2(
+	function (titles, selected) {
+		var names = A2(
+			$elm$core$List$filterMap,
+			function (index) {
+				return $elm$core$List$head(
+					A2($elm$core$List$drop, index, titles));
+			},
+			selected);
+		return $elm$core$List$isEmpty(names) ? 'none' : A2($elm$core$String$join, ', ', names);
+	});
+var $author$project$TeaUI$Attr$multiple = $author$project$TeaUI$Attr$bool('multiple');
+var $author$project$Samples$ToggleGroup$multipleTitles = _List_fromArray(
+	['Bold', 'Italic', 'Underline']);
+var $elm$json$Json$Decode$index = _Json_decodeIndex;
+var $author$project$TeaUI$Internal$Node$Handler = F2(
+	function (a, b) {
+		return {$: 1, a: a, b: b};
+	});
+var $author$project$TeaUI$Events$onArgs = $author$project$TeaUI$Internal$Node$Handler;
+var $author$project$TeaUI$Events$onToggleGroup = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$onArgs,
+		'onChange',
+		A3(
+			$elm$json$Json$Decode$map2,
+			toMsg,
+			A2($elm$json$Json$Decode$index, 0, $elm$json$Json$Decode$int),
+			A2(
+				$elm$json$Json$Decode$index,
+				1,
+				$elm$json$Json$Decode$list($elm$json$Json$Decode$int))));
+};
+var $author$project$TeaUI$Attr$ints = F2(
+	function (name, vs) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			A2($elm$json$Json$Encode$list, $elm$json$Json$Encode$int, vs));
+	});
+var $author$project$TeaUI$Attr$selectedIndexes = $author$project$TeaUI$Attr$ints('selected');
+var $author$project$Samples$ToggleGroup$singleTitles = _List_fromArray(
+	['Left', 'Center', 'Right']);
+var $author$project$TeaUI$Attr$strings = F2(
+	function (name, vs) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			A2($elm$json$Json$Encode$list, $elm$json$Json$Encode$string, vs));
+	});
+var $author$project$TeaUI$Attr$titles = $author$project$TeaUI$Attr$strings('titles');
+var $author$project$TeaUI$toggleGroup = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-toggle-group', attributes, _List_Nil);
+};
+var $author$project$Samples$ToggleGroup$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(36),
+				$author$project$TeaUI$Attr$height(11)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Single selection (click to toggle)'),
+				$author$project$TeaUI$toggleGroup(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$titles($author$project$Samples$ToggleGroup$singleTitles),
+						$author$project$TeaUI$Attr$selectedIndexes(model.C),
+						$author$project$TeaUI$Attr$multiple(false),
+						$author$project$TeaUI$Events$onToggleGroup(
+						F2(
+							function (_v0, selected) {
+								return $author$project$Samples$ToggleGroup$SingleChanged(selected);
+							}))
+					])),
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				'Single: ' + A2($author$project$Samples$ToggleGroup$describeSelection, $author$project$Samples$ToggleGroup$singleTitles, model.C)),
+				A2($author$project$TeaUI$text, _List_Nil, 'Multiple selection'),
+				$author$project$TeaUI$toggleGroup(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$titles($author$project$Samples$ToggleGroup$multipleTitles),
+						$author$project$TeaUI$Attr$selectedIndexes(model.w),
+						$author$project$TeaUI$Attr$multiple(true),
+						$author$project$TeaUI$Events$onToggleGroup(
+						F2(
+							function (_v1, selected) {
+								return $author$project$Samples$ToggleGroup$MultipleChanged(selected);
+							}))
+					])),
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				'Multiple: ' + A2($author$project$Samples$ToggleGroup$describeSelection, $author$project$Samples$ToggleGroup$multipleTitles, model.w)),
+				A2($author$project$TeaUI$text, _List_Nil, 'Click again to clear an option')
+			]));
+};
+var $author$project$Samples$ToggleGroup$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{
+						w: _List_fromArray(
+							[0, 2]),
+						C: _List_fromArray(
+							[1])
+					},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$ToggleGroup$update,
+		aI: $author$project$Samples$ToggleGroup$view
+	});
+var $author$project$Samples$Toggle$Changed = $elm$core$Basics$identity;
+var $author$project$TeaUI$Attr$boolValue = $author$project$TeaUI$Attr$bool('value');
+var $elm$json$Json$Decode$bool = _Json_decodeBool;
+var $author$project$TeaUI$Events$on = F2(
+	function (name, decoder) {
+		return A2(
+			$author$project$TeaUI$Events$onArgs,
+			name,
+			A2($elm$json$Json$Decode$index, 0, decoder));
+	});
+var $author$project$TeaUI$Events$onCheck = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onChange',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$bool));
+};
+var $author$project$TeaUI$toggle = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-toggle', attributes, _List_Nil);
+};
+var $author$project$Samples$Toggle$pair = function (height) {
+	return A2(
+		$author$project$TeaUI$stackRight,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$gap(2),
+				$author$project$TeaUI$Attr$height(height)
+			]),
+		_List_fromArray(
+			[
+				$author$project$TeaUI$toggle(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$boolValue(false),
+						$author$project$TeaUI$Attr$width(6),
+						$author$project$TeaUI$Attr$height(height)
+					])),
+				$author$project$TeaUI$toggle(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$boolValue(true),
+						$author$project$TeaUI$Attr$width(6),
+						$author$project$TeaUI$Attr$height(height)
+					]))
+			]));
+};
+var $author$project$Samples$Toggle$view = function (value) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(32),
+				$author$project$TeaUI$Attr$height(9)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Normal: off / on'),
+				$author$project$Samples$Toggle$pair(2),
+				A2($author$project$TeaUI$text, _List_Nil, 'Compact: off / on'),
+				$author$project$Samples$Toggle$pair(1),
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				'Notifications: ' + (value ? 'on' : 'off')),
+				$author$project$TeaUI$toggle(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$boolValue(value),
+						$author$project$TeaUI$Events$onCheck($elm$core$Basics$identity),
+						$author$project$TeaUI$Attr$width(6),
+						$author$project$TeaUI$Attr$height(2)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Click, or Tab then Space/Enter')
+			]));
+};
+var $author$project$Samples$Toggle$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(false, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Toggle$view
+	});
+var $author$project$TeaUI$Attr$alignment = $author$project$TeaUI$Attr$string('alignment');
+var $author$project$TeaUI$Style$Setting = F2(
+	function (a, b) {
+		return {$: 0, a: a, b: b};
+	});
+var $author$project$TeaUI$Style$encodeColor = function (color) {
+	switch (color.$) {
+		case 0:
+			var name = color.a;
+			return $elm$json$Json$Encode$string(name);
+		case 1:
+			var r = color.a;
+			var g = color.b;
+			var b = color.c;
+			return A2(
+				$elm$json$Json$Encode$list,
+				$elm$json$Json$Encode$int,
+				_List_fromArray(
+					[r, g, b]));
+		case 2:
+			var value = color.a;
+			return $elm$json$Json$Encode$string(value);
+		case 3:
+			var index = color.a;
+			return $elm$json$Json$Encode$object(
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						'sgr',
+						$elm$json$Json$Encode$int(index))
+					]));
+		default:
+			var level = color.a;
+			return $elm$json$Json$Encode$object(
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						'grayscale',
+						$elm$json$Json$Encode$int(level))
+					]));
+	}
+};
+var $author$project$TeaUI$Style$background = function (color) {
+	return A2(
+		$author$project$TeaUI$Style$Setting,
+		'background',
+		$author$project$TeaUI$Style$encodeColor(color));
+};
+var $author$project$TeaUI$Style$flag = function (name) {
+	return A2(
+		$author$project$TeaUI$Style$Setting,
+		name,
+		$elm$json$Json$Encode$bool(true));
+};
+var $author$project$TeaUI$Style$bold = $author$project$TeaUI$Style$flag('bold');
+var $author$project$TeaUI$Attr$font = $author$project$TeaUI$Attr$string('font');
+var $author$project$TeaUI$Style$foreground = function (color) {
+	return A2(
+		$author$project$TeaUI$Style$Setting,
+		'foreground',
+		$author$project$TeaUI$Style$encodeColor(color));
+};
+var $author$project$TeaUI$Style$Hex = function (a) {
+	return {$: 2, a: a};
+};
+var $elm$core$String$startsWith = _String_startsWith;
+var $author$project$TeaUI$Style$hex = function (value) {
+	return A2($elm$core$String$startsWith, '#', value) ? $author$project$TeaUI$Style$Hex(value) : $author$project$TeaUI$Style$Hex('#' + value);
+};
+var $author$project$TeaUI$Style$italic = $author$project$TeaUI$Style$flag('italic');
 var $author$project$TeaUI$Style$encode = function (_v0) {
 	var settings = _v0;
 	return $elm$json$Json$Encode$object(
@@ -4451,29 +5158,7 @@ var $author$project$TeaUI$Style$style = function (settings) {
 		},
 		settings);
 };
-var $author$project$TeaUI$text = F2(
-	function (attributes, value) {
-		return A3(
-			$author$project$TeaUI$node,
-			'elm-text',
-			A2(
-				$elm$core$List$cons,
-				A2(
-					$author$project$TeaUI$Internal$Node$Prop,
-					'text',
-					$elm$json$Json$Encode$string(value)),
-				attributes),
-			_List_Nil);
-	});
 var $author$project$TeaUI$Style$underline = $author$project$TeaUI$Style$flag('underline');
-var $author$project$TeaUI$Attr$width = $author$project$TeaUI$Attr$int('width');
-var $author$project$TeaUI$Attr$bool = F2(
-	function (name, v) {
-		return A2(
-			$author$project$TeaUI$Attr$json,
-			name,
-			$elm$json$Json$Encode$bool(v));
-	});
 var $author$project$TeaUI$Attr$wrap = $author$project$TeaUI$Attr$bool('wrap');
 var $author$project$Samples$Text$view = A2(
 	$author$project$TeaUI$stackDown,
@@ -4575,29 +5260,1637 @@ var $author$project$Samples$Text$view = A2(
 		]));
 var $author$project$Samples$Text$main = $author$project$TeaUI$program(
 	{
-		Q: F2(
+		aq: F2(
 			function (_v0, _v1) {
 				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
 			}),
-		_: function (_v2) {
+		aB: function (_v2) {
 			return $elm$core$Platform$Sub$none;
 		},
-		ad: F2(
+		aG: F2(
 			function (_v3, model) {
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 			}),
-		af: function (_v4) {
+		aI: function (_v4) {
 			return $author$project$Samples$Text$view;
 		}
 	});
-var $author$project$Samples$Button$Clicked = 0;
-var $author$project$TeaUI$button = $author$project$TeaUI$node('tui-button');
-var $author$project$TeaUI$Attr$hotKey = $author$project$TeaUI$Attr$string('hotKey');
-var $author$project$TeaUI$Internal$Node$Handler = F2(
-	function (a, b) {
-		return {$: 1, a: a, b: b};
+var $author$project$TeaUI$tabsSection = $author$project$TeaUI$node('tui-tabs-section');
+var $author$project$Samples$Tabs$section = F2(
+	function (title, content) {
+		return A2(
+			$author$project$TeaUI$tabsSection,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title(title)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, content)
+				]));
 	});
-var $author$project$TeaUI$Events$onArgs = $author$project$TeaUI$Internal$Node$Handler;
+var $author$project$TeaUI$Attr$selected = $author$project$TeaUI$Attr$int('selected');
+var $author$project$TeaUI$space = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-space', attributes, _List_Nil);
+};
+var $author$project$TeaUI$tabs = $author$project$TeaUI$node('tui-tabs');
+var $author$project$Samples$Tabs$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(36),
+			$author$project$TeaUI$Attr$height(10)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Bordered: second tab selected'),
+			A2(
+			$author$project$TeaUI$tabs,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'border', true),
+					$author$project$TeaUI$Attr$selected(1),
+					$author$project$TeaUI$Attr$width(36),
+					$author$project$TeaUI$Attr$height(4)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$Samples$Tabs$section, 'Info', 'Information panel'),
+					A2($author$project$Samples$Tabs$section, 'Settings', 'Change your preferences.'),
+					A2($author$project$Samples$Tabs$section, 'Help', 'Help panel')
+				])),
+			$author$project$TeaUI$space(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Borderless: first tab selected'),
+			A2(
+			$author$project$TeaUI$tabs,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'border', false),
+					$author$project$TeaUI$Attr$selected(0),
+					$author$project$TeaUI$Attr$width(36),
+					$author$project$TeaUI$Attr$height(3)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$Samples$Tabs$section, 'Overview', 'Welcome to TeaUI.'),
+					A2($author$project$Samples$Tabs$section, 'Details', 'More details here.')
+				]))
+		]));
+var $author$project$Samples$Tabs$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Tabs$view;
+		}
+	});
+var $author$project$Samples$Table$columns = A2(
+	$elm$json$Json$Encode$list,
+	$elm$core$Basics$identity,
+	_List_fromArray(
+		[
+			$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'key',
+					$elm$json$Json$Encode$string('name')),
+					_Utils_Tuple2(
+					'title',
+					$elm$json$Json$Encode$string('Name')),
+					_Utils_Tuple2(
+					'width',
+					$elm$json$Json$Encode$string('auto')),
+					_Utils_Tuple2(
+					'sortable',
+					$elm$json$Json$Encode$bool(true))
+				])),
+			$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'key',
+					$elm$json$Json$Encode$string('quantity')),
+					_Utils_Tuple2(
+					'title',
+					$elm$json$Json$Encode$string('Qty ')),
+					_Utils_Tuple2(
+					'width',
+					$elm$json$Json$Encode$int(8)),
+					_Utils_Tuple2(
+					'align',
+					$elm$json$Json$Encode$string('right')),
+					_Utils_Tuple2(
+					'sortable',
+					$elm$json$Json$Encode$bool(true))
+				])),
+			$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'key',
+					$elm$json$Json$Encode$string('status')),
+					_Utils_Tuple2(
+					'title',
+					$elm$json$Json$Encode$string('Status')),
+					_Utils_Tuple2(
+					'width',
+					$elm$json$Json$Encode$string('30%')),
+					_Utils_Tuple2(
+					'align',
+					$elm$json$Json$Encode$string('center'))
+				]))
+		]));
+var $author$project$TeaUI$Attr$isSelectable = $author$project$TeaUI$Attr$bool('isSelectable');
+var $author$project$TeaUI$Attr$rows = function (list) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'rows',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (cells) {
+				return $elm$json$Json$Encode$object(
+					A2(
+						$elm$core$List$map,
+						$elm$core$Tuple$mapSecond($elm$json$Json$Encode$string),
+						cells));
+			},
+			list));
+};
+var $author$project$TeaUI$Attr$selectedIndex = $author$project$TeaUI$Attr$int('selectedIndex');
+var $author$project$TeaUI$Attr$showRowNumbers = $author$project$TeaUI$Attr$bool('showRowNumbers');
+var $author$project$TeaUI$Attr$showSelected = $author$project$TeaUI$Attr$bool('showSelected');
+var $author$project$TeaUI$Attr$sortDirection = $author$project$TeaUI$Attr$string('sortDirection');
+var $author$project$TeaUI$Attr$sortKey = $author$project$TeaUI$Attr$string('sortKey');
+var $author$project$Samples$Table$stock = _List_fromArray(
+	[
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', 'Cherries'),
+			_Utils_Tuple2('quantity', '30'),
+			_Utils_Tuple2('status', 'Ready')
+		]),
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', 'Apples'),
+			_Utils_Tuple2('quantity', '10'),
+			_Utils_Tuple2('status', 'Packed')
+		]),
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', 'Bananas'),
+			_Utils_Tuple2('quantity', '2'),
+			_Utils_Tuple2('status', 'Ready')
+		])
+	]);
+var $author$project$Samples$Table$summaries = _List_fromArray(
+	[
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', '1: Cherries (30 units)')
+		]),
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', '2: Apples (10 units)')
+		]),
+		_List_fromArray(
+		[
+			_Utils_Tuple2('name', '3: Bananas (2 units)')
+		])
+	]);
+var $author$project$TeaUI$table = function (attributes) {
+	return A3($author$project$TeaUI$node, 'elm-table', attributes, _List_Nil);
+};
+var $author$project$Samples$Table$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(42),
+			$author$project$TeaUI$Attr$height(18)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Text cells: quantity ascending'),
+			$author$project$TeaUI$table(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(42),
+					$author$project$TeaUI$Attr$height(5),
+					$author$project$TeaUI$Attr$rows($author$project$Samples$Table$stock),
+					A2($author$project$TeaUI$Attr$json, 'columns', $author$project$Samples$Table$columns),
+					$author$project$TeaUI$Attr$sortKey('quantity'),
+					$author$project$TeaUI$Attr$sortDirection('asc'),
+					$author$project$TeaUI$Attr$selectedIndex(1),
+					$author$project$TeaUI$Attr$showRowNumbers(true)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Text cells: name descending + selection'),
+			$author$project$TeaUI$table(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(42),
+					$author$project$TeaUI$Attr$height(5),
+					$author$project$TeaUI$Attr$rows($author$project$Samples$Table$stock),
+					A2($author$project$TeaUI$Attr$json, 'columns', $author$project$Samples$Table$columns),
+					$author$project$TeaUI$Attr$sortKey('name'),
+					$author$project$TeaUI$Attr$sortDirection('desc'),
+					$author$project$TeaUI$Attr$selectedIndex(1),
+					$author$project$TeaUI$Attr$isSelectable(true),
+					$author$project$TeaUI$Attr$showSelected(true)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Custom rows: input order'),
+			A2(
+			$author$project$TeaUI$stackDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(42),
+					$author$project$TeaUI$Attr$height(5)
+				]),
+			_List_fromArray(
+				[
+					$author$project$TeaUI$table(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$rows($author$project$Samples$Table$summaries),
+							A2(
+							$author$project$TeaUI$Attr$json,
+							'columns',
+							A2(
+								$elm$json$Json$Encode$list,
+								$elm$core$Basics$identity,
+								_List_fromArray(
+									[
+										$elm$json$Json$Encode$object(
+										_List_fromArray(
+											[
+												_Utils_Tuple2(
+												'key',
+												$elm$json$Json$Encode$string('name')),
+												_Utils_Tuple2(
+												'title',
+												$elm$json$Json$Encode$string('Stock summary')),
+												_Utils_Tuple2(
+												'width',
+												$elm$json$Json$Encode$string('auto'))
+											]))
+									]))),
+							$author$project$TeaUI$Attr$selectedIndex(2),
+							$author$project$TeaUI$Attr$showRowNumbers(true)
+						]))
+				]))
+		]));
+var $author$project$Samples$Table$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Table$view;
+		}
+	});
+var $author$project$TeaUI$Attr$flex = $author$project$TeaUI$Attr$int('flex');
+var $author$project$Samples$Stack$fillExample = function (fill) {
+	return A2(
+		$author$project$TeaUI$stackRight,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$gap(1)
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$text,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(15)
+					]),
+				fill ? 'fill=true' : 'fill=false'),
+				A2(
+				$author$project$TeaUI$stackRight,
+				_List_fromArray(
+					[
+						A2($author$project$TeaUI$Attr$bool, 'fill', fill)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$text,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$flex(1)
+							]),
+						'A'),
+						A2(
+						$author$project$TeaUI$text,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$flex(1)
+							]),
+						'B')
+					]))
+			]));
+};
+var $author$project$Samples$Stack$letters = A2(
+	$elm$core$List$map,
+	$author$project$TeaUI$text(_List_Nil),
+	_List_fromArray(
+		['A', 'B', 'C']));
+var $author$project$TeaUI$stackLeft = A2($author$project$TeaUI$directed, 'tui-stack', 'left');
+var $author$project$TeaUI$stackUp = A2($author$project$TeaUI$directed, 'tui-stack', 'up');
+var $author$project$Samples$Stack$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(13)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Directions: same children A, B, C'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(2)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(21)
+						]),
+					'down (gap 1)'),
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(21)
+						]),
+					'up (gap 1)')
+				])),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(5),
+					$author$project$TeaUI$Attr$gap(2)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(21),
+							$author$project$TeaUI$Attr$height(5),
+							$author$project$TeaUI$Attr$gap(1)
+						]),
+					$author$project$Samples$Stack$letters),
+					A2(
+					$author$project$TeaUI$stackUp,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(21),
+							$author$project$TeaUI$Attr$height(5),
+							$author$project$TeaUI$Attr$gap(1)
+						]),
+					$author$project$Samples$Stack$letters)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'right (gap 2)'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(2)
+				]),
+			$author$project$Samples$Stack$letters),
+			A2($author$project$TeaUI$text, _List_Nil, 'left (gap 2)'),
+			A2(
+			$author$project$TeaUI$stackLeft,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$gap(2)
+				]),
+			$author$project$Samples$Stack$letters),
+			$author$project$Samples$Stack$fillExample(true),
+			$author$project$Samples$Stack$fillExample(false)
+		]));
+var $author$project$Samples$Stack$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Stack$view;
+		}
+	});
+var $author$project$TeaUI$Attr$background = function (color) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'background',
+		$author$project$TeaUI$Style$encodeColor(color));
+};
+var $author$project$TeaUI$Style$Named = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$TeaUI$Style$default = $author$project$TeaUI$Style$Named('default');
+var $author$project$TeaUI$Attr$purpose = $author$project$TeaUI$Attr$string('purpose');
+var $author$project$TeaUI$spinner = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-spinner', attributes, _List_Nil);
+};
+var $author$project$Samples$Spinner$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(16),
+			$author$project$TeaUI$Attr$background($author$project$TeaUI$Style$default)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Spinner styles (initial frame)'),
+			A2($author$project$TeaUI$text, _List_Nil, 'dots: default style and animation (1x1)'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$purpose('primary')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'bounce: isAnimating = true (5x2)'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'style', 'bounce'),
+					A2($author$project$TeaUI$Attr$bool, 'isAnimating', true),
+					$author$project$TeaUI$Attr$purpose('proceed')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'loop (5x1)'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'style', 'loop'),
+					$author$project$TeaUI$Attr$purpose('secondary')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'kitt (7x1)'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'style', 'kitt'),
+					$author$project$TeaUI$Attr$purpose('red')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'snake (3x3)'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'style', 'snake'),
+					$author$project$TeaUI$Attr$purpose('green')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Paused dots: still visible, same accent'),
+			$author$project$TeaUI$spinner(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'isAnimating', false),
+					$author$project$TeaUI$Attr$purpose('primary')
+				]))
+		]));
+var $author$project$Samples$Spinner$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Spinner$view;
+		}
+	});
+var $author$project$TeaUI$Style$cyan = $author$project$TeaUI$Style$Named('cyan');
+var $author$project$Samples$Space$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(40),
+			$author$project$TeaUI$Attr$height(14),
+			$author$project$TeaUI$Attr$background($author$project$TeaUI$Style$default)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Natural: no implicit gap'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(1)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'A'),
+					$author$project$TeaUI$space(_List_Nil),
+					A2($author$project$TeaUI$text, _List_Nil, 'B')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Fixed width: 4 columns'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(1)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Left'),
+					$author$project$TeaUI$space(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(4)
+						])),
+					A2($author$project$TeaUI$text, _List_Nil, 'Right')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Flexible: consumes remaining width'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(1)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Left'),
+					$author$project$TeaUI$space(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$flex(1)
+						])),
+					A2($author$project$TeaUI$text, _List_Nil, 'Right')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Fixed height: 2 rows'),
+			A2($author$project$TeaUI$text, _List_Nil, 'Top'),
+			$author$project$TeaUI$space(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(2)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Bottom'),
+			A2($author$project$TeaUI$text, _List_Nil, 'Background: cyan, 8 x 2'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(2)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, '['),
+					$author$project$TeaUI$space(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(8),
+							$author$project$TeaUI$Attr$height(2),
+							$author$project$TeaUI$Attr$background($author$project$TeaUI$Style$cyan)
+						])),
+					A2($author$project$TeaUI$text, _List_Nil, ']')
+				]))
+		]));
+var $author$project$Samples$Space$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Space$view;
+		}
+	});
+var $author$project$Samples$Slider$Changed = $elm$core$Basics$identity;
+var $author$project$TeaUI$Attr$direction = $author$project$TeaUI$Attr$string('direction');
+var $elm$json$Json$Encode$float = _Json_wrap;
+var $author$project$TeaUI$Attr$float = F2(
+	function (name, v) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			$elm$json$Json$Encode$float(v));
+	});
+var $author$project$TeaUI$Attr$floatValue = $author$project$TeaUI$Attr$float('value');
+var $elm$core$String$fromFloat = _String_fromNumber;
+var $elm$json$Json$Decode$float = _Json_decodeFloat;
+var $author$project$TeaUI$Events$onSlide = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onChange',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$float));
+};
+var $author$project$TeaUI$Attr$range = function (_v0) {
+	var low = _v0.a;
+	var high = _v0.b;
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'range',
+		A2(
+			$elm$json$Json$Encode$list,
+			$elm$json$Json$Encode$float,
+			_List_fromArray(
+				[low, high])));
+};
+var $author$project$TeaUI$slider = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-slider', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$step = $author$project$TeaUI$Attr$float('step');
+var $author$project$Samples$Slider$vertical = F5(
+	function (title, columnWidth, sliderWidth, border, buttons) {
+		return A2(
+			$author$project$TeaUI$stackDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(columnWidth)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, title),
+					$author$project$TeaUI$slider(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$direction('vertical'),
+							$author$project$TeaUI$Attr$range(
+							_Utils_Tuple2(0, 100)),
+							$author$project$TeaUI$Attr$floatValue(50),
+							$author$project$TeaUI$Attr$step(25),
+							$author$project$TeaUI$Attr$width(sliderWidth),
+							$author$project$TeaUI$Attr$height(11),
+							A2($author$project$TeaUI$Attr$bool, 'border', border),
+							A2($author$project$TeaUI$Attr$bool, 'buttons', buttons)
+						]))
+				]));
+	});
+var $author$project$Samples$Slider$view = function (value) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(44),
+				$author$project$TeaUI$Attr$height(27)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Default: range [0, 1], value 0'),
+				$author$project$TeaUI$slider(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(44),
+						$author$project$TeaUI$Attr$height(1)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Bordered: range [0, 100], value 50'),
+				$author$project$TeaUI$slider(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$range(
+						_Utils_Tuple2(0, 100)),
+						$author$project$TeaUI$Attr$floatValue(50),
+						A2($author$project$TeaUI$Attr$bool, 'border', true),
+						$author$project$TeaUI$Attr$width(44),
+						$author$project$TeaUI$Attr$height(3)
+					])),
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				'Buttons: range [10, 30], value ' + $elm$core$String$fromFloat(value)),
+				$author$project$TeaUI$slider(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$range(
+						_Utils_Tuple2(10, 30)),
+						$author$project$TeaUI$Attr$floatValue(value),
+						$author$project$TeaUI$Attr$step(5),
+						A2($author$project$TeaUI$Attr$bool, 'buttons', true),
+						$author$project$TeaUI$Attr$width(44),
+						$author$project$TeaUI$Attr$height(1),
+						$author$project$TeaUI$Events$onSlide($elm$core$Basics$identity)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Border + buttons: value 75, step 5'),
+				$author$project$TeaUI$slider(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$direction('horizontal'),
+						$author$project$TeaUI$Attr$range(
+						_Utils_Tuple2(0, 100)),
+						$author$project$TeaUI$Attr$floatValue(75),
+						$author$project$TeaUI$Attr$step(5),
+						A2($author$project$TeaUI$Attr$bool, 'buttons', true),
+						A2($author$project$TeaUI$Attr$bool, 'border', true),
+						$author$project$TeaUI$Attr$purpose('primary'),
+						$author$project$TeaUI$Attr$width(44),
+						$author$project$TeaUI$Attr$height(3)
+					])),
+				A2(
+				$author$project$TeaUI$stackRight,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$gap(2)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$text,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$width(21)
+							]),
+						'Minimum 0'),
+						A2(
+						$author$project$TeaUI$text,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$width(21)
+							]),
+						'Maximum 100')
+					])),
+				A2(
+				$author$project$TeaUI$stackRight,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$gap(2)
+					]),
+				_List_fromArray(
+					[
+						$author$project$TeaUI$slider(
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$range(
+								_Utils_Tuple2(0, 100)),
+								$author$project$TeaUI$Attr$floatValue(0),
+								$author$project$TeaUI$Attr$width(21),
+								$author$project$TeaUI$Attr$height(1)
+							])),
+						$author$project$TeaUI$slider(
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$range(
+								_Utils_Tuple2(0, 100)),
+								$author$project$TeaUI$Attr$floatValue(100),
+								$author$project$TeaUI$Attr$width(21),
+								$author$project$TeaUI$Attr$height(1)
+							]))
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Vertical: [0, 100], step 25; down = more'),
+				A2(
+				$author$project$TeaUI$stackRight,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$height(12),
+						$author$project$TeaUI$Attr$gap(1)
+					]),
+				_List_fromArray(
+					[
+						A5($author$project$Samples$Slider$vertical, 'Plain', 10, 1, false, false),
+						A5($author$project$Samples$Slider$vertical, 'Border', 10, 3, true, false),
+						A5($author$project$Samples$Slider$vertical, 'Buttons', 10, 1, false, true),
+						A5($author$project$Samples$Slider$vertical, 'Both', 11, 3, true, true)
+					]))
+			]));
+};
+var $author$project$Samples$Slider$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(20, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Slider$view
+	});
+var $author$project$TeaUI$Attr$heightNatural = A2($author$project$TeaUI$Attr$string, 'height', 'natural');
+var $author$project$TeaUI$skeleton = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-skeleton', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$widthNatural = A2($author$project$TeaUI$Attr$string, 'width', 'natural');
+var $author$project$Samples$Skeleton$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(13),
+			$author$project$TeaUI$Attr$background($author$project$TeaUI$Style$default)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Skeleton loading placeholders'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(5),
+					$author$project$TeaUI$Attr$gap(1)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(14)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'rect (default)'),
+							$author$project$TeaUI$skeleton(
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Attr$width(14),
+									$author$project$TeaUI$Attr$height(4)
+								]))
+						])),
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(14)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'rounded-rect'),
+							$author$project$TeaUI$skeleton(
+							_List_fromArray(
+								[
+									A2($author$project$TeaUI$Attr$string, 'shape', 'rounded-rect'),
+									$author$project$TeaUI$Attr$width(14),
+									$author$project$TeaUI$Attr$height(4)
+								]))
+						])),
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(14)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'circle (8x4)'),
+							$author$project$TeaUI$skeleton(
+							_List_fromArray(
+								[
+									A2($author$project$TeaUI$Attr$string, 'shape', 'circle'),
+									$author$project$TeaUI$Attr$width(8),
+									$author$project$TeaUI$Attr$height(4)
+								]))
+						]))
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'row: natural height = 1'),
+			$author$project$TeaUI$skeleton(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'shape', 'row'),
+					$author$project$TeaUI$Attr$heightNatural
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'column: natural width = 1'),
+			$author$project$TeaUI$skeleton(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'shape', 'column'),
+					$author$project$TeaUI$Attr$widthNatural,
+					$author$project$TeaUI$Attr$height(4)
+				]))
+		]));
+var $author$project$Samples$Skeleton$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Skeleton$view;
+		}
+	});
+var $author$project$TeaUI$Attr$border = $author$project$TeaUI$Attr$string('border');
+var $author$project$Samples$Separator$borders = _List_fromArray(
+	['single', 'leading', 'trailing', 'bold', 'dash', 'dash2', 'dash3', 'dash4', 'double']);
+var $author$project$TeaUI$separator = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-separator', attributes, _List_Nil);
+};
+var $author$project$Samples$Separator$horizontal = function (border) {
+	return A2(
+		$author$project$TeaUI$stackRight,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$height(1)
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$text,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(10)
+					]),
+				border),
+				$author$project$TeaUI$separator(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$direction('horizontal'),
+						$author$project$TeaUI$Attr$border(border),
+						$author$project$TeaUI$Attr$flex(1)
+					]))
+			]));
+};
+var $author$project$TeaUI$Attr$padding = $author$project$TeaUI$Attr$int('padding');
+var $author$project$Samples$Separator$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(36),
+			$author$project$TeaUI$Attr$height(20)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Horizontal borders'),
+			A2(
+			$author$project$TeaUI$stackDown,
+			_List_Nil,
+			A2($elm$core$List$map, $author$project$Samples$Separator$horizontal, $author$project$Samples$Separator$borders)),
+			A2($author$project$TeaUI$text, _List_Nil, 'Vertical: single / bold / double'),
+			A2(
+			$author$project$TeaUI$stackRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(3)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(8)
+						]),
+					'Left'),
+					$author$project$TeaUI$separator(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$direction('vertical')
+						])),
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(8)
+						]),
+					'Middle'),
+					$author$project$TeaUI$separator(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$direction('vertical'),
+							$author$project$TeaUI$Attr$border('bold')
+						])),
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(8)
+						]),
+					'Right'),
+					$author$project$TeaUI$separator(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$direction('vertical'),
+							$author$project$TeaUI$Attr$border('double')
+						]))
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Numeric padding: 1 (five rows)'),
+			$author$project$TeaUI$separator(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$direction('horizontal'),
+					$author$project$TeaUI$Attr$border('double'),
+					$author$project$TeaUI$Attr$padding(1)
+				]))
+		]));
+var $author$project$Samples$Separator$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Separator$view;
+		}
+	});
+var $author$project$TeaUI$scrollableList = $author$project$TeaUI$node('elm-list');
+var $author$project$Samples$ScrollableList$Task = F3(
+	function (name, active, detail) {
+		return {O: active, T: detail, x: name};
+	});
+var $author$project$Samples$ScrollableList$tasks = _List_fromArray(
+	[
+		A3($author$project$Samples$ScrollableList$Task, 'Draft', true, 'Write the proposal'),
+		A3($author$project$Samples$ScrollableList$Task, 'Archive', false, 'Store old notes'),
+		A3($author$project$Samples$ScrollableList$Task, 'Review', true, 'Collect feedback'),
+		A3($author$project$Samples$ScrollableList$Task, 'Build', true, 'Implement the plan'),
+		A3($author$project$Samples$ScrollableList$Task, 'Pause', false, 'Wait for approval'),
+		A3($author$project$Samples$ScrollableList$Task, 'Test', true, 'Check the result'),
+		A3($author$project$Samples$ScrollableList$Task, 'Ship', true, 'Publish the release'),
+		A3($author$project$Samples$ScrollableList$Task, 'Follow up', true, 'Gather lessons')
+	]);
+var $author$project$Samples$ScrollableList$view = function () {
+	var activeTasks = A2(
+		$elm$core$List$filter,
+		function ($) {
+			return $.O;
+		},
+		$author$project$Samples$ScrollableList$tasks);
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(36),
+				$author$project$TeaUI$Attr$height(13)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Active tasks: filtered row indices'),
+				A2(
+				$author$project$TeaUI$scrollableList,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(36),
+						$author$project$TeaUI$Attr$height(4)
+					]),
+				A2(
+					$elm$core$List$indexedMap,
+					F2(
+						function (index, task) {
+							return A2(
+								$author$project$TeaUI$text,
+								_List_Nil,
+								$elm$core$String$fromInt(index + 1) + ('. ' + task.x));
+						}),
+					activeTasks)),
+				A2($author$project$TeaUI$text, _List_Nil, 'Details: two lines per JSX row'),
+				A2(
+				$author$project$TeaUI$scrollableList,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(36),
+						$author$project$TeaUI$Attr$height(4)
+					]),
+				A2(
+					$elm$core$List$map,
+					function (task) {
+						return A2(
+							$author$project$TeaUI$text,
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Attr$wrap(false)
+								]),
+							task.x + ('\u000A  ' + task.T));
+					},
+					activeTasks)),
+				A2($author$project$TeaUI$text, _List_Nil, 'Events: JSX string items'),
+				A2(
+				$author$project$TeaUI$scrollableList,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(36),
+						$author$project$TeaUI$Attr$height(2)
+					]),
+				A2(
+					$elm$core$List$map,
+					$author$project$TeaUI$text(_List_Nil),
+					_List_fromArray(
+						['Queued', 'Started', 'Reviewed', 'Tested', 'Published'])))
+			]));
+}();
+var $author$project$Samples$ScrollableList$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$ScrollableList$view;
+		}
+	});
+var $author$project$Samples$Scrollable$grid = A2(
+	$elm$core$String$join,
+	'\u000A',
+	A2(
+		$elm$core$List$map,
+		function (index) {
+			return '.....Row ' + ($elm$core$String$fromInt(index) + ': ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789');
+		},
+		A2($elm$core$List$range, 1, 8)));
+var $author$project$TeaUI$Attr$offset = function (point) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'offset',
+		$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'$teaui',
+					$elm$json$Json$Encode$string('xy')),
+					_Utils_Tuple2(
+					'x',
+					$elm$json$Json$Encode$int(point.aK)),
+					_Utils_Tuple2(
+					'y',
+					$elm$json$Json$Encode$int(point.aL))
+				])));
+};
+var $author$project$TeaUI$scrollableDown = A2($author$project$TeaUI$directed, 'tui-scrollable', 'down');
+var $author$project$TeaUI$scrollableRight = A2($author$project$TeaUI$directed, 'tui-scrollable', 'right');
+var $author$project$TeaUI$Attr$showScrollbars = $author$project$TeaUI$Attr$bool('showScrollbars');
+var $author$project$Samples$Scrollable$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(40),
+			$author$project$TeaUI$Attr$height(17)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Vertical: reveal item 7'),
+			A2(
+			$author$project$TeaUI$scrollableDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(40),
+					$author$project$TeaUI$Attr$height(4),
+					A2($author$project$TeaUI$Attr$string, 'scrollable', 'vertical'),
+					A2($author$project$TeaUI$Attr$string, 'showScrollbars', 'vertical'),
+					$author$project$TeaUI$Attr$offset(
+					{aK: 0, aL: 3})
+				]),
+			A2(
+				$elm$core$List$map,
+				function (index) {
+					return A2(
+						$author$project$TeaUI$text,
+						_List_Nil,
+						'Item ' + ($elm$core$String$fromInt(index) + ': scroll to reveal'));
+				},
+				A2($elm$core$List$range, 1, 10))),
+			A2($author$project$TeaUI$text, _List_Nil, 'Horizontal: scrollBy(22, 0)'),
+			A2(
+			$author$project$TeaUI$scrollableRight,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(40),
+					$author$project$TeaUI$Attr$height(2),
+					$author$project$TeaUI$Attr$gap(2),
+					A2($author$project$TeaUI$Attr$string, 'scrollable', 'horizontal'),
+					A2($author$project$TeaUI$Attr$string, 'showScrollbars', 'horizontal'),
+					$author$project$TeaUI$Attr$offset(
+					{aK: 22, aL: 0})
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(20)
+						]),
+					'One: 0123456789ABCDE'),
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(20)
+						]),
+					'Two: abcdefghijklmno'),
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(20)
+						]),
+					'Three: QRSTUVWXYZabc')
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Both axes: scrollBy(5, 2)'),
+			A2(
+			$author$project$TeaUI$scrollableDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(40),
+					$author$project$TeaUI$Attr$height(4),
+					A2($author$project$TeaUI$Attr$string, 'scrollable', 'both'),
+					$author$project$TeaUI$Attr$showScrollbars(true),
+					A2(
+					$author$project$TeaUI$Attr$json,
+					'contentSize',
+					$elm$json$Json$Encode$object(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'width',
+								$elm$json$Json$Encode$int(60)),
+								_Utils_Tuple2(
+								'height',
+								$elm$json$Json$Encode$int(8))
+							]))),
+					$author$project$TeaUI$Attr$offset(
+					{aK: 5, aL: 2})
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(60),
+							$author$project$TeaUI$Attr$height(8),
+							$author$project$TeaUI$Attr$wrap(false)
+						]),
+					$author$project$Samples$Scrollable$grid)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'No scrollbar: advancePage(1)'),
+			A2(
+			$author$project$TeaUI$scrollableDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(40),
+					$author$project$TeaUI$Attr$height(3),
+					A2($author$project$TeaUI$Attr$string, 'scrollable', 'vertical'),
+					$author$project$TeaUI$Attr$showScrollbars(false),
+					$author$project$TeaUI$Attr$offset(
+					{aK: 0, aL: 3})
+				]),
+			A2(
+				$elm$core$List$map,
+				function (index) {
+					return A2(
+						$author$project$TeaUI$text,
+						_List_Nil,
+						'Quiet item ' + $elm$core$String$fromInt(index));
+				},
+				A2($elm$core$List$range, 1, 6)))
+		]));
+var $author$project$Samples$Scrollable$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Scrollable$view;
+		}
+	});
+var $author$project$Samples$RadioGroup$Changed = $elm$core$Basics$identity;
+var $author$project$Samples$RadioGroup$options = _List_fromArray(
+	[
+		_Utils_Tuple2('Economy', 'economy'),
+		_Utils_Tuple2('Standard', 'standard'),
+		_Utils_Tuple2('Express', 'express')
+	]);
+var $author$project$Samples$RadioGroup$describeSelection = function (value) {
+	return 'Shipping: ' + A2(
+		$elm$core$Maybe$withDefault,
+		'none',
+		A2(
+			$elm$core$Maybe$map,
+			$elm$core$Tuple$first,
+			$elm$core$List$head(
+				A2(
+					$elm$core$List$filter,
+					function (_v0) {
+						var option = _v0.b;
+						return _Utils_eq(option, value);
+					},
+					$author$project$Samples$RadioGroup$options))));
+};
+var $author$project$TeaUI$Internal$Node$Key = function (a) {
+	return {$: 2, a: a};
+};
+var $author$project$TeaUI$Attr$key = $author$project$TeaUI$Internal$Node$Key;
+var $author$project$TeaUI$Events$onChangeValue = F2(
+	function (decoder, toMsg) {
+		return A2(
+			$author$project$TeaUI$Events$on,
+			'onChange',
+			A2($elm$json$Json$Decode$map, toMsg, decoder));
+	});
+var $author$project$TeaUI$radio = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-radio', attributes, _List_Nil);
+};
+var $author$project$TeaUI$radioGroup = $author$project$TeaUI$node('tui-radio-group');
+var $author$project$TeaUI$Attr$value = $author$project$TeaUI$Attr$string('value');
+var $author$project$Samples$RadioGroup$view = function (value) {
+	return A2(
+		$author$project$TeaUI$radioGroup,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(32),
+				$author$project$TeaUI$Attr$height(5),
+				$author$project$TeaUI$Attr$value(value),
+				A2($author$project$TeaUI$Events$onChangeValue, $elm$json$Json$Decode$string, $elm$core$Basics$identity)
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$stackDown,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$gap(1)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						A2(
+							$elm$core$List$map,
+							function (_v0) {
+								var title = _v0.a;
+								var option = _v0.b;
+								return $author$project$TeaUI$radio(
+									_List_fromArray(
+										[
+											$author$project$TeaUI$Attr$key(option),
+											$author$project$TeaUI$Attr$title(title),
+											$author$project$TeaUI$Attr$value(option)
+										]));
+							},
+							$author$project$Samples$RadioGroup$options)),
+						A2(
+						$author$project$TeaUI$text,
+						_List_Nil,
+						$author$project$Samples$RadioGroup$describeSelection(value))
+					]))
+			]));
+};
+var $author$project$Samples$RadioGroup$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2('standard', $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$RadioGroup$view
+	});
+var $author$project$Samples$Radio$Changed = $elm$core$Basics$identity;
+var $author$project$Samples$Radio$option = F3(
+	function (title, value, _char) {
+		return $author$project$TeaUI$radio(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title(title),
+					$author$project$TeaUI$Attr$value(value),
+					$author$project$TeaUI$Attr$height(1),
+					A2(
+					$author$project$TeaUI$Attr$json,
+					'hotKey',
+					$elm$json$Json$Encode$object(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'char',
+								$elm$json$Json$Encode$string(_char)),
+								_Utils_Tuple2(
+								'alt',
+								$elm$json$Json$Encode$bool(true))
+							])))
+				]));
+	});
+var $author$project$Samples$Radio$view = function (value) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(28),
+				$author$project$TeaUI$Attr$height(5)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Choose a density'),
+				A2(
+				$author$project$TeaUI$radioGroup,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(value),
+						A2($author$project$TeaUI$Events$onChangeValue, $elm$json$Json$Decode$string, $elm$core$Basics$identity),
+						$author$project$TeaUI$Attr$purpose('primary')
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A3($author$project$Samples$Radio$option, 'Compact', 'compact', 'c'),
+								A3($author$project$Samples$Radio$option, 'Comfortable', 'comfortable', 'o'),
+								A3($author$project$Samples$Radio$option, 'Spacious', 'spacious', 's')
+							]))
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Selected: ' + value)
+			]));
+};
+var $author$project$Samples$Radio$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2('comfortable', $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Radio$view
+	});
+var $author$project$TeaUI$progress = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-progress', attributes, _List_Nil);
+};
+var $author$project$Samples$Progress$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(36),
+			$author$project$TeaUI$Attr$height(19)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Default: empty, no percentage'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Half: no percentage'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$floatValue(50),
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Centered percentage'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$floatValue(65),
+					A2($author$project$TeaUI$Attr$bool, 'showPercent', true),
+					$author$project$TeaUI$Attr$location('center'),
+					$author$project$TeaUI$Attr$purpose('primary'),
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Left: external percentage'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$floatValue(5),
+					A2($author$project$TeaUI$Attr$bool, 'showPercent', true),
+					$author$project$TeaUI$Attr$location('left'),
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Right: clamped above maximum'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$floatValue(150),
+					A2($author$project$TeaUI$Attr$bool, 'showPercent', true),
+					$author$project$TeaUI$Attr$location('right'),
+					$author$project$TeaUI$Attr$height(1)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Custom range: 10..30, value 20'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$float, 'min', 10),
+					A2($author$project$TeaUI$Attr$float, 'max', 30),
+					$author$project$TeaUI$Attr$floatValue(20),
+					A2($author$project$TeaUI$Attr$bool, 'showPercent', true),
+					$author$project$TeaUI$Attr$height(3)
+				])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Vertical: fills bottom to top'),
+			$author$project$TeaUI$progress(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$direction('vertical'),
+					$author$project$TeaUI$Attr$floatValue(50),
+					$author$project$TeaUI$Attr$purpose('proceed'),
+					$author$project$TeaUI$Attr$width(3),
+					$author$project$TeaUI$Attr$height(4)
+				]))
+		]));
+var $author$project$Samples$Progress$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Progress$view;
+		}
+	});
+var $author$project$Samples$Pressable$update = F2(
+	function (msg, model) {
+		if (!msg) {
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{l: model.l + 1}),
+				$elm$core$Platform$Cmd$none);
+		} else {
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{o: model.o + 1}),
+				$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Pressable$KeyboardClicked = 0;
+var $author$project$Samples$Pressable$MouseClicked = 1;
 var $author$project$TeaUI$Events$constant = F2(
 	function (name, msg) {
 		return A2(
@@ -4606,8 +6899,2844 @@ var $author$project$TeaUI$Events$constant = F2(
 			$elm$json$Json$Decode$succeed(msg));
 	});
 var $author$project$TeaUI$Events$onClick = $author$project$TeaUI$Events$constant('onClick');
-var $author$project$TeaUI$Attr$purpose = $author$project$TeaUI$Attr$string('purpose');
-var $author$project$TeaUI$Attr$title = $author$project$TeaUI$Attr$string('title');
+var $author$project$TeaUI$pressable = $author$project$TeaUI$node('tui-pressable');
+var $author$project$Samples$Pressable$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(40),
+				$author$project$TeaUI$Attr$height(6)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Custom surfaces (no button decoration)'),
+				A2(
+				$author$project$TeaUI$pressable,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(40),
+						$author$project$TeaUI$Attr$height(2),
+						$author$project$TeaUI$Attr$purpose('primary'),
+						A2($author$project$TeaUI$Attr$string, 'foreground', 'white'),
+						A2($author$project$TeaUI$Attr$bool, 'focusable', true),
+						$author$project$TeaUI$Events$onClick(0)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A2(
+								$author$project$TeaUI$text,
+								_List_Nil,
+								'Keyboard + mouse\u000AActivations: ' + $elm$core$String$fromInt(model.l))
+							]))
+					])),
+				A2(
+				$author$project$TeaUI$pressable,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(40),
+						$author$project$TeaUI$Attr$height(2),
+						$author$project$TeaUI$Attr$purpose('proceed'),
+						A2($author$project$TeaUI$Attr$bool, 'focusable', false),
+						$author$project$TeaUI$Events$onClick(1)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A2(
+								$author$project$TeaUI$text,
+								_List_Nil,
+								'Mouse only (focusable: false)\u000AActivations: ' + $elm$core$String$fromInt(model.o))
+							]))
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Tab then Enter, or click; Ctrl+C quits')
+			]));
+};
+var $author$project$Samples$Pressable$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{l: 0, o: 0},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Pressable$update,
+		aI: $author$project$Samples$Pressable$view
+	});
+var $author$project$TeaUI$barChart = function (attributes) {
+	return A3($author$project$TeaUI$node, 'elm-bar-chart', attributes, _List_Nil);
+};
+var $author$project$TeaUI$plot = $author$project$TeaUI$node('tui-plot');
+var $author$project$TeaUI$Attr$points = function (list) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'data',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (_v0) {
+				var px = _v0.a;
+				var py = _v0.b;
+				return A2(
+					$elm$json$Json$Encode$list,
+					$elm$json$Json$Encode$float,
+					_List_fromArray(
+						[px, py]));
+			},
+			list));
+};
+var $author$project$TeaUI$Attr$xLabels = $author$project$TeaUI$Attr$strings('xLabels');
+var $author$project$TeaUI$Attr$yLabelFormat = function (format) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'yLabelFormat',
+		$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'decimals',
+					$elm$json$Json$Encode$int(format.am)),
+					_Utils_Tuple2(
+					'hideBelow',
+					A2(
+						$elm$core$Maybe$withDefault,
+						$elm$json$Json$Encode$null,
+						A2($elm$core$Maybe$map, $elm$json$Json$Encode$float, format.ap))),
+					_Utils_Tuple2(
+					'prefix',
+					$elm$json$Json$Encode$string(format.av)),
+					_Utils_Tuple2(
+					'suffix',
+					$elm$json$Json$Encode$string(format.aC))
+				])));
+};
+var $author$project$Samples$Plot$view = A2(
+	$author$project$TeaUI$plot,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$title('Daily orders'),
+			$author$project$TeaUI$Attr$yLabelFormat(
+			{
+				am: 0,
+				ap: $elm$core$Maybe$Just(4),
+				av: '',
+				aC: ''
+			})
+		]),
+	_List_fromArray(
+		[
+			$author$project$TeaUI$barChart(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$points(
+					_List_fromArray(
+						[
+							_Utils_Tuple2(0, 2),
+							_Utils_Tuple2(1, 5),
+							_Utils_Tuple2(2, 3),
+							_Utils_Tuple2(3, 8)
+						])),
+					$author$project$TeaUI$Attr$xLabels(
+					_List_fromArray(
+						['1', '', '3', ''])),
+					A2($author$project$TeaUI$Attr$int, 'barWidth', 3)
+				]))
+		]));
+var $author$project$Samples$Plot$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Plot$view;
+		}
+	});
+var $author$project$TeaUI$Attr$Aligned = F2(
+	function (a, b) {
+		return {$: 1, a: a, b: b};
+	});
+var $author$project$TeaUI$Attr$alignedTo = $author$project$TeaUI$Attr$Aligned;
+var $author$project$TeaUI$alignment = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-alignment', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$alignmentPoint = function (name) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'point',
+		$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'$teaui',
+					$elm$json$Json$Encode$string('alignment')),
+					_Utils_Tuple2(
+					'name',
+					$elm$json$Json$Encode$string(name))
+				])));
+};
+var $author$project$TeaUI$alignmentScope = $author$project$TeaUI$node('tui-alignment-scope');
+var $author$project$TeaUI$box = $author$project$TeaUI$node('tui-box');
+var $author$project$TeaUI$Attr$Fixed = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$TeaUI$Attr$edge = $author$project$TeaUI$Attr$Fixed;
+var $elm$core$Basics$negate = function (n) {
+	return -n;
+};
+var $author$project$TeaUI$Attr$encodeEdge = F2(
+	function (axis, value_) {
+		if (!value_.$) {
+			var n = value_.a;
+			return $elm$json$Json$Encode$int(n);
+		} else {
+			var name = value_.a;
+			var amount = value_.b;
+			return $elm$json$Json$Encode$object(
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						'$teaui',
+						$elm$json$Json$Encode$string('coordinate')),
+						_Utils_Tuple2(
+						'name',
+						$elm$json$Json$Encode$string(name)),
+						_Utils_Tuple2(
+						'axis',
+						$elm$json$Json$Encode$string(axis)),
+						_Utils_Tuple2(
+						'offset',
+						$elm$json$Json$Encode$int(amount))
+					]));
+		}
+	});
+var $author$project$TeaUI$Attr$placeBottom = A2(
+	$elm$core$Basics$composeR,
+	$author$project$TeaUI$Attr$encodeEdge('y'),
+	$author$project$TeaUI$Attr$json('bottom'));
+var $author$project$TeaUI$Attr$placeLeft = A2(
+	$elm$core$Basics$composeR,
+	$author$project$TeaUI$Attr$encodeEdge('x'),
+	$author$project$TeaUI$Attr$json('left'));
+var $author$project$TeaUI$Attr$placeRight = A2(
+	$elm$core$Basics$composeR,
+	$author$project$TeaUI$Attr$encodeEdge('x'),
+	$author$project$TeaUI$Attr$json('right'));
+var $author$project$TeaUI$Attr$placeTop = A2(
+	$elm$core$Basics$composeR,
+	$author$project$TeaUI$Attr$encodeEdge('y'),
+	$author$project$TeaUI$Attr$json('top'));
+var $author$project$TeaUI$placement = $author$project$TeaUI$node('tui-placement');
+var $author$project$Samples$Placement$view = A2(
+	$author$project$TeaUI$alignmentScope,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(40),
+			$author$project$TeaUI$Attr$height(8)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$placement,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Placement: edges, not insets')
+				])),
+			A2(
+			$author$project$TeaUI$placement,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$placeLeft(
+					$author$project$TeaUI$Attr$edge(1)),
+					$author$project$TeaUI$Attr$placeRight(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', -1)),
+					$author$project$TeaUI$Attr$placeTop(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', 0)),
+					$author$project$TeaUI$Attr$placeBottom(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', 4))
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$box,
+					_List_Nil,
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'Both edges fill.\u000AChildren are clipped.\u000ANot shown')
+						]))
+				])),
+			A2(
+			$author$project$TeaUI$placement,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$placeRight(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', -1)),
+					$author$project$TeaUI$Attr$placeBottom(
+					$author$project$TeaUI$Attr$edge(8))
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Trailing edges')
+				])),
+			A2(
+			$author$project$TeaUI$placement,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$placeLeft(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', 0)),
+					$author$project$TeaUI$Attr$placeTop(
+					A2($author$project$TeaUI$Attr$alignedTo, 'anchor', 4))
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Leading')
+				])),
+			A2(
+			$author$project$TeaUI$placement,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$placeLeft(
+					$author$project$TeaUI$Attr$edge(28)),
+					$author$project$TeaUI$Attr$placeTop(
+					$author$project$TeaUI$Attr$edge(2))
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$alignment(
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Attr$alignmentPoint('anchor')
+								])),
+							A2(
+							$author$project$TeaUI$box,
+							_List_Nil,
+							_List_fromArray(
+								[
+									A2($author$project$TeaUI$text, _List_Nil, 'Anchor')
+								]))
+						]))
+				]))
+		]));
+var $author$project$Samples$Placement$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Placement$view;
+		}
+	});
+var $author$project$TeaUI$pane = $author$project$TeaUI$node('tui-pane');
+var $author$project$Samples$Pane$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(8)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$pane,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'border', true),
+					A2($author$project$TeaUI$Attr$bool, 'collapsible', true),
+					$author$project$TeaUI$Attr$width(44),
+					$author$project$TeaUI$Attr$height(5)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Folders\u000AInbox\u000ADrafts'),
+					A2($author$project$TeaUI$text, _List_Nil, 'Files\u000AOne.txt\u000ATwo.txt'),
+					A2($author$project$TeaUI$text, _List_Nil, 'Preview\u000ASelected message\u000ADrag separators to resize')
+				])),
+			A2(
+			$author$project$TeaUI$pane,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'border', false),
+					A2($author$project$TeaUI$Attr$bool, 'collapsible', false),
+					$author$project$TeaUI$Attr$width(44),
+					$author$project$TeaUI$Attr$height(3)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Pinned\u000AHome\u000AHelp'),
+					A2($author$project$TeaUI$text, _List_Nil, 'Non-collapsible\u000AClick keeps the sidebar open\u000ADrag minimum: 4 columns')
+				]))
+		]));
+var $author$project$Samples$Pane$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Pane$view;
+		}
+	});
+var $author$project$Samples$Page$Changed = $elm$core$Basics$identity;
+var $author$project$TeaUI$Attr$activeIndex = $author$project$TeaUI$Attr$int('activeIndex');
+var $author$project$TeaUI$Attr$heading = $author$project$TeaUI$Attr$string('heading');
+var $author$project$TeaUI$Events$onChangeIndex = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onChange',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$int));
+};
+var $author$project$TeaUI$page = $author$project$TeaUI$node('tui-page');
+var $author$project$TeaUI$pageSection = $author$project$TeaUI$node('tui-page-section');
+var $author$project$Samples$Page$view = function (activeIndex) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(36),
+				$author$project$TeaUI$Attr$height(11),
+				$author$project$TeaUI$Attr$gap(1)
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$page,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(36),
+						$author$project$TeaUI$Attr$height(6),
+						$author$project$TeaUI$Attr$activeIndex(activeIndex),
+						$author$project$TeaUI$Events$onChangeIndex($elm$core$Basics$identity)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$pageSection,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$title('Overview')
+							]),
+						_List_fromArray(
+							[
+								A2($author$project$TeaUI$text, _List_Nil, 'Overview content (inactive)')
+							])),
+						A2(
+						$author$project$TeaUI$pageSection,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A2(
+								$author$project$TeaUI$text,
+								_List_fromArray(
+									[
+										$author$project$TeaUI$Attr$heading('Details')
+									]),
+								'Title falls back to child heading\u000APageUp / PageDown changes section\u000AHome / End jumps to an edge')
+							])),
+						A2(
+						$author$project$TeaUI$pageSection,
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Attr$title('')
+							]),
+						_List_fromArray(
+							[
+								A2(
+								$author$project$TeaUI$text,
+								_List_fromArray(
+									[
+										$author$project$TeaUI$Attr$heading('Hidden title')
+									]),
+								'Help content (inactive)')
+							]))
+					])),
+				A2(
+				$author$project$TeaUI$page,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(36),
+						$author$project$TeaUI$Attr$height(4)
+					]),
+				_List_fromArray(
+					[
+						A2($author$project$TeaUI$text, _List_Nil, 'Untitled pages: dots without a title'),
+						A2($author$project$TeaUI$text, _List_Nil, 'Second untitled page (inactive)')
+					]))
+			]));
+};
+var $author$project$Samples$Page$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(1, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var index = _v3;
+				return _Utils_Tuple2(index, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Page$view
+	});
+var $author$project$Samples$Mouse$update = F2(
+	function (_v0, _v1) {
+		var event = _v0;
+		return _Utils_Tuple2(
+			{
+				u: event.x,
+				B: $elm$core$String$fromInt(event.aK) + (', ' + $elm$core$String$fromInt(event.aL))
+			},
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Samples$Mouse$MouseEvent = $elm$core$Basics$identity;
+var $author$project$TeaUI$mouse = $author$project$TeaUI$node('tui-mouse');
+var $author$project$TeaUI$Events$MouseEvent = F8(
+	function (name, x, y, button, ctrl, alt, gui, shift) {
+		return {P: alt, ak: button, R: ctrl, Y: gui, x: name, ac: shift, aK: x, aL: y};
+	});
+var $author$project$TeaUI$Events$flag = function (name) {
+	return $elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2($elm$json$Json$Decode$field, name, $elm$json$Json$Decode$bool),
+				$elm$json$Json$Decode$succeed(false)
+			]));
+};
+var $elm$json$Json$Decode$map8 = _Json_map8;
+var $author$project$TeaUI$Events$decodeMouseEvent = A9(
+	$elm$json$Json$Decode$map8,
+	$author$project$TeaUI$Events$MouseEvent,
+	A2($elm$json$Json$Decode$field, 'name', $elm$json$Json$Decode$string),
+	A2(
+		$elm$json$Json$Decode$at,
+		_List_fromArray(
+			['position', 'x']),
+		$elm$json$Json$Decode$int),
+	A2(
+		$elm$json$Json$Decode$at,
+		_List_fromArray(
+			['position', 'y']),
+		$elm$json$Json$Decode$int),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2($elm$json$Json$Decode$field, 'button', $elm$json$Json$Decode$string),
+				$elm$json$Json$Decode$succeed('')
+			])),
+	$author$project$TeaUI$Events$flag('ctrl'),
+	$author$project$TeaUI$Events$flag('alt'),
+	$author$project$TeaUI$Events$flag('gui'),
+	$author$project$TeaUI$Events$flag('shift'));
+var $author$project$TeaUI$Events$onMouse = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onMouse',
+		A2($elm$json$Json$Decode$map, toMsg, $author$project$TeaUI$Events$decodeMouseEvent));
+};
+var $author$project$Samples$Mouse$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(40),
+				$author$project$TeaUI$Attr$height(4)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Click or scroll this region'),
+				A2(
+				$author$project$TeaUI$mouse,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$width(40),
+						$author$project$TeaUI$Attr$height(3),
+						A2(
+						$author$project$TeaUI$Attr$strings,
+						'mouse',
+						_List_fromArray(
+							['mouse.button.left', 'mouse.wheel'])),
+						$author$project$TeaUI$Events$onMouse($elm$core$Basics$identity)
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						_List_fromArray(
+							[
+								A2($author$project$TeaUI$text, _List_Nil, 'Last event: ' + model.u),
+								A2($author$project$TeaUI$text, _List_Nil, 'Position: ' + model.B),
+								A2($author$project$TeaUI$text, _List_Nil, 'Ctrl+C quits')
+							]))
+					]))
+			]));
+};
+var $author$project$Samples$Mouse$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{u: 'none', B: 'none'},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Mouse$update,
+		aI: $author$project$Samples$Mouse$view
+	});
+var $author$project$Samples$Modal$Dismissed = 0;
+var $author$project$TeaUI$Style$black = $author$project$TeaUI$Style$Named('black');
+var $author$project$TeaUI$Attr$dim = $author$project$TeaUI$Attr$bool('dim');
+var $author$project$TeaUI$Attr$dismissOnClick = $author$project$TeaUI$Attr$bool('dismissOnClick');
+var $author$project$TeaUI$Attr$dismissOnEsc = $author$project$TeaUI$Attr$bool('dismissOnEsc');
+var $author$project$Samples$Modal$document = A2(
+	$elm$core$String$join,
+	'\u000A',
+	_List_fromArray(
+		['Document editor', 'Draft: quarterly report', '', '        Hidden draft text', '', '', '', '', 'Underlying content stays put', 'Click outside or Escape to dismiss']));
+var $author$project$TeaUI$Style$gray = $author$project$TeaUI$Style$Named('gray');
+var $author$project$TeaUI$modal = $author$project$TeaUI$node('tui-modal');
+var $author$project$TeaUI$Events$onDismiss = $author$project$TeaUI$Events$constant('onDismiss');
+var $author$project$TeaUI$Attr$x = $author$project$TeaUI$Attr$int('x');
+var $author$project$TeaUI$Attr$y = $author$project$TeaUI$Attr$int('y');
+var $author$project$Samples$Modal$view = function (isOpen) {
+	return A2(
+		$author$project$TeaUI$zstack,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(36),
+				$author$project$TeaUI$Attr$height(10)
+			]),
+		_Utils_ap(
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(36),
+							$author$project$TeaUI$Attr$height(10)
+						]),
+					$author$project$Samples$Modal$document)
+				]),
+			isOpen ? _List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$modal,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$dim(true),
+							A2(
+							$author$project$TeaUI$Attr$json,
+							'dimStyle',
+							$author$project$TeaUI$Style$encode(
+								$author$project$TeaUI$Style$style(
+									_List_fromArray(
+										[
+											$author$project$TeaUI$Style$foreground($author$project$TeaUI$Style$gray),
+											$author$project$TeaUI$Style$background($author$project$TeaUI$Style$black)
+										])))),
+							$author$project$TeaUI$Attr$dismissOnClick(true),
+							$author$project$TeaUI$Attr$dismissOnEsc(true),
+							$author$project$TeaUI$Events$onDismiss(0)
+						]),
+					_List_fromArray(
+						[
+							A2(
+							$author$project$TeaUI$box,
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Attr$x(4),
+									$author$project$TeaUI$Attr$y(2),
+									$author$project$TeaUI$Attr$width(28),
+									$author$project$TeaUI$Attr$height(6),
+									$author$project$TeaUI$Attr$border('rounded'),
+									$author$project$TeaUI$Attr$title('Publish document?')
+								]),
+							_List_fromArray(
+								[
+									A2(
+									$author$project$TeaUI$text,
+									_List_fromArray(
+										[
+											$author$project$TeaUI$Attr$padding(1)
+										]),
+									'Review the changes.\u000AClick outside or Esc.')
+								]))
+						]))
+				]) : _List_Nil));
+};
+var $author$project$Samples$Modal$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(true, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				return _Utils_Tuple2(false, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Modal$view
+	});
+var $author$project$TeaUI$logo = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-logo', attributes, _List_Nil);
+};
+var $author$project$Samples$Logo$view = $author$project$TeaUI$logo(
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$Attr$bool, 'isAnimating', false),
+			A2($author$project$TeaUI$Attr$int, 'seed', 42)
+		]));
+var $author$project$Samples$Logo$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Logo$view;
+		}
+	});
+var $author$project$TeaUI$log = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-log', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$logs = function (list) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'logs',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (_v0) {
+				var level = _v0.a;
+				var line = _v0.b;
+				return $elm$json$Json$Encode$object(
+					_List_fromArray(
+						[
+							_Utils_Tuple2(
+							'level',
+							$elm$json$Json$Encode$string(level)),
+							_Utils_Tuple2(
+							'args',
+							A2(
+								$elm$json$Json$Encode$list,
+								$elm$json$Json$Encode$string,
+								_List_fromArray(
+									[line])))
+						]));
+			},
+			list));
+};
+var $author$project$Samples$Log$view = $author$project$TeaUI$log(
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$logs(
+			_List_fromArray(
+				[
+					_Utils_Tuple2('info', 'Server started'),
+					_Utils_Tuple2('warn', 'Slow connection'),
+					_Utils_Tuple2('error', 'Retry needed\u000ACheck the network')
+				]))
+		]));
+var $author$project$Samples$Log$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Log$view;
+		}
+	});
+var $author$project$TeaUI$lineChart = function (attributes) {
+	return A3($author$project$TeaUI$node, 'elm-line-chart', attributes, _List_Nil);
+};
+var $author$project$Samples$LineChart$view = $author$project$TeaUI$lineChart(
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$points(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(0, 1),
+					_Utils_Tuple2(1, 4),
+					_Utils_Tuple2(2, 2),
+					_Utils_Tuple2(3, 5)
+				]))
+		]));
+var $author$project$Samples$LineChart$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$LineChart$view;
+		}
+	});
+var $author$project$Samples$Legend$item = F2(
+	function (key, label) {
+		return $elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'key',
+					$elm$json$Json$Encode$string(key)),
+					_Utils_Tuple2(
+					'label',
+					$elm$json$Json$Encode$string(label))
+				]));
+	});
+var $author$project$Samples$Legend$items = A2(
+	$elm$json$Json$Encode$list,
+	$elm$core$Basics$identity,
+	_List_fromArray(
+		[
+			$elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'key',
+					A2(
+						$elm$json$Json$Encode$list,
+						$elm$json$Json$Encode$string,
+						_List_fromArray(
+							['up', 'down']))),
+					_Utils_Tuple2(
+					'label',
+					$elm$json$Json$Encode$string('Move'))
+				])),
+			A2($author$project$Samples$Legend$item, 'enter', 'Select'),
+			A2($author$project$Samples$Legend$item, 'escape', 'Cancel'),
+			A2($author$project$Samples$Legend$item, 'tab', 'Switch'),
+			A2($author$project$Samples$Legend$item, 'C-c', 'Quit')
+		]));
+var $author$project$TeaUI$legend = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-legend', attributes, _List_Nil);
+};
+var $author$project$Samples$Legend$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(48),
+			$author$project$TeaUI$Attr$height(8),
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$stackDown,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Keyboard hints (48 columns)'),
+					$author$project$TeaUI$legend(
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$Attr$json, 'items', $author$project$Samples$Legend$items)
+						]))
+				])),
+			A2(
+			$author$project$TeaUI$stackDown,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$width(24)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Wrapped (24 columns)'),
+					$author$project$TeaUI$legend(
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$Attr$json, 'items', $author$project$Samples$Legend$items),
+							$author$project$TeaUI$Attr$purpose('primary')
+						]))
+				]))
+		]));
+var $author$project$Samples$Legend$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Legend$view;
+		}
+	});
+var $author$project$Samples$Keyboard$Key = $elm$core$Basics$identity;
+var $author$project$TeaUI$keyboard = $author$project$TeaUI$node('tui-keyboard');
+var $author$project$TeaUI$Events$KeyEvent = F7(
+	function (name, full, _char, ctrl, alt, gui, shift) {
+		return {P: alt, al: _char, R: ctrl, W: full, Y: gui, x: name, ac: shift};
+	});
+var $elm$json$Json$Decode$map7 = _Json_map7;
+var $author$project$TeaUI$Events$decodeKeyEvent = A8(
+	$elm$json$Json$Decode$map7,
+	$author$project$TeaUI$Events$KeyEvent,
+	A2($elm$json$Json$Decode$field, 'name', $elm$json$Json$Decode$string),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2($elm$json$Json$Decode$field, 'full', $elm$json$Json$Decode$string),
+				A2($elm$json$Json$Decode$field, 'name', $elm$json$Json$Decode$string)
+			])),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2($elm$json$Json$Decode$field, 'char', $elm$json$Json$Decode$string),
+				$elm$json$Json$Decode$succeed('')
+			])),
+	$author$project$TeaUI$Events$flag('ctrl'),
+	$author$project$TeaUI$Events$flag('alt'),
+	$author$project$TeaUI$Events$flag('gui'),
+	$author$project$TeaUI$Events$flag('shift'));
+var $author$project$TeaUI$Events$onKey = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onKey',
+		A2($elm$json$Json$Decode$map, toMsg, $author$project$TeaUI$Events$decodeKeyEvent));
+};
+var $author$project$Samples$Keyboard$view = function (lastKey) {
+	return A2(
+		$author$project$TeaUI$keyboard,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(32),
+				$author$project$TeaUI$Attr$height(3),
+				$author$project$TeaUI$Events$onKey(
+				A2(
+					$elm$core$Basics$composeR,
+					function ($) {
+						return $.W;
+					},
+					$elm$core$Basics$identity))
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$stackDown,
+				_List_Nil,
+				_List_fromArray(
+					[
+						A2($author$project$TeaUI$text, _List_Nil, 'Press an unhandled key'),
+						A2($author$project$TeaUI$text, _List_Nil, 'Last key: ' + lastKey),
+						A2($author$project$TeaUI$text, _List_Nil, 'Ctrl+C quits')
+					]))
+			]));
+};
+var $author$project$Samples$Keyboard$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2('none', $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var key = _v3;
+				return _Utils_Tuple2(key, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Keyboard$view
+	});
+var $author$project$Samples$Input$update = F2(
+	function (msg, model) {
+		switch (msg.$) {
+			case 0:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{x: value, p: 'Editing: ' + value}),
+					$elm$core$Platform$Cmd$none);
+			case 1:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{p: 'Submitted: ' + value}),
+					$elm$core$Platform$Cmd$none);
+			case 2:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{z: value}),
+					$elm$core$Platform$Cmd$none);
+			case 3:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{G: value}),
+					$elm$core$Platform$Cmd$none);
+			case 4:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{v: value}),
+					$elm$core$Platform$Cmd$none);
+			case 5:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{t: value}),
+					$elm$core$Platform$Cmd$none);
+			case 6:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{D: value}),
+					$elm$core$Platform$Cmd$none);
+			default:
+				var value = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{A: value}),
+					$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Input$Font = function (a) {
+	return {$: 5, a: a};
+};
+var $author$project$Samples$Input$Multiline = function (a) {
+	return {$: 4, a: a};
+};
+var $author$project$Samples$Input$Name = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Input$Note = function (a) {
+	return {$: 2, a: a};
+};
+var $author$project$Samples$Input$Password = function (a) {
+	return {$: 7, a: a};
+};
+var $author$project$Samples$Input$Styled = function (a) {
+	return {$: 6, a: a};
+};
+var $author$project$Samples$Input$Submitted = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$Samples$Input$Wrapped = function (a) {
+	return {$: 3, a: a};
+};
+var $author$project$TeaUI$Attr$formatStyle = function (value_) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'formatStyle',
+		$author$project$TeaUI$Style$encode(value_));
+};
+var $author$project$TeaUI$input = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-input', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$isEnabled = $author$project$TeaUI$Attr$bool('isEnabled');
+var $author$project$TeaUI$Attr$multiline = $author$project$TeaUI$Attr$string('multiline');
+var $author$project$TeaUI$Events$onInput = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onChange',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$string));
+};
+var $author$project$TeaUI$Events$onSubmit = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onSubmit',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$string));
+};
+var $author$project$TeaUI$Attr$placeholder = $author$project$TeaUI$Attr$string('placeholder');
+var $author$project$TeaUI$Attr$secret = $author$project$TeaUI$Attr$bool('secret');
+var $author$project$Samples$Input$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(36),
+				$author$project$TeaUI$Attr$height(21)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Name (Enter submits)'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.x),
+						$author$project$TeaUI$Attr$height(1),
+						$author$project$TeaUI$Attr$multiline('submit'),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Name),
+						$author$project$TeaUI$Events$onSubmit($author$project$Samples$Input$Submitted)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, model.p),
+				A2($author$project$TeaUI$text, _List_Nil, 'Empty placeholder'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.z),
+						$author$project$TeaUI$Attr$placeholder('Type a note...'),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Note),
+						$author$project$TeaUI$Attr$height(1)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Wrapped single line'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.G),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Wrapped),
+						$author$project$TeaUI$Attr$wrap(true),
+						$author$project$TeaUI$Attr$width(24),
+						$author$project$TeaUI$Attr$height(2)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Mixed (Shift+Enter adds a line)'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.v),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Multiline),
+						$author$project$TeaUI$Attr$multiline('mixed'),
+						$author$project$TeaUI$Attr$wrap(true),
+						$author$project$TeaUI$Attr$height(3)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Unicode font'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.t),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Font),
+						$author$project$TeaUI$Attr$font('double-struck'),
+						$author$project$TeaUI$Attr$height(1)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'ANSI format (value unchanged)'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.D),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Styled),
+						$author$project$TeaUI$Attr$formatStyle(
+						$author$project$TeaUI$Style$style(
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Style$bold,
+									$author$project$TeaUI$Style$foreground($author$project$TeaUI$Style$cyan)
+								]))),
+						$author$project$TeaUI$Attr$height(1)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Secret (password)'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value(model.A),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Input$Password),
+						$author$project$TeaUI$Attr$secret(true),
+						$author$project$TeaUI$Attr$height(1)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Disabled'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$value('Not editable'),
+						$author$project$TeaUI$Attr$isEnabled(false),
+						$author$project$TeaUI$Attr$height(1)
+					]))
+			]));
+};
+var $author$project$Samples$Input$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{t: 'TeaUI 123', v: 'first line\u000Asecond line', x: 'TeaUI', z: '', A: 'hunter2', p: 'Ready', D: 'Styled text', G: 'Wrapping keeps this one logical line.'},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Input$update,
+		aI: $author$project$Samples$Input$view
+	});
+var $author$project$Samples$Hotkey$update = F2(
+	function (msg, model) {
+		if (!msg.$) {
+			var key = msg.a;
+			return _Utils_Tuple2(
+				{h: model.h + 1, m: key},
+				$elm$core$Platform$Cmd$none);
+		} else {
+			var key = msg.a;
+			return _Utils_Tuple2(
+				{h: 0, m: key},
+				$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Hotkey$Count = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Hotkey$Reset = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$TeaUI$hotKey = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-hotkey', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$hotKey = $author$project$TeaUI$Attr$string('hotKey');
+var $author$project$TeaUI$Events$onPressKey = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onPress',
+		A2($elm$json$Json$Decode$map, toMsg, $author$project$TeaUI$Events$decodeKeyEvent));
+};
+var $author$project$Samples$Hotkey$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(48),
+				$author$project$TeaUI$Attr$height(3)
+			]),
+		_List_fromArray(
+			[
+				$author$project$TeaUI$hotKey(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$hotKey('x'),
+						A2($author$project$TeaUI$Attr$string, 'label', 'Count'),
+						$author$project$TeaUI$Events$onPressKey(
+						A2(
+							$elm$core$Basics$composeR,
+							function ($) {
+								return $.W;
+							},
+							$author$project$Samples$Hotkey$Count))
+					])),
+				$author$project$TeaUI$hotKey(
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$Attr$json,
+						'hotKey',
+						$elm$json$Json$Encode$object(
+							_List_fromArray(
+								[
+									_Utils_Tuple2(
+									'char',
+									$elm$json$Json$Encode$string('r')),
+									_Utils_Tuple2(
+									'ctrl',
+									$elm$json$Json$Encode$bool(true))
+								]))),
+						A2($author$project$TeaUI$Attr$string, 'label', 'Reset'),
+						$author$project$TeaUI$Events$onPressKey(
+						A2(
+							$elm$core$Basics$composeR,
+							function ($) {
+								return $.W;
+							},
+							$author$project$Samples$Hotkey$Reset))
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'HotKey registers without drawing'),
+				A2($author$project$TeaUI$text, _List_Nil, 'Press x to count; Ctrl+R to reset'),
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				'Count: ' + ($elm$core$String$fromInt(model.h) + (' | Last key: ' + model.m)))
+			]));
+};
+var $author$project$Samples$Hotkey$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{h: 0, m: 'none'},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Hotkey$update,
+		aI: $author$project$Samples$Hotkey$view
+	});
+var $author$project$TeaUI$withText = F4(
+	function (tag, prop, attributes, value) {
+		return A3(
+			$author$project$TeaUI$node,
+			tag,
+			A2(
+				$elm$core$List$cons,
+				A2(
+					$author$project$TeaUI$Internal$Node$Prop,
+					prop,
+					$elm$json$Json$Encode$string(value)),
+				attributes),
+			_List_Nil);
+	});
+var $author$project$TeaUI$h1 = A2($author$project$TeaUI$withText, 'tui-h1', 'text');
+var $author$project$TeaUI$h2 = A2($author$project$TeaUI$withText, 'tui-h2', 'text');
+var $author$project$TeaUI$h3 = A2($author$project$TeaUI$withText, 'tui-h3', 'text');
+var $author$project$TeaUI$h4 = A2($author$project$TeaUI$withText, 'tui-h4', 'text');
+var $author$project$TeaUI$h5 = A2($author$project$TeaUI$withText, 'tui-h5', 'text');
+var $author$project$TeaUI$h6 = A2($author$project$TeaUI$withText, 'tui-h6', 'text');
+var $author$project$TeaUI$header = A2($author$project$TeaUI$withText, 'tui-header', 'text');
+var $author$project$Samples$Header$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(48),
+			$author$project$TeaUI$Attr$height(19),
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$h1, _List_Nil, 'H1: Double / bold'),
+			A2($author$project$TeaUI$h2, _List_Nil, 'H2: Heavy / bold'),
+			A2($author$project$TeaUI$h3, _List_Nil, 'H3: Single / bold'),
+			A2($author$project$TeaUI$h4, _List_Nil, 'H4: Single / normal'),
+			A2($author$project$TeaUI$h5, _List_Nil, 'H5: Single / dim'),
+			A2($author$project$TeaUI$h6, _List_Nil, 'H6: No border / dim'),
+			A2(
+			$author$project$TeaUI$header,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$border('double'),
+					$author$project$TeaUI$Attr$font('double-struck'),
+					A2($author$project$TeaUI$Attr$bool, 'bold', false),
+					A2($author$project$TeaUI$Attr$bool, 'dim', true)
+				]),
+			'Custom font')
+		]));
+var $author$project$Samples$Header$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Header$view;
+		}
+	});
+var $author$project$TeaUI$grid = $author$project$TeaUI$node('tui-grid');
+var $author$project$TeaUI$gridRow = $author$project$TeaUI$node('tui-grid-row');
+var $author$project$Samples$Grid$row = F2(
+	function (attributes, cells) {
+		return A2(
+			$author$project$TeaUI$gridRow,
+			attributes,
+			A2(
+				$elm$core$List$map,
+				$author$project$TeaUI$text(_List_Nil),
+				cells));
+	});
+var $author$project$Samples$Grid$view = A2(
+	$author$project$TeaUI$grid,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(36),
+			$author$project$TeaUI$Attr$height(12),
+			A2(
+			$author$project$TeaUI$Attr$json,
+			'columns',
+			A2(
+				$elm$json$Json$Encode$list,
+				$elm$core$Basics$identity,
+				_List_fromArray(
+					[
+						$elm$json$Json$Encode$object(_List_Nil),
+						$elm$json$Json$Encode$object(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'align',
+								$elm$json$Json$Encode$string('right'))
+							])),
+						$elm$json$Json$Encode$object(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'width',
+								$elm$json$Json$Encode$string('fill'))
+							]))
+					])))
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$Samples$Grid$row,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'type', 'header')
+				]),
+			_List_fromArray(
+				['Fruit', 'Qty', 'Note'])),
+			A2(
+			$author$project$Samples$Grid$row,
+			_List_Nil,
+			_List_fromArray(
+				['Apples', '3', 'fresh'])),
+			A2(
+			$author$project$Samples$Grid$row,
+			_List_Nil,
+			_List_fromArray(
+				['Bananas', '12', 'ripe'])),
+			A2(
+			$author$project$Samples$Grid$row,
+			_List_Nil,
+			_List_fromArray(
+				['Cherries', '40'])),
+			A2(
+			$author$project$Samples$Grid$row,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'type', 'header')
+				]),
+			_List_fromArray(
+				['Total', '55'])),
+			A2($author$project$TeaUI$text, _List_Nil, 'Cherries are out of stock.')
+		]));
+var $author$project$Samples$Grid$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Grid$view;
+		}
+	});
+var $author$project$Samples$Geometry$Layout = $elm$core$Basics$identity;
+var $author$project$TeaUI$geometry = $author$project$TeaUI$node('tui-geometry');
+var $author$project$TeaUI$Events$size = A3(
+	$elm$json$Json$Decode$map2,
+	F2(
+		function (w, h) {
+			return {ao: h, aJ: w};
+		}),
+	A2($elm$json$Json$Decode$field, 'width', $elm$json$Json$Decode$int),
+	A2($elm$json$Json$Decode$field, 'height', $elm$json$Json$Decode$int));
+var $author$project$TeaUI$Events$onLayout = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onLayout',
+		A2($elm$json$Json$Decode$map, toMsg, $author$project$TeaUI$Events$size));
+};
+var $elm$core$List$takeReverse = F3(
+	function (n, list, kept) {
+		takeReverse:
+		while (true) {
+			if (n <= 0) {
+				return kept;
+			} else {
+				if (!list.b) {
+					return kept;
+				} else {
+					var x = list.a;
+					var xs = list.b;
+					var $temp$n = n - 1,
+						$temp$list = xs,
+						$temp$kept = A2($elm$core$List$cons, x, kept);
+					n = $temp$n;
+					list = $temp$list;
+					kept = $temp$kept;
+					continue takeReverse;
+				}
+			}
+		}
+	});
+var $elm$core$List$takeTailRec = F2(
+	function (n, list) {
+		return $elm$core$List$reverse(
+			A3($elm$core$List$takeReverse, n, list, _List_Nil));
+	});
+var $elm$core$List$takeFast = F3(
+	function (ctr, n, list) {
+		if (n <= 0) {
+			return _List_Nil;
+		} else {
+			var _v0 = _Utils_Tuple2(n, list);
+			_v0$1:
+			while (true) {
+				_v0$5:
+				while (true) {
+					if (!_v0.b.b) {
+						return list;
+					} else {
+						if (_v0.b.b.b) {
+							switch (_v0.a) {
+								case 1:
+									break _v0$1;
+								case 2:
+									var _v2 = _v0.b;
+									var x = _v2.a;
+									var _v3 = _v2.b;
+									var y = _v3.a;
+									return _List_fromArray(
+										[x, y]);
+								case 3:
+									if (_v0.b.b.b.b) {
+										var _v4 = _v0.b;
+										var x = _v4.a;
+										var _v5 = _v4.b;
+										var y = _v5.a;
+										var _v6 = _v5.b;
+										var z = _v6.a;
+										return _List_fromArray(
+											[x, y, z]);
+									} else {
+										break _v0$5;
+									}
+								default:
+									if (_v0.b.b.b.b && _v0.b.b.b.b.b) {
+										var _v7 = _v0.b;
+										var x = _v7.a;
+										var _v8 = _v7.b;
+										var y = _v8.a;
+										var _v9 = _v8.b;
+										var z = _v9.a;
+										var _v10 = _v9.b;
+										var w = _v10.a;
+										var tl = _v10.b;
+										return (ctr > 1000) ? A2(
+											$elm$core$List$cons,
+											x,
+											A2(
+												$elm$core$List$cons,
+												y,
+												A2(
+													$elm$core$List$cons,
+													z,
+													A2(
+														$elm$core$List$cons,
+														w,
+														A2($elm$core$List$takeTailRec, n - 4, tl))))) : A2(
+											$elm$core$List$cons,
+											x,
+											A2(
+												$elm$core$List$cons,
+												y,
+												A2(
+													$elm$core$List$cons,
+													z,
+													A2(
+														$elm$core$List$cons,
+														w,
+														A3($elm$core$List$takeFast, ctr + 1, n - 4, tl)))));
+									} else {
+										break _v0$5;
+									}
+							}
+						} else {
+							if (_v0.a === 1) {
+								break _v0$1;
+							} else {
+								break _v0$5;
+							}
+						}
+					}
+				}
+				return list;
+			}
+			var _v1 = _v0.b;
+			var x = _v1.a;
+			return _List_fromArray(
+				[x]);
+		}
+	});
+var $elm$core$List$take = F2(
+	function (n, list) {
+		return A3($elm$core$List$takeFast, 0, n, list);
+	});
+var $author$project$Samples$Geometry$view = function (size) {
+	var visible = A2(
+		$elm$core$List$indexedMap,
+		F2(
+			function (index, item) {
+				return $elm$core$String$fromInt(index + 1) + ('. ' + item);
+			}),
+		A2(
+			$elm$core$List$take,
+			A2($elm$core$Basics$max, 0, size.ao - 1),
+			_List_fromArray(
+				['Tea', 'Coffee', 'Cocoa', 'Water', 'Juice', 'Milk'])));
+	var measurement = 'Content: ' + ($elm$core$String$fromInt(size.aJ) + ('×' + $elm$core$String$fromInt(size.ao)));
+	return A2(
+		$author$project$TeaUI$geometry,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$padding(1),
+				$author$project$TeaUI$Events$onLayout($elm$core$Basics$identity)
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$text,
+				_List_Nil,
+				A2(
+					$elm$core$String$join,
+					'\u000A',
+					A2($elm$core$List$cons, measurement, visible)))
+			]));
+};
+var $author$project$Samples$Geometry$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{ao: 0, aJ: 0},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var size = _v3;
+				return _Utils_Tuple2(size, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Geometry$view
+	});
+var $elm$core$String$contains = _String_contains;
+var $author$project$Samples$Form$update = F2(
+	function (msg, model) {
+		switch (msg.$) {
+			case 0:
+				var email = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{i: email}),
+					$elm$core$Platform$Cmd$none);
+			case 1:
+				var terms = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{q: terms}),
+					$elm$core$Platform$Cmd$none);
+			default:
+				var errors = _Utils_ap(
+					A2($elm$core$String$contains, '@', model.i) ? _List_Nil : _List_fromArray(
+						['Email needs an @']),
+					model.q ? _List_Nil : _List_fromArray(
+						['Accept the terms']));
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{
+							j: errors,
+							p: $elm$core$List$isEmpty(errors) ? ('Signed up: ' + model.i) : model.p
+						}),
+					$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Form$Email = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Form$Submit = {$: 2};
+var $author$project$Samples$Form$Terms = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$TeaUI$checkbox = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-checkbox', attributes, _List_Nil);
+};
+var $author$project$TeaUI$form = $author$project$TeaUI$node('tui-form');
+var $author$project$TeaUI$Attr$formName = $author$project$TeaUI$Attr$string('formName');
+var $author$project$TeaUI$formSubmitButton = $author$project$TeaUI$node('tui-form-submit-button');
+var $author$project$TeaUI$label = A2($author$project$TeaUI$withText, 'tui-label', 'text');
+var $elm$core$Basics$not = _Basics_not;
+var $author$project$TeaUI$Events$onSubmitForm = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onSubmit',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$value));
+};
+var $author$project$TeaUI$Style$red = $author$project$TeaUI$Style$Named('red');
+var $author$project$Samples$Form$view = function (model) {
+	return A2(
+		$author$project$TeaUI$form,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(32),
+				$author$project$TeaUI$Attr$height(10),
+				$author$project$TeaUI$Events$onSubmitForm(
+				function (_v0) {
+					return $author$project$Samples$Form$Submit;
+				})
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$author$project$TeaUI$box,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$border('none'),
+						$author$project$TeaUI$Attr$padding(1),
+						$author$project$TeaUI$Attr$isVisible(
+						!$elm$core$List$isEmpty(model.j))
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$author$project$TeaUI$stackDown,
+						_List_Nil,
+						A2(
+							$elm$core$List$map,
+							$author$project$TeaUI$text(
+								_List_fromArray(
+									[
+										$author$project$TeaUI$Attr$style(
+										$author$project$TeaUI$Style$style(
+											_List_fromArray(
+												[
+													$author$project$TeaUI$Style$foreground($author$project$TeaUI$Style$red)
+												])))
+									])),
+							model.j))
+					])),
+				A2(
+				$author$project$TeaUI$label,
+				_List_fromArray(
+					[
+						A2($author$project$TeaUI$Attr$string, 'for', 'email')
+					]),
+				'Email (Enter submits)'),
+				$author$project$TeaUI$input(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$formName('email'),
+						$author$project$TeaUI$Attr$value(model.i),
+						$author$project$TeaUI$Events$onInput($author$project$Samples$Form$Email),
+						$author$project$TeaUI$Attr$multiline('submit')
+					])),
+				$author$project$TeaUI$checkbox(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$formName('terms'),
+						$author$project$TeaUI$Attr$title('Accept terms'),
+						$author$project$TeaUI$Attr$boolValue(model.q),
+						$author$project$TeaUI$Events$onCheck($author$project$Samples$Form$Terms)
+					])),
+				A2(
+				$author$project$TeaUI$formSubmitButton,
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$title('Sign up')
+					]),
+				_List_Nil),
+				A2($author$project$TeaUI$text, _List_Nil, model.p)
+			]));
+};
+var $author$project$Samples$Form$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{i: 'ada', j: _List_Nil, p: 'Not signed up', q: false},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Form$update,
+		aI: $author$project$Samples$Form$view
+	});
+var $author$project$Samples$FontStyle$Changed = $elm$core$Basics$identity;
+var $author$project$Samples$FontStyle$Model = F4(
+	function (bold, italic, underline, strikethrough) {
+		return {H: bold, K: italic, M: strikethrough, N: underline};
+	});
+var $author$project$Samples$FontStyle$decoder = A5(
+	$elm$json$Json$Decode$map4,
+	$author$project$Samples$FontStyle$Model,
+	A2($elm$json$Json$Decode$field, 'bold', $elm$json$Json$Decode$bool),
+	A2($elm$json$Json$Decode$field, 'italic', $elm$json$Json$Decode$bool),
+	A2($elm$json$Json$Decode$field, 'underline', $elm$json$Json$Decode$bool),
+	A2($elm$json$Json$Decode$field, 'strikethrough', $elm$json$Json$Decode$bool));
+var $author$project$Samples$FontStyle$fields = function (value) {
+	return _List_fromArray(
+		[
+			_Utils_Tuple2('bold', value.H),
+			_Utils_Tuple2('italic', value.K),
+			_Utils_Tuple2('underline', value.N),
+			_Utils_Tuple2('strikethrough', value.M)
+		]);
+};
+var $author$project$TeaUI$fontStyle = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-font-style', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$jsonValue = $author$project$TeaUI$Attr$json('value');
+var $elm$core$Tuple$second = function (_v0) {
+	var y = _v0.b;
+	return y;
+};
+var $author$project$Samples$FontStyle$view = function (model) {
+	var enabled = A2(
+		$elm$core$List$map,
+		$elm$core$Tuple$first,
+		A2(
+			$elm$core$List$filter,
+			$elm$core$Tuple$second,
+			$author$project$Samples$FontStyle$fields(model)));
+	var description = $elm$core$List$isEmpty(enabled) ? 'none' : A2($elm$core$String$join, ', ', enabled);
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(48),
+				$author$project$TeaUI$Attr$height(5),
+				$author$project$TeaUI$Attr$gap(1)
+			]),
+		_List_fromArray(
+			[
+				$author$project$TeaUI$fontStyle(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$jsonValue(
+						$elm$json$Json$Encode$object(
+							A2(
+								$elm$core$List$map,
+								$elm$core$Tuple$mapSecond($elm$json$Json$Encode$bool),
+								$author$project$Samples$FontStyle$fields(model)))),
+						A2($author$project$TeaUI$Events$onChangeValue, $author$project$Samples$FontStyle$decoder, $elm$core$Basics$identity)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Enabled: ' + description)
+			]));
+};
+var $author$project$Samples$FontStyle$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{H: true, K: false, M: false, N: true},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$FontStyle$view
+	});
+var $author$project$Samples$Dropdown$update = F2(
+	function (msg, model) {
+		if (!msg.$) {
+			var value = msg.a;
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{C: value}),
+				$elm$core$Platform$Cmd$none);
+		} else {
+			var values = msg.a;
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{w: values}),
+				$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Dropdown$Selected = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Dropdown$SelectedMultiple = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$Samples$Dropdown$choices = A2(
+	$elm$core$List$map,
+	$elm$core$Tuple$mapSecond($elm$json$Json$Encode$string),
+	_List_fromArray(
+		[
+			_Utils_Tuple2('Apple', 'apple'),
+			_Utils_Tuple2('Banana', 'banana'),
+			_Utils_Tuple2('Cherry', 'cherry')
+		]));
+var $author$project$TeaUI$Attr$choices = function (list) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'choices',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (_v0) {
+				var label = _v0.a;
+				var choice = _v0.b;
+				return A2(
+					$elm$json$Json$Encode$list,
+					$elm$core$Basics$identity,
+					_List_fromArray(
+						[
+							$elm$json$Json$Encode$string(label),
+							choice
+						]));
+			},
+			list));
+};
+var $author$project$TeaUI$dropdown = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-dropdown', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Events$onSelectValue = F2(
+	function (decoder, toMsg) {
+		return A2(
+			$author$project$TeaUI$Events$on,
+			'onSelect',
+			A2($elm$json$Json$Decode$map, toMsg, decoder));
+	});
+var $author$project$TeaUI$Events$onSelectValues = F2(
+	function (decoder, toMsg) {
+		return A2(
+			$author$project$TeaUI$Events$on,
+			'onSelect',
+			A2(
+				$elm$json$Json$Decode$map,
+				toMsg,
+				$elm$json$Json$Decode$list(decoder)));
+	});
+var $author$project$Samples$Dropdown$view = function (model) {
+	return A2(
+		$author$project$TeaUI$stackDown,
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$width(30),
+				$author$project$TeaUI$Attr$height(12)
+			]),
+		_List_fromArray(
+			[
+				A2($author$project$TeaUI$text, _List_Nil, 'Single selection'),
+				$author$project$TeaUI$dropdown(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$choices($author$project$Samples$Dropdown$choices),
+						$author$project$TeaUI$Attr$title('Pick a fruit'),
+						$author$project$TeaUI$Attr$multiple(false),
+						A2(
+						$author$project$TeaUI$Attr$json,
+						'selected',
+						A2(
+							$elm$core$Maybe$withDefault,
+							$elm$json$Json$Encode$null,
+							A2($elm$core$Maybe$map, $elm$json$Json$Encode$string, model.C))),
+						$author$project$TeaUI$Attr$height(1),
+						A2(
+						$author$project$TeaUI$Events$onSelectValue,
+						$elm$json$Json$Decode$nullable($elm$json$Json$Decode$string),
+						$author$project$Samples$Dropdown$Selected)
+					])),
+				A2($author$project$TeaUI$text, _List_Nil, 'Multiple selection'),
+				$author$project$TeaUI$dropdown(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$choices($author$project$Samples$Dropdown$choices),
+						$author$project$TeaUI$Attr$title('Pick several fruits'),
+						$author$project$TeaUI$Attr$multiple(true),
+						A2(
+						$author$project$TeaUI$Attr$json,
+						'selected',
+						A2($elm$json$Json$Encode$list, $elm$json$Json$Encode$string, model.w)),
+						$author$project$TeaUI$Attr$height(1),
+						A2($author$project$TeaUI$Events$onSelectValues, $elm$json$Json$Decode$string, $author$project$Samples$Dropdown$SelectedMultiple)
+					])),
+				$author$project$TeaUI$space(
+				_List_fromArray(
+					[
+						$author$project$TeaUI$Attr$flex(1)
+					]))
+			]));
+};
+var $author$project$Samples$Dropdown$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					{
+						w: _List_fromArray(
+							['apple', 'cherry']),
+						C: $elm$core$Maybe$Nothing
+					},
+					$elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Dropdown$update,
+		aI: $author$project$Samples$Dropdown$view
+	});
+var $author$project$TeaUI$drawer = F2(
+	function (attributes, parts) {
+		return A3(
+			$author$project$TeaUI$node,
+			'tui-drawer',
+			attributes,
+			_List_fromArray(
+				[parts.Q, parts.U]));
+	});
+var $author$project$TeaUI$Attr$isOpen = $author$project$TeaUI$Attr$bool('isOpen');
+var $author$project$Samples$Drawer$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(32),
+			$author$project$TeaUI$Attr$height(10),
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$drawer,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('right'),
+					$author$project$TeaUI$Attr$isOpen(true),
+					$author$project$TeaUI$Attr$title('Folders'),
+					$author$project$TeaUI$Attr$hotKey('A-d'),
+					$author$project$TeaUI$Attr$width(32),
+					$author$project$TeaUI$Attr$height(6)
+				]),
+			{
+				Q: A2($author$project$TeaUI$text, _List_Nil, 'Messages\u000APick a folder\u000AAlt+D toggles'),
+				U: A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(12)
+						]),
+					'Inbox\u000ADrafts\u000AArchive')
+			}),
+			A2(
+			$author$project$TeaUI$drawer,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('left'),
+					A2($author$project$TeaUI$Attr$bool, 'hidesWhenClosed', true),
+					$author$project$TeaUI$Attr$hotKey('A-h'),
+					$author$project$TeaUI$Attr$title('Settings'),
+					$author$project$TeaUI$Attr$width(32),
+					$author$project$TeaUI$Attr$height(3)
+				]),
+			{
+				Q: A2($author$project$TeaUI$text, _List_Nil, 'Hidden when closed\u000AAlt+H opens hidden panel\u000AFull-width content, no chrome'),
+				U: A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$width(12)
+						]),
+					'Preferences')
+			})
+		]));
+var $author$project$Samples$Drawer$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Drawer$view;
+		}
+	});
+var $author$project$TeaUI$digits = A2($author$project$TeaUI$withText, 'tui-digits', 'text');
+var $author$project$Samples$Digits$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$digits, _List_Nil, 'tea\u000A3.14'),
+			A2(
+			$author$project$TeaUI$digits,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'bold', true),
+					$author$project$TeaUI$Attr$style(
+					$author$project$TeaUI$Style$style(
+						_List_fromArray(
+							[
+								$author$project$TeaUI$Style$foreground($author$project$TeaUI$Style$cyan)
+							])))
+				]),
+			'2026')
+		]));
+var $author$project$Samples$Digits$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Digits$view;
+		}
+	});
+var $author$project$TeaUI$desktop = $author$project$TeaUI$node('tui-desktop');
+var $author$project$Samples$Desktop$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(44),
+			$author$project$TeaUI$Attr$height(17)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$desktop,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$height(9)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Notes'),
+							$author$project$TeaUI$Attr$x(0),
+							$author$project$TeaUI$Attr$y(0),
+							$author$project$TeaUI$Attr$width(24),
+							$author$project$TeaUI$Attr$height(6)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'floating layout')
+						])),
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Tools'),
+							$author$project$TeaUI$Attr$x(18),
+							$author$project$TeaUI$Attr$y(3),
+							$author$project$TeaUI$Attr$width(26),
+							$author$project$TeaUI$Attr$height(6)
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'drag the title bar')
+						])),
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Help'),
+							A2($author$project$TeaUI$Attr$bool, 'isMinimized', true)
+						]),
+					_List_Nil)
+				])),
+			A2(
+			$author$project$TeaUI$desktop,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$string, 'layout', 'tiled'),
+					$author$project$TeaUI$Attr$height(8)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Main')
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'tiled layout')
+						])),
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Stacked')
+						]),
+					_List_fromArray(
+						[
+							A2($author$project$TeaUI$text, _List_Nil, 'drag the border')
+						])),
+					A2(
+					$author$project$TeaUI$window,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$title('Minimized'),
+							A2($author$project$TeaUI$Attr$bool, 'isMinimized', true)
+						]),
+					_List_Nil)
+				]))
+		]));
+var $author$project$Samples$Desktop$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Desktop$view;
+		}
+	});
+var $author$project$Samples$ConsoleLog$view = $author$project$TeaUI$log(
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(36),
+			$author$project$TeaUI$Attr$height(5),
+			$author$project$TeaUI$Attr$logs(
+			_List_fromArray(
+				[
+					_Utils_Tuple2('log', 'Application ready'),
+					_Utils_Tuple2('info', 'Server started'),
+					_Utils_Tuple2('warn', 'Slow connection'),
+					_Utils_Tuple2('error', 'Retry needed\u000ACheck the network')
+				]))
+		]));
+var $author$project$Samples$ConsoleLog$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$ConsoleLog$view;
+		}
+	});
+var $author$project$TeaUI$collapsibleText = A2($author$project$TeaUI$withText, 'tui-collapsible-text', 'text');
+var $author$project$TeaUI$Attr$preview = $author$project$TeaUI$Attr$int('preview');
+var $author$project$Samples$CollapsibleText$view = A2(
+	$author$project$TeaUI$collapsibleText,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$preview(2),
+			$author$project$TeaUI$Attr$purpose('primary'),
+			$author$project$TeaUI$Attr$width(32),
+			$author$project$TeaUI$Attr$height(4)
+		]),
+	'Deployment summary\u000A3 checks passed\u000ANo warnings found\u000AReady to release');
+var $author$project$Samples$CollapsibleText$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$CollapsibleText$view;
+		}
+	});
+var $author$project$TeaUI$collapsible = F2(
+	function (attributes, _v0) {
+		var expanded = _v0.J;
+		var collapsed = _v0.I;
+		return A3(
+			$author$project$TeaUI$node,
+			'tui-collapsible',
+			attributes,
+			_List_fromArray(
+				[collapsed, expanded]));
+	});
+var $author$project$TeaUI$Attr$isCollapsed = $author$project$TeaUI$Attr$bool('isCollapsed');
+var $author$project$TeaUI$Attr$showCollapsed = $author$project$TeaUI$Attr$bool('showCollapsed');
+var $author$project$Samples$Collapsible$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(32),
+			$author$project$TeaUI$Attr$height(8),
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$collapsible,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$isCollapsed(true),
+					$author$project$TeaUI$Attr$preview(2)
+				]),
+			{
+				I: A2($author$project$TeaUI$text, _List_Nil, 'Two-line preview\u000AClick to expand\u000AHidden preview line'),
+				J: A2($author$project$TeaUI$text, _List_Nil, 'Hidden expanded content')
+			}),
+			A2(
+			$author$project$TeaUI$collapsible,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$isCollapsed(false)
+				]),
+			{
+				I: A2($author$project$TeaUI$text, _List_Nil, 'Replaced preview'),
+				J: A2($author$project$TeaUI$text, _List_Nil, 'Expanded content\u000AClick to collapse')
+			}),
+			A2(
+			$author$project$TeaUI$collapsible,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$isCollapsed(false),
+					$author$project$TeaUI$Attr$showCollapsed(true)
+				]),
+			{
+				I: A2($author$project$TeaUI$text, _List_Nil, 'Summary stays visible'),
+				J: A2($author$project$TeaUI$text, _List_Nil, 'Additional details')
+			})
+		]));
+var $author$project$Samples$Collapsible$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Collapsible$view;
+		}
+	});
+var $author$project$Samples$Checkbox$Changed = $elm$core$Basics$identity;
+var $author$project$Samples$Checkbox$view = function (value) {
+	return $author$project$TeaUI$checkbox(
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$title(
+				'Notifications: ' + (value ? 'on' : 'off')),
+				$author$project$TeaUI$Attr$boolValue(value),
+				$author$project$TeaUI$Attr$purpose('primary'),
+				$author$project$TeaUI$Attr$width(24),
+				$author$project$TeaUI$Attr$height(1),
+				$author$project$TeaUI$Events$onCheck($elm$core$Basics$identity)
+			]));
+};
+var $author$project$Samples$Checkbox$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(false, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, _v4) {
+				var value = _v3;
+				return _Utils_Tuple2(value, $elm$core$Platform$Cmd$none);
+			}),
+		aI: $author$project$Samples$Checkbox$view
+	});
+var $author$project$TeaUI$canvas = function (attributes) {
+	return A3($author$project$TeaUI$node, 'elm-canvas', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$CanvasOp = $elm$core$Basics$identity;
+var $author$project$TeaUI$Attr$canvasOp = F2(
+	function (name, args) {
+		return A2(
+			$elm$json$Json$Encode$list,
+			$elm$core$Basics$identity,
+			A2(
+				$elm$core$List$cons,
+				$elm$json$Json$Encode$string(name),
+				A2($elm$core$List$map, $elm$json$Json$Encode$int, args)));
+	});
+var $author$project$TeaUI$Attr$canvasCircle = F2(
+	function (_v0, radius) {
+		var cx = _v0.a;
+		var cy = _v0.b;
+		return A2(
+			$author$project$TeaUI$Attr$canvasOp,
+			'circle',
+			_List_fromArray(
+				[cx, cy, radius]));
+	});
+var $author$project$TeaUI$Attr$canvasLine = F2(
+	function (_v0, _v1) {
+		var x0 = _v0.a;
+		var y0 = _v0.b;
+		var x1 = _v1.a;
+		var y1 = _v1.b;
+		return A2(
+			$author$project$TeaUI$Attr$canvasOp,
+			'line',
+			_List_fromArray(
+				[x0, y0, x1, y1]));
+	});
+var $author$project$TeaUI$Attr$canvasOps = function (ops) {
+	return A2(
+		$author$project$TeaUI$Attr$json,
+		'ops',
+		A2(
+			$elm$json$Json$Encode$list,
+			function (_v0) {
+				var op = _v0;
+				return op;
+			},
+			ops));
+};
+var $author$project$TeaUI$Attr$canvasRect = function (r) {
+	return A2(
+		$author$project$TeaUI$Attr$canvasOp,
+		'rect',
+		_List_fromArray(
+			[r.aK, r.aL, r.aJ, r.ao]));
+};
+var $author$project$Samples$Canvas$view = $author$project$TeaUI$canvas(
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(24),
+			$author$project$TeaUI$Attr$height(8),
+			$author$project$TeaUI$Attr$canvasOps(
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$canvasRect(
+					{ao: 32, aJ: 48, aK: 0, aL: 0}),
+					A2(
+					$author$project$TeaUI$Attr$canvasLine,
+					_Utils_Tuple2(0, 31),
+					_Utils_Tuple2(47, 0)),
+					A2(
+					$author$project$TeaUI$Attr$canvasCircle,
+					_Utils_Tuple2(24, 16),
+					10)
+				]))
+		]));
+var $author$project$Samples$Canvas$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Canvas$view;
+		}
+	});
+var $author$project$TeaUI$callout = $author$project$TeaUI$node('tui-callout');
+var $author$project$Samples$Callout$view = A2(
+	$author$project$TeaUI$callout,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$title('Note'),
+			$author$project$TeaUI$Attr$purpose('primary')
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Remember to save your work.')
+		]));
+var $author$project$Samples$Callout$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Callout$view;
+		}
+	});
+var $author$project$Samples$Calendar$TimeZoneLoaded = function (a) {
+	return {$: 2, a: a};
+};
+var $elm$time$Time$Name = function (a) {
+	return {$: 0, a: a};
+};
+var $elm$time$Time$Offset = function (a) {
+	return {$: 1, a: a};
+};
+var $elm$time$Time$Zone = F2(
+	function (a, b) {
+		return {$: 0, a: a, b: b};
+	});
+var $elm$time$Time$customZone = $elm$time$Time$Zone;
+var $elm$time$Time$here = _Time_here(0);
+var $elm$time$Time$Posix = $elm$core$Basics$identity;
+var $elm$time$Time$millisToPosix = $elm$core$Basics$identity;
+var $elm$time$Time$flooredDiv = F2(
+	function (numerator, denominator) {
+		return $elm$core$Basics$floor(numerator / denominator);
+	});
+var $elm$time$Time$posixToMillis = function (_v0) {
+	var millis = _v0;
+	return millis;
+};
+var $elm$time$Time$toAdjustedMinutesHelp = F3(
+	function (defaultOffset, posixMinutes, eras) {
+		toAdjustedMinutesHelp:
+		while (true) {
+			if (!eras.b) {
+				return posixMinutes + defaultOffset;
+			} else {
+				var era = eras.a;
+				var olderEras = eras.b;
+				if (_Utils_cmp(era.L, posixMinutes) < 0) {
+					return posixMinutes + era._;
+				} else {
+					var $temp$defaultOffset = defaultOffset,
+						$temp$posixMinutes = posixMinutes,
+						$temp$eras = olderEras;
+					defaultOffset = $temp$defaultOffset;
+					posixMinutes = $temp$posixMinutes;
+					eras = $temp$eras;
+					continue toAdjustedMinutesHelp;
+				}
+			}
+		}
+	});
+var $elm$time$Time$toAdjustedMinutes = F2(
+	function (_v0, time) {
+		var defaultOffset = _v0.a;
+		var eras = _v0.b;
+		return A3(
+			$elm$time$Time$toAdjustedMinutesHelp,
+			defaultOffset,
+			A2(
+				$elm$time$Time$flooredDiv,
+				$elm$time$Time$posixToMillis(time),
+				60000),
+			eras);
+	});
+var $elm$time$Time$toCivil = function (minutes) {
+	var rawDay = A2($elm$time$Time$flooredDiv, minutes, 60 * 24) + 719468;
+	var era = (((rawDay >= 0) ? rawDay : (rawDay - 146096)) / 146097) | 0;
+	var dayOfEra = rawDay - (era * 146097);
+	var yearOfEra = ((((dayOfEra - ((dayOfEra / 1460) | 0)) + ((dayOfEra / 36524) | 0)) - ((dayOfEra / 146096) | 0)) / 365) | 0;
+	var dayOfYear = dayOfEra - (((365 * yearOfEra) + ((yearOfEra / 4) | 0)) - ((yearOfEra / 100) | 0));
+	var mp = (((5 * dayOfYear) + 2) / 153) | 0;
+	var month = mp + ((mp < 10) ? 3 : (-9));
+	var year = yearOfEra + (era * 400);
+	return {
+		S: (dayOfYear - ((((153 * mp) + 2) / 5) | 0)) + 1,
+		Z: month,
+		ae: year + ((month <= 2) ? 1 : 0)
+	};
+};
+var $elm$time$Time$toDay = F2(
+	function (zone, time) {
+		return $elm$time$Time$toCivil(
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).S;
+	});
+var $elm$core$Basics$modBy = _Basics_modBy;
+var $elm$time$Time$toHour = F2(
+	function (zone, time) {
+		return A2(
+			$elm$core$Basics$modBy,
+			24,
+			A2(
+				$elm$time$Time$flooredDiv,
+				A2($elm$time$Time$toAdjustedMinutes, zone, time),
+				60));
+	});
+var $elm$time$Time$toMinute = F2(
+	function (zone, time) {
+		return A2(
+			$elm$core$Basics$modBy,
+			60,
+			A2($elm$time$Time$toAdjustedMinutes, zone, time));
+	});
+var $elm$time$Time$utc = A2($elm$time$Time$Zone, 0, _List_Nil);
+var $author$project$Samples$Calendar$localMidnight = F2(
+	function (zone, noonMillis) {
+		var noon = $elm$time$Time$millisToPosix(noonMillis);
+		var elapsed = ((A2($elm$time$Time$toHour, zone, noon) * 60) + A2($elm$time$Time$toMinute, zone, noon)) * 60000;
+		var dayOffset = _Utils_eq(
+			A2($elm$time$Time$toDay, zone, noon),
+			A2($elm$time$Time$toDay, $elm$time$Time$utc, noon)) ? 0 : (-86400000);
+		return (noonMillis + dayOffset) - elapsed;
+	});
+var $author$project$Samples$Calendar$initialModel = function (zone) {
+	return {
+		s: A2($author$project$Samples$Calendar$localMidnight, zone, 1782734400000),
+		F: A2($author$project$Samples$Calendar$localMidnight, zone, 1780315200000)
+	};
+};
+var $elm$core$Task$Perform = $elm$core$Basics$identity;
+var $elm$core$Task$succeed = _Scheduler_succeed;
+var $elm$core$Task$init = $elm$core$Task$succeed(0);
+var $elm$core$Task$andThen = _Scheduler_andThen;
+var $elm$core$Task$map = F2(
+	function (func, taskA) {
+		return A2(
+			$elm$core$Task$andThen,
+			function (a) {
+				return $elm$core$Task$succeed(
+					func(a));
+			},
+			taskA);
+	});
+var $elm$core$Task$map2 = F3(
+	function (func, taskA, taskB) {
+		return A2(
+			$elm$core$Task$andThen,
+			function (a) {
+				return A2(
+					$elm$core$Task$andThen,
+					function (b) {
+						return $elm$core$Task$succeed(
+							A2(func, a, b));
+					},
+					taskB);
+			},
+			taskA);
+	});
+var $elm$core$Task$sequence = function (tasks) {
+	return A3(
+		$elm$core$List$foldr,
+		$elm$core$Task$map2($elm$core$List$cons),
+		$elm$core$Task$succeed(_List_Nil),
+		tasks);
+};
+var $elm$core$Platform$sendToApp = _Platform_sendToApp;
+var $elm$core$Task$spawnCmd = F2(
+	function (router, _v0) {
+		var task = _v0;
+		return _Scheduler_spawn(
+			A2(
+				$elm$core$Task$andThen,
+				$elm$core$Platform$sendToApp(router),
+				task));
+	});
+var $elm$core$Task$onEffects = F3(
+	function (router, commands, state) {
+		return A2(
+			$elm$core$Task$map,
+			function (_v0) {
+				return 0;
+			},
+			$elm$core$Task$sequence(
+				A2(
+					$elm$core$List$map,
+					$elm$core$Task$spawnCmd(router),
+					commands)));
+	});
+var $elm$core$Task$onSelfMsg = F3(
+	function (_v0, _v1, _v2) {
+		return $elm$core$Task$succeed(0);
+	});
+var $elm$core$Task$cmdMap = F2(
+	function (tagger, _v0) {
+		var task = _v0;
+		return A2($elm$core$Task$map, tagger, task);
+	});
+_Platform_effectManagers['Task'] = _Platform_createManager($elm$core$Task$init, $elm$core$Task$onEffects, $elm$core$Task$onSelfMsg, $elm$core$Task$cmdMap);
+var $elm$core$Task$command = _Platform_leaf('Task');
+var $elm$core$Task$perform = F2(
+	function (toMessage, task) {
+		return $elm$core$Task$command(
+			A2($elm$core$Task$map, toMessage, task));
+	});
+var $author$project$Samples$Calendar$update = F2(
+	function (msg, model) {
+		switch (msg.$) {
+			case 0:
+				var date = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{s: date}),
+					$elm$core$Platform$Cmd$none);
+			case 1:
+				var date = msg.a;
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{F: date}),
+					$elm$core$Platform$Cmd$none);
+			default:
+				var zone = msg.a;
+				return _Utils_Tuple2(
+					$author$project$Samples$Calendar$initialModel(zone),
+					$elm$core$Platform$Cmd$none);
+		}
+	});
+var $author$project$Samples$Calendar$DateChanged = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Samples$Calendar$VisibleDateChanged = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$TeaUI$calendar = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-calendar', attributes, _List_Nil);
+};
+var $author$project$TeaUI$Attr$dateProp = F2(
+	function (name, millis) {
+		return A2(
+			$author$project$TeaUI$Attr$json,
+			name,
+			$elm$json$Json$Encode$object(
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						'$teaui',
+						$elm$json$Json$Encode$string('date')),
+						_Utils_Tuple2(
+						'ms',
+						$elm$json$Json$Encode$int(millis))
+					])));
+	});
+var $author$project$TeaUI$Attr$date = $author$project$TeaUI$Attr$dateProp('date');
+var $author$project$TeaUI$Events$onVisibleDate = function (toMsg) {
+	return A2(
+		$author$project$TeaUI$Events$on,
+		'onChangeVisible',
+		A2($elm$json$Json$Decode$map, toMsg, $elm$json$Json$Decode$int));
+};
+var $author$project$TeaUI$Attr$visibleDate = $author$project$TeaUI$Attr$dateProp('visibleDate');
+var $author$project$Samples$Calendar$view = function (model) {
+	return $author$project$TeaUI$calendar(
+		_List_fromArray(
+			[
+				$author$project$TeaUI$Attr$date(model.s),
+				$author$project$TeaUI$Attr$visibleDate(model.F),
+				A2(
+				$author$project$TeaUI$Events$on,
+				'onChange',
+				A2($elm$json$Json$Decode$map, $author$project$Samples$Calendar$DateChanged, $elm$json$Json$Decode$int)),
+				$author$project$TeaUI$Events$onVisibleDate($author$project$Samples$Calendar$VisibleDateChanged)
+			]));
+};
+var $author$project$Samples$Calendar$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(
+					$author$project$Samples$Calendar$initialModel($elm$time$Time$utc),
+					A2($elm$core$Task$perform, $author$project$Samples$Calendar$TimeZoneLoaded, $elm$time$Time$here));
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: $author$project$Samples$Calendar$update,
+		aI: $author$project$Samples$Calendar$view
+	});
+var $author$project$Samples$Button$Clicked = 0;
+var $author$project$TeaUI$button = $author$project$TeaUI$node('tui-button');
 var $author$project$Samples$Button$view = function (clicks) {
 	return A2(
 		$author$project$TeaUI$button,
@@ -4625,17 +9754,505 @@ var $author$project$Samples$Button$view = function (clicks) {
 };
 var $author$project$Samples$Button$main = $author$project$TeaUI$program(
 	{
-		Q: F2(
+		aq: F2(
 			function (_v0, _v1) {
 				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
 			}),
-		_: function (_v2) {
+		aB: function (_v2) {
 			return $elm$core$Platform$Sub$none;
 		},
-		ad: F2(
+		aG: F2(
 			function (_v3, clicks) {
 				return _Utils_Tuple2(clicks + 1, $elm$core$Platform$Cmd$none);
 			}),
-		af: $author$project$Samples$Button$view
+		aI: $author$project$Samples$Button$view
 	});
-_Platform_export({'Samples':{'Button':{'init':$author$project$Samples$Button$main($elm$json$Json$Decode$value)(0)},'Text':{'init':$author$project$Samples$Text$main($elm$json$Json$Decode$value)(0)}}});}(this));
+var $author$project$TeaUI$breadcrumb = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-breadcrumb', attributes, _List_Nil);
+};
+var $author$project$Samples$Breadcrumb$view = $author$project$TeaUI$breadcrumb(
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$Attr$json,
+			'items',
+			A2(
+				$elm$json$Json$Encode$list,
+				function (title) {
+					return $elm$json$Json$Encode$object(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'title',
+								$elm$json$Json$Encode$string(title))
+							]));
+				},
+				_List_fromArray(
+					['Home', 'Products', 'Electronics'])))
+		]));
+var $author$project$Samples$Breadcrumb$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Breadcrumb$view;
+		}
+	});
+var $author$project$Samples$Box$view = A2(
+	$author$project$TeaUI$box,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$border('rounded'),
+			$author$project$TeaUI$Attr$title('Greeting'),
+			A2($author$project$TeaUI$Attr$bool, 'highlight', true),
+			$author$project$TeaUI$Attr$location('center'),
+			$author$project$TeaUI$Attr$width(24),
+			$author$project$TeaUI$Attr$height(5)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Hello from a box!')
+		]));
+var $author$project$Samples$Box$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Box$view;
+		}
+	});
+var $author$project$Samples$BarChart$view = $author$project$TeaUI$barChart(
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$points(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(0, 2),
+					_Utils_Tuple2(1, 4),
+					_Utils_Tuple2(2, 6),
+					_Utils_Tuple2(3, 8)
+				])),
+			A2($author$project$TeaUI$Attr$int, 'barWidth', 2)
+		]));
+var $author$project$Samples$BarChart$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$BarChart$view;
+		}
+	});
+var $author$project$TeaUI$badge = A2($author$project$TeaUI$withText, 'tui-badge', 'text');
+var $author$project$Samples$Badge$view = A2(
+	$author$project$TeaUI$badge,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$purpose('proceed')
+		]),
+	'Ready');
+var $author$project$Samples$Badge$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Badge$view;
+		}
+	});
+var $author$project$TeaUI$autoLegend = function (attributes) {
+	return A3($author$project$TeaUI$node, 'tui-auto-legend', attributes, _List_Nil);
+};
+var $author$project$Samples$AutoLegend$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(48),
+			$author$project$TeaUI$Attr$height(4),
+			$author$project$TeaUI$Attr$gap(1)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$zstack,
+			_List_Nil,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$input(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$value('Search docs')
+						])),
+					$author$project$TeaUI$hotKey(
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$hotKey('C-c'),
+							A2($author$project$TeaUI$Attr$string, 'label', 'Quit')
+						]))
+				])),
+			$author$project$TeaUI$autoLegend(_List_Nil)
+		]));
+var $author$project$Samples$AutoLegend$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$AutoLegend$view;
+		}
+	});
+var $author$project$TeaUI$at = $author$project$TeaUI$node('tui-at');
+var $author$project$Samples$At$view = A2(
+	$author$project$TeaUI$zstack,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(28),
+			$author$project$TeaUI$Attr$height(5)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('top-left')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Start')
+				])),
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('top-right')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Ready')
+				])),
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('center')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'TeaUI')
+				])),
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('bottom-left')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Help')
+				])),
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('bottom-right')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Exit')
+				]))
+		]));
+var $author$project$Samples$At$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$At$view;
+		}
+	});
+var $author$project$Samples$Alignment$view = A2(
+	$author$project$TeaUI$alignmentScope,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(40),
+			$author$project$TeaUI$Attr$height(6)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$placement,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$placeLeft(
+					$author$project$TeaUI$Attr$edge(0)),
+					$author$project$TeaUI$Attr$placeRight(
+					A2($author$project$TeaUI$Attr$alignedTo, 'cards', -1))
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$text,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$Attr$wrap(true)
+						]),
+					'This text stops one column before the widest card.')
+				])),
+			A2(
+			$author$project$TeaUI$at,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$location('top-right')
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$author$project$TeaUI$stackDown,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$author$project$TeaUI$alignment(
+							_List_fromArray(
+								[
+									$author$project$TeaUI$Attr$alignmentPoint('cards')
+								])),
+							A2(
+							$author$project$TeaUI$stackLeft,
+							_List_Nil,
+							_List_fromArray(
+								[
+									A2(
+									$author$project$TeaUI$box,
+									_List_Nil,
+									_List_fromArray(
+										[
+											A2($author$project$TeaUI$text, _List_Nil, 'Ready')
+										]))
+								])),
+							A2(
+							$author$project$TeaUI$stackLeft,
+							_List_Nil,
+							_List_fromArray(
+								[
+									A2(
+									$author$project$TeaUI$box,
+									_List_Nil,
+									_List_fromArray(
+										[
+											A2($author$project$TeaUI$text, _List_Nil, 'Next step')
+										]))
+								]))
+						]))
+				]))
+		]));
+var $author$project$Samples$Alignment$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Alignment$view;
+		}
+	});
+var $author$project$TeaUI$align = $author$project$TeaUI$node('tui-align');
+var $author$project$TeaUI$alignRow = $author$project$TeaUI$node('tui-align-row');
+var $author$project$Samples$Align$view = A2(
+	$author$project$TeaUI$align,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$width(21),
+			$author$project$TeaUI$Attr$height(4)
+		]),
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'TeaUI project details'),
+			A2(
+			$author$project$TeaUI$alignRow,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Name'),
+					A2($author$project$TeaUI$text, _List_Nil, 'TeaUI')
+				])),
+			A2(
+			$author$project$TeaUI$alignRow,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Language'),
+					A2($author$project$TeaUI$text, _List_Nil, 'TypeScript')
+				])),
+			A2(
+			$author$project$TeaUI$alignRow,
+			_List_Nil,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Status'),
+					A2($author$project$TeaUI$text, _List_Nil, 'Ready')
+				]))
+		]));
+var $author$project$Samples$Align$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Align$view;
+		}
+	});
+var $author$project$TeaUI$alert = $author$project$TeaUI$node('tui-alert');
+var $author$project$Samples$Alert$view = A2(
+	$author$project$TeaUI$stackDown,
+	_List_Nil,
+	_List_fromArray(
+		[
+			A2($author$project$TeaUI$text, _List_Nil, 'Document editor'),
+			A2(
+			$author$project$TeaUI$alert,
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$Attr$bool, 'visible', true),
+					$author$project$TeaUI$Attr$title('Unsaved changes'),
+					$author$project$TeaUI$Attr$purpose('secondary')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Save before closing this document.')
+				]))
+		]));
+var $author$project$Samples$Alert$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Alert$view;
+		}
+	});
+var $author$project$TeaUI$accordion = $author$project$TeaUI$node('tui-accordion');
+var $author$project$TeaUI$accordionSection = $author$project$TeaUI$node('tui-accordion-section');
+var $author$project$Samples$Accordion$view = A2(
+	$author$project$TeaUI$accordion,
+	_List_fromArray(
+		[
+			$author$project$TeaUI$Attr$multiple(false),
+			$author$project$TeaUI$Attr$width(30),
+			$author$project$TeaUI$Attr$height(5)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$author$project$TeaUI$accordionSection,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title('Overview'),
+					$author$project$TeaUI$Attr$isOpen(true)
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Hello, world!')
+				])),
+			A2(
+			$author$project$TeaUI$accordionSection,
+			_List_fromArray(
+				[
+					$author$project$TeaUI$Attr$title('Details')
+				]),
+			_List_fromArray(
+				[
+					A2($author$project$TeaUI$text, _List_Nil, 'Click to reveal details.')
+				]))
+		]));
+var $author$project$Samples$Accordion$main = $author$project$TeaUI$program(
+	{
+		aq: F2(
+			function (_v0, _v1) {
+				return _Utils_Tuple2(0, $elm$core$Platform$Cmd$none);
+			}),
+		aB: function (_v2) {
+			return $elm$core$Platform$Sub$none;
+		},
+		aG: F2(
+			function (_v3, model) {
+				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			}),
+		aI: function (_v4) {
+			return $author$project$Samples$Accordion$view;
+		}
+	});
+_Platform_export({'Samples':{'Accordion':{'init':$author$project$Samples$Accordion$main($elm$json$Json$Decode$value)(0)},'Zstack':{'init':$author$project$Samples$Zstack$main($elm$json$Json$Decode$value)(0)},'Window':{'init':$author$project$Samples$Window$main($elm$json$Json$Decode$value)(0)},'Tree':{'init':$author$project$Samples$Tree$main($elm$json$Json$Decode$value)(0)},'TrackMouse':{'init':$author$project$Samples$TrackMouse$main($elm$json$Json$Decode$value)(0)},'ToggleGroup':{'init':$author$project$Samples$ToggleGroup$main($elm$json$Json$Decode$value)(0)},'Toggle':{'init':$author$project$Samples$Toggle$main($elm$json$Json$Decode$value)(0)},'Text':{'init':$author$project$Samples$Text$main($elm$json$Json$Decode$value)(0)},'Tabs':{'init':$author$project$Samples$Tabs$main($elm$json$Json$Decode$value)(0)},'Table':{'init':$author$project$Samples$Table$main($elm$json$Json$Decode$value)(0)},'Stack':{'init':$author$project$Samples$Stack$main($elm$json$Json$Decode$value)(0)},'Spinner':{'init':$author$project$Samples$Spinner$main($elm$json$Json$Decode$value)(0)},'Space':{'init':$author$project$Samples$Space$main($elm$json$Json$Decode$value)(0)},'Slider':{'init':$author$project$Samples$Slider$main($elm$json$Json$Decode$value)(0)},'Skeleton':{'init':$author$project$Samples$Skeleton$main($elm$json$Json$Decode$value)(0)},'Separator':{'init':$author$project$Samples$Separator$main($elm$json$Json$Decode$value)(0)},'ScrollableList':{'init':$author$project$Samples$ScrollableList$main($elm$json$Json$Decode$value)(0)},'Scrollable':{'init':$author$project$Samples$Scrollable$main($elm$json$Json$Decode$value)(0)},'RadioGroup':{'init':$author$project$Samples$RadioGroup$main($elm$json$Json$Decode$value)(0)},'Radio':{'init':$author$project$Samples$Radio$main($elm$json$Json$Decode$value)(0)},'Progress':{'init':$author$project$Samples$Progress$main($elm$json$Json$Decode$value)(0)},'Pressable':{'init':$author$project$Samples$Pressable$main($elm$json$Json$Decode$value)(0)},'Plot':{'init':$author$project$Samples$Plot$main($elm$json$Json$Decode$value)(0)},'Placement':{'init':$author$project$Samples$Placement$main($elm$json$Json$Decode$value)(0)},'Pane':{'init':$author$project$Samples$Pane$main($elm$json$Json$Decode$value)(0)},'Page':{'init':$author$project$Samples$Page$main($elm$json$Json$Decode$value)(0)},'Mouse':{'init':$author$project$Samples$Mouse$main($elm$json$Json$Decode$value)(0)},'Modal':{'init':$author$project$Samples$Modal$main($elm$json$Json$Decode$value)(0)},'Logo':{'init':$author$project$Samples$Logo$main($elm$json$Json$Decode$value)(0)},'Log':{'init':$author$project$Samples$Log$main($elm$json$Json$Decode$value)(0)},'LineChart':{'init':$author$project$Samples$LineChart$main($elm$json$Json$Decode$value)(0)},'Legend':{'init':$author$project$Samples$Legend$main($elm$json$Json$Decode$value)(0)},'Keyboard':{'init':$author$project$Samples$Keyboard$main($elm$json$Json$Decode$value)(0)},'Input':{'init':$author$project$Samples$Input$main($elm$json$Json$Decode$value)(0)},'Hotkey':{'init':$author$project$Samples$Hotkey$main($elm$json$Json$Decode$value)(0)},'Header':{'init':$author$project$Samples$Header$main($elm$json$Json$Decode$value)(0)},'Grid':{'init':$author$project$Samples$Grid$main($elm$json$Json$Decode$value)(0)},'Geometry':{'init':$author$project$Samples$Geometry$main($elm$json$Json$Decode$value)(0)},'Form':{'init':$author$project$Samples$Form$main($elm$json$Json$Decode$value)(0)},'FontStyle':{'init':$author$project$Samples$FontStyle$main($elm$json$Json$Decode$value)(0)},'Dropdown':{'init':$author$project$Samples$Dropdown$main($elm$json$Json$Decode$value)(0)},'Drawer':{'init':$author$project$Samples$Drawer$main($elm$json$Json$Decode$value)(0)},'Digits':{'init':$author$project$Samples$Digits$main($elm$json$Json$Decode$value)(0)},'Desktop':{'init':$author$project$Samples$Desktop$main($elm$json$Json$Decode$value)(0)},'ConsoleLog':{'init':$author$project$Samples$ConsoleLog$main($elm$json$Json$Decode$value)(0)},'CollapsibleText':{'init':$author$project$Samples$CollapsibleText$main($elm$json$Json$Decode$value)(0)},'Collapsible':{'init':$author$project$Samples$Collapsible$main($elm$json$Json$Decode$value)(0)},'Checkbox':{'init':$author$project$Samples$Checkbox$main($elm$json$Json$Decode$value)(0)},'Canvas':{'init':$author$project$Samples$Canvas$main($elm$json$Json$Decode$value)(0)},'Callout':{'init':$author$project$Samples$Callout$main($elm$json$Json$Decode$value)(0)},'Calendar':{'init':$author$project$Samples$Calendar$main($elm$json$Json$Decode$value)(0)},'Button':{'init':$author$project$Samples$Button$main($elm$json$Json$Decode$value)(0)},'Breadcrumb':{'init':$author$project$Samples$Breadcrumb$main($elm$json$Json$Decode$value)(0)},'Box':{'init':$author$project$Samples$Box$main($elm$json$Json$Decode$value)(0)},'BarChart':{'init':$author$project$Samples$BarChart$main($elm$json$Json$Decode$value)(0)},'Badge':{'init':$author$project$Samples$Badge$main($elm$json$Json$Decode$value)(0)},'AutoLegend':{'init':$author$project$Samples$AutoLegend$main($elm$json$Json$Decode$value)(0)},'At':{'init':$author$project$Samples$At$main($elm$json$Json$Decode$value)(0)},'Alignment':{'init':$author$project$Samples$Alignment$main($elm$json$Json$Decode$value)(0)},'Align':{'init':$author$project$Samples$Align$main($elm$json$Json$Decode$value)(0)},'Alert':{'init':$author$project$Samples$Alert$main($elm$json$Json$Decode$value)(0)}}});}(this));

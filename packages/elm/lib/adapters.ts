@@ -4,9 +4,11 @@ import {
   createView,
   Grid,
   type GridColumn,
+  Input,
   LineChart,
   ScrollableList,
   Size,
+  Style,
   Table,
   Text,
   Tree,
@@ -293,6 +295,64 @@ function setGridColumns(grid: Grid, columns: GridColumn[] | undefined) {
   }
 }
 
+/**
+ * `TeaUI.input` with `TeaUI.Attr.formatStyle`: draws the text in that style,
+ * as a `format` function that adds SGR codes would.
+ */
+const inputAdapter: Adapter = {
+  create(props) {
+    return new Input(inputProps(props) as any)
+  },
+  update(view, props) {
+    view.update(inputProps(props))
+  },
+}
+
+function inputProps({formatStyle, ...props}: Props): Props {
+  if (!(formatStyle instanceof Style)) {
+    return props
+  }
+  return {
+    ...props,
+    format: (text: string) => formatStyle.toSGR(Style.NONE, text),
+  }
+}
+
+/**
+ * `TeaUI.plot` with `TeaUI.Attr.yLabelFormat`: the y-axis labels, as the
+ * `yLabels` function would format them.
+ */
+interface LabelFormat {
+  decimals?: number
+  hideBelow?: number | null
+  prefix?: string
+  suffix?: string
+}
+
+const plotAdapter: Adapter = {
+  create(props) {
+    const view = createView('tui-plot', plotProps(props))!
+    return view
+  },
+  update(view, props) {
+    view.update(plotProps(props))
+  },
+}
+
+function plotProps({yLabelFormat, ...props}: Props): Props {
+  const format = yLabelFormat as LabelFormat | undefined
+  if (!format) {
+    return props
+  }
+  return {
+    ...props,
+    yLabels: (value: number) =>
+      format.hideBelow != null && value < format.hideBelow
+        ? null
+        : `${format.prefix ?? ''}${value.toFixed(format.decimals ?? 0)}${format.suffix ?? ''}`,
+  }
+}
+
 const ADAPTERS: Record<string, Adapter> = {
   'elm-text': textAdapter,
   'elm-table': tableAdapter,
@@ -303,4 +363,6 @@ const ADAPTERS: Record<string, Adapter> = {
   'elm-bar-chart': barChartAdapter,
   'elm-line-chart': lineChartAdapter,
   'tui-grid': gridAdapter,
+  'tui-input': inputAdapter,
+  'tui-plot': plotAdapter,
 }

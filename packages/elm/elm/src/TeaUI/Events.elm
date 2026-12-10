@@ -5,7 +5,7 @@ module TeaUI.Events exposing
     , onSelectIndex, onHighlightIndex, onSelectRow, onSelectValue, onSelectValues, onSelectionChange, onSort
     , onToggle, onMinimize, onMaximize, onMove, onWindowResize, onLayout, onOffsetChange
     , onDateRange, onVisibleDate, onSubmitForm
-    , KeyEvent, onKey, decodeKeyEvent
+    , KeyEvent, onKey, onPressKey, decodeKeyEvent
     , MouseEvent, onMouse, decodeMouseEvent
     )
 
@@ -49,7 +49,7 @@ never reach your program.
 
 # Keyboard and mouse
 
-@docs KeyEvent, onKey, decodeKeyEvent
+@docs KeyEvent, onKey, onPressKey, decodeKeyEvent
 @docs MouseEvent, onMouse, decodeMouseEvent
 
 -}
@@ -335,9 +335,12 @@ onSubmitForm toMsg =
 -- KEYBOARD AND MOUSE
 
 
-{-| -}
+{-| A key: `name` is the key (`"a"`, `"return"`, `"escape"`), `full` adds
+the modifiers (`"C-a"`), and `char` is the character it types, if any.
+-}
 type alias KeyEvent =
     { name : String
+    , full : String
     , char : String
     , ctrl : Bool
     , alt : Bool
@@ -349,8 +352,9 @@ type alias KeyEvent =
 {-| -}
 decodeKeyEvent : Decoder KeyEvent
 decodeKeyEvent =
-    Decode.map6 KeyEvent
+    Decode.map7 KeyEvent
         (Decode.field "name" Decode.string)
+        (Decode.oneOf [ Decode.field "full" Decode.string, Decode.field "name" Decode.string ])
         (Decode.oneOf [ Decode.field "char" Decode.string, Decode.succeed "" ])
         (flag "ctrl")
         (flag "alt")
@@ -363,11 +367,18 @@ flag name =
     Decode.oneOf [ Decode.field name Decode.bool, Decode.succeed False ]
 
 
-{-| A `TeaUI.keyboard` or `TeaUI.hotKey` key event.
+{-| A key that a `TeaUI.keyboard`'s children did not handle.
 -}
 onKey : (KeyEvent -> msg) -> Attribute msg
 onKey toMsg =
     on "onKey" (Decode.map toMsg decodeKeyEvent)
+
+
+{-| A `TeaUI.hotKey` was pressed, with the key event (`onPress` ignores it).
+-}
+onPressKey : (KeyEvent -> msg) -> Attribute msg
+onPressKey toMsg =
+    on "onPress" (Decode.map toMsg decodeKeyEvent)
 
 
 {-| -}

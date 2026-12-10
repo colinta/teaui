@@ -269,6 +269,11 @@ export class ElmHost {
       const {props} = this.#props(instance, node, ack)
       instance.view = adapter.create(props, childViews)
       this.#placeChildren(instance, [], childViews)
+      if (childViews.length) {
+        // some props only apply once there are children (a Page's
+        // activeIndex, a Tabs' selected tab)
+        adapter.update(instance.view, props, childViews)
+      }
     }
 
     if (node.id !== undefined) {

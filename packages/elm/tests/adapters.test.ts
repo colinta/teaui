@@ -186,4 +186,62 @@ describe('adapters', () => {
       expect(view.columns).toEqual([{align: 'center'}, {}])
     })
   })
+
+  describe('tui-input formatStyle', () => {
+    it('draws the text in the style, without changing the value', () => {
+      const h = mountHost({width: 12, height: 1})
+      h.render({
+        t: 'tui-input',
+        id: 'input',
+        p: {value: 'styled', formatStyle: {$teaui: 'style', bold: true}},
+      })
+      expect(h.text()).toBe('styled')
+      expect(h.t.terminal.styleOf('styled')?.bold).toBe(true)
+      expect(h.input('input').value).toBe('styled')
+    })
+  })
+
+  describe('tui-plot yLabelFormat', () => {
+    it('formats and hides y-axis labels', () => {
+      const h = mountHost({width: 24, height: 6})
+      h.render({
+        t: 'tui-plot',
+        p: {
+          yLabelFormat: {decimals: 1, hideBelow: 2, prefix: '$', suffix: 'k'},
+        },
+        c: [
+          {
+            t: 'elm-bar-chart',
+            p: {
+              data: [
+                [0, 1],
+                [1, 4],
+              ],
+            },
+          },
+        ],
+      })
+      const text = h.text()
+      expect(text).toContain('$4.0k')
+      expect(text).not.toContain('$1.0k')
+      expect(text).not.toMatch(/\$0/)
+    })
+  })
+
+  describe('props that need children', () => {
+    it("applies a new Page's activeIndex once its sections are added", () => {
+      const h = mountHost({width: 20, height: 4})
+      h.render({
+        t: 'tui-page',
+        p: {activeIndex: 1},
+        c: [
+          {t: 'tui-page-section', p: {title: 'One'}, c: [text('first page')]},
+          {t: 'tui-page-section', p: {title: 'Two'}, c: [text('second page')]},
+        ],
+      })
+      h.t.tick(1000)
+      h.t.render()
+      expect(h.text()).toContain('second page')
+    })
+  })
 })

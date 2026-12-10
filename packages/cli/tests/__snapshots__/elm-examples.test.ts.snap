@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Elm examples > 'tree' renders 1`] = `
+"Project                       
+├─╴▹src                       
+├─╴▹assets                    
+└──╴package.json              
+                              
+                              
+                              
+                              
+                              
+                              "
+`;
