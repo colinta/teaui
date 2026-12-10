@@ -458,6 +458,9 @@ importers:
       vitest:
         specifier: 4.1.11
         version: 4.1.11(@types/node@20.17.6)(vite@7.3.1(@types/node@20.17.6)(jiti@1.21.7)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+      xhr2:
+        specifier: ^0.2.1
+        version: 0.2.1
 
   packages/image:
     dependencies:
@@ -6624,6 +6627,10 @@ packages:
   xdg-basedir@5.1.0:
     resolution: {integrity: sha512-GCPAHLvrIH13+c0SuacwvRYj2SxJXQ4kaVTT5xgL3kPrz56XxkF21IGhjSE1+W0aw7gpBWRGXLCPnPby6lSpmQ==}
     engines: {node: '>=12'}
+
+  xhr2@0.2.1:
+    resolution: {integrity: sha512-sID0rrVCqkVNUn8t6xuv9+6FViXjUVXq8H5rWOH2rz9fDNQEd4g0EA2XlcEdJXRz5BMEn4O1pJFdT+z4YHhoWw==, tarball: https://registry.npmjs.org/xhr2/-/xhr2-0.2.1.tgz}
+    engines: {node: '>= 6'}
 
   xml-js@1.6.11:
     resolution: {integrity: sha512-7rVi2KMfwfWFl+GpPg6m80IVMWXLRjO+PxTq7V2CDhoGak0wzYzFgUY2m4XJ47OGdXd8eLE8EmwfAmdjw7lC1g==}
@@ -13970,6 +13977,8 @@ snapshots:
       is-wsl: 3.1.1
 
   xdg-basedir@5.1.0: {}
+
+  xhr2@0.2.1: {}
 
   xml-js@1.6.11:
     dependencies:
