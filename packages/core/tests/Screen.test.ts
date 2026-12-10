@@ -1,4 +1,5 @@
 import type {InputEvent as TermInputEvent} from '@teaui/term'
+import {FullscreenTerminal, InlineTerminal, Terminal} from '@teaui/term'
 import {afterEach, describe, expect, test, vi} from 'vitest'
 import type {SystemEvent} from '../lib/events/index.js'
 import {Input} from '../lib/components/Input.js'
@@ -16,47 +17,108 @@ afterEach(() => {
 })
 
 describe('Screen.start', () => {
-  test('awaits asynchronous setup before constructing the root view', async () => {
-    let finishSetup: () => void = () => {}
-    const setup = vi
-      .spyOn(TerminalProgram.prototype, 'setup')
-      .mockImplementation(
-        () =>
-          new Promise<void>(resolve => {
-            finishSetup = resolve
-          }),
-      )
+  test('starts input before constructing the root view, and stops it if construction fails', async () => {
+    const startInput = vi
+      .spyOn(TerminalProgram.prototype, 'startInput')
+      .mockImplementation(() => {})
+    const enterDisplay = vi.spyOn(TerminalProgram.prototype, 'enterDisplay')
     const teardown = vi
       .spyOn(TerminalProgram.prototype, 'teardown')
       .mockImplementation(() => {})
     const constructionError = new Error('view construction failed')
+    let inputWasStarted = false
     const constructView = vi.fn(async (): Promise<never> => {
+      inputWasStarted = startInput.mock.calls.length === 1
       throw constructionError
     })
 
-    const start = Screen.start(constructView, {quitChar: false})
-    await Promise.resolve()
-
-    expect(setup).toHaveBeenCalledOnce()
-    expect(constructView).not.toHaveBeenCalled()
-
-    finishSetup()
-    await expect(start).rejects.toBe(constructionError)
-    expect(constructView).toHaveBeenCalledOnce()
+    await expect(Screen.start(constructView, {quitChar: false})).rejects.toBe(
+      constructionError,
+    )
+    expect(inputWasStarted).toBe(true)
+    expect(enterDisplay).not.toHaveBeenCalled()
     expect(teardown).toHaveBeenCalledOnce()
   })
 
-  test('tears down the program when setup fails', async () => {
-    const setupError = new Error('setup failed')
-    vi.spyOn(TerminalProgram.prototype, 'setup').mockRejectedValue(setupError)
+  test('tears down the program when starting input fails', async () => {
+    const inputError = new Error('no input')
+    vi.spyOn(TerminalProgram.prototype, 'startInput').mockImplementation(() => {
+      throw inputError
+    })
     const teardown = vi
       .spyOn(TerminalProgram.prototype, 'teardown')
       .mockImplementation(() => {})
 
-    await expect(Screen.start()).rejects.toBe(setupError)
+    await expect(Screen.start()).rejects.toBe(inputError)
 
     expect(teardown).toHaveBeenCalledOnce()
   })
+})
+
+describe('Screen.start input and display', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  /** A terminal that is never written to, with a stdin that records raw mode. */
+  function fakeStreams() {
+    const stdout = {
+      columns: 40,
+      rows: 10,
+      isTTY: true,
+      write: () => true,
+      on() {},
+      removeListener() {},
+    }
+    const stdin = {
+      isTTY: true,
+      isRaw: false,
+      setRawMode(raw: boolean) {
+        this.isRaw = raw
+      },
+      resume() {},
+      pause() {},
+      on() {},
+      removeListener() {},
+    }
+    // reserving inline rows asks the terminal for the cursor position
+    vi.spyOn(Terminal.prototype, 'reserveRows').mockResolvedValue({x: 0, y: 0})
+    return {stdin, terminal: {stdout, stdin} as any}
+  }
+
+  test.each([
+    {name: 'fullscreen', display: {mode: 'fullscreen' as const}},
+    {name: 'inline', display: {mode: 'inline' as const, height: 3}},
+    {
+      name: 'natural inline',
+      display: {mode: 'inline' as const, height: 'natural' as const},
+    },
+  ])(
+    '$name: the view constructor runs with raw input, and the terminal is set up once',
+    async ({display}) => {
+      const {stdin, terminal} = fakeStreams()
+      const setups = [
+        vi.spyOn(FullscreenTerminal.prototype, 'setup'),
+        vi.spyOn(InlineTerminal.prototype, 'setup'),
+      ]
+      let rawDuringConstructor: boolean | undefined
+      const [screen] = await Screen.start(
+        () => {
+          rawDuringConstructor = stdin.isRaw
+          return new Root({child: new Text({text: 'hi'})})
+        },
+        {display, terminal, exit() {}, quitChar: false},
+      )
+
+      expect(rawDuringConstructor).toBe(true)
+      expect(
+        setups.reduce((count, setup) => count + setup.mock.calls.length, 0),
+      ).toBe(1)
+
+      screen.exit()
+      expect(stdin.isRaw).toBe(false)
+    },
+  )
 })
 
 describe('Screen lifecycle', () => {
@@ -216,10 +278,10 @@ describe('TerminalProgram display options', () => {
     )
     vi.spyOn(program.terminal, 'flushWrites').mockReturnValue(program.terminal)
 
-    await program.setup()
+    program.startInput()
     expect(reserveRows).not.toHaveBeenCalled()
 
-    await program.setupRootView(new Text({text: 'first\nsecond'}))
+    await program.enterDisplay(new Text({text: 'first\nsecond'}))
 
     expect(program.display).toEqual({
       mode: 'inline',
@@ -264,7 +326,7 @@ describe('TerminalProgram display options', () => {
       .mockReturnValue(program.terminal)
     const input = new Input({value: 'first', multiline: true})
 
-    await program.setupRootView(input)
+    await program.enterDisplay(input)
     const screen = new Screen(program, input)
     screen.start()
     reserveRows.mockClear()
@@ -346,7 +408,7 @@ describe('TerminalProgram display options', () => {
       (_, index) => `line ${index}`,
     ).join('\n')
 
-    await program.setupRootView(new Text({text: lines}))
+    await program.enterDisplay(new Text({text: lines}))
 
     expect(program.rows).toBe(program.terminal.size.rows)
     expect(program.display).toEqual(
@@ -421,7 +483,7 @@ describe('TerminalProgram display options', () => {
     const enterFullscreen = vi.spyOn(program.terminal, 'enterFullscreen')
     const clear = vi.spyOn(program.terminal, 'clear')
 
-    await program.setup()
+    await program.enterDisplay(new Text())
 
     expect(startInput).toHaveBeenCalledOnce()
     expect(reserveRows).toHaveBeenCalledWith(9, undefined, expect.any(Function))
@@ -444,7 +506,7 @@ describe('TerminalProgram display options', () => {
       .mockReturnValue(program.terminal)
     vi.spyOn(program.terminal, 'flushWrites').mockReturnValue(program.terminal)
 
-    await program.setup()
+    await program.enterDisplay(new Text())
 
     expect(enterApplication).toHaveBeenCalledWith({
       mouse: false,
@@ -481,7 +543,7 @@ describe('TerminalProgram display options', () => {
     const clear = vi.spyOn(program.terminal, 'clear')
     const exitFullscreen = vi.spyOn(program.terminal, 'exitFullscreen')
 
-    await program.setup()
+    await program.enterDisplay(new Text())
     flushWrites.mockClear()
     program.teardown()
 
@@ -489,7 +551,9 @@ describe('TerminalProgram display options', () => {
     expect(moveTo).toHaveBeenCalledWith(0, 0)
     expect(clearRows).toHaveBeenCalledWith(9)
     expect(flushWrites).toHaveBeenCalledOnce()
-    expect(stopInput).toHaveBeenCalledOnce()
+    // the terminal stops input, and TerminalProgram makes sure (it is a no-op
+    // the second time)
+    expect(stopInput).toHaveBeenCalled()
     expect(clear).not.toHaveBeenCalled()
     expect(exitFullscreen).not.toHaveBeenCalled()
     expect(exitApplication.mock.invocationCallOrder[0]).toBeLessThan(
@@ -522,7 +586,7 @@ describe('TerminalProgram display options', () => {
     vi.spyOn(program.terminal, 'flushWrites').mockReturnValue(program.terminal)
     vi.spyOn(program.terminal, 'stopInput').mockReturnValue(program.terminal)
 
-    await program.setup()
+    await program.enterDisplay(new Text())
     program.teardown()
 
     expect(saveCursor).toHaveBeenCalledOnce()

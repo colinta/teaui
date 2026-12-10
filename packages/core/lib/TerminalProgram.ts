@@ -31,8 +31,7 @@ export type ResolvedScreenDisplay =
  */
 export class TerminalProgram implements Program {
   #terminal: ApplicationTerminal
-  #naturalHeightView?: View
-  #usesNaturalHeight = false
+  #rootView?: View
   readonly display: ResolvedScreenDisplay
 
   constructor(
@@ -41,7 +40,6 @@ export class TerminalProgram implements Program {
   ) {
     if (display.mode === 'inline') {
       const height = display.height
-      this.#usesNaturalHeight = height === 'natural'
       const terminal = new InlineTerminal({
         ...terminalOptions,
         height:
@@ -91,26 +89,35 @@ export class TerminalProgram implements Program {
 
   // --- Lifecycle ---
 
-  setup(): void | Promise<void> {
-    if (this.#usesNaturalHeight) {
-      return
-    }
+  /**
+   * Start reading input (raw mode), without entering the display. The view
+   * constructor of `Screen.start` runs after this, so it can talk to the
+   * terminal: write to it, and read replies with `onceRawData`.
+   */
+  startInput(): void {
+    this.#terminal.startInput()
+  }
+
+  /**
+   * Enter the display: the alternate screen, or the inline region. A
+   * natural-height region is as tall as `rootView`'s natural height, so the
+   * display can only be entered once the root view exists.
+   */
+  enterDisplay(rootView: View): void | Promise<void> {
+    this.#rootView = rootView
     return this.#terminal.setup()
   }
 
-  /** Complete deferred inline setup once the root view is available to measure. */
-  setupRootView(rootView: View): void | Promise<void> {
-    // setup() already set up the terminal, unless the height is natural: then
-    // reserving the region's rows has to wait until the root can be measured
-    if (!this.#usesNaturalHeight) {
-      return
-    }
-    this.#naturalHeightView = rootView
-    return this.#terminal.setup()
-  }
-
+  /**
+   * Leave the display and stop reading input. Also stops input that was
+   * started without entering the display (a view constructor threw).
+   */
   teardown(): void {
-    this.#terminal.teardown()
+    try {
+      this.#terminal.teardown()
+    } finally {
+      this.#terminal.stopInput()
+    }
   }
 
   get isUpdatingRegion(): boolean {
@@ -171,8 +178,7 @@ export class TerminalProgram implements Program {
 
   #naturalHeight(columns: number, rows: number): number {
     const height =
-      this.#naturalHeightView?.naturalSize(new Size(columns, rows)).height ??
-      rows
+      this.#rootView?.naturalSize(new Size(columns, rows)).height ?? rows
     return Math.max(1, Math.min(rows, Math.ceil(height)))
   }
 }

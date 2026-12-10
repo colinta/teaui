@@ -101,12 +101,6 @@ export interface EventSource {
  */
 export interface Program extends SGRTerminal, EventSource {
   /**
-   * Prepare the terminal for application mode (e.g. configure the display,
-   * enable mouse, hide cursor). Called once before the first render.
-   */
-  setup(): void | Promise<void>
-
-  /**
    * Restore the terminal to its original state (e.g. exit alt buffer,
    * show cursor). Called when the screen stops.
    */

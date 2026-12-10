@@ -124,7 +124,7 @@ export class Screen {
     let screen: Screen | undefined
 
     try {
-      await program.setup()
+      program.startInput()
 
       const rootView =
         viewConstructor instanceof View
@@ -139,7 +139,7 @@ export class Screen {
         rootView.screenDisplayWillStart(opts.display ?? FULLSCREEN)
       }
 
-      await program.setupRootView(rootView)
+      await program.enterDisplay(rootView)
 
       const startedScreen = new Screen(program, rootView, {exit: opts.exit})
       screen = startedScreen

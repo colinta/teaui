@@ -41,7 +41,6 @@ export class HeadlessProgram implements Program {
 
   // --- Program lifecycle ---
 
-  setup(): void {}
   teardown(): void {}
   async refreshHeight() {
     return false
