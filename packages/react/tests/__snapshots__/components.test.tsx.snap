@@ -1,11 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`component wrappers > complex containers > Grid passes columns to the core Grid 1`] = `
-"┌───────┬──────────┐
-│ short │ a much l │
-└───────┴──────────┘"
-`;
-
 exports[`component wrappers > complex containers > Grid renders Grid.Row children as cells > header 1`] = `
 "┏━━━━━━━━┳━━━━━┓
 ┃ Name   ┃ Qty ┃
