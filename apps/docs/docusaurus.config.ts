@@ -88,6 +88,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.vsDark,
       darkTheme: prismThemes.vsDark,
+      additionalLanguages: ['elm'],
     },
   } satisfies Preset.ThemeConfig,
 }

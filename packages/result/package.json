@@ -2,7 +2,7 @@
   "name": "@teaui/result",
   "description": "Dependency-free Result types and constructors",
   "author": "Colin T.A. Gray <colinta@colinta.com>",
-  "version": "1.32.30",
+  "version": "1.32.31",
   "license": "MIT",
   "type": "module",
   "repository": {

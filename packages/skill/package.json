@@ -2,7 +2,7 @@
   "name": "@teaui/skill",
   "description": "Agent skill for building fullscreen TeaUI applications with React and TypeScript",
   "author": "Colin T.A. Gray <colinta@colinta.com>",
-  "version": "1.32.30",
+  "version": "1.32.31",
   "license": "MIT",
   "repository": {
     "type": "git",
