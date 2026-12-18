@@ -14,7 +14,7 @@ export default function watchExamplesPlugin(): Plugin {
 
     async loadContent() {
       try {
-        execSync('pnpm screenshots', {
+        execSync('bun run screenshots', {
           cwd: DOCS_ROOT,
           stdio: 'inherit',
         })

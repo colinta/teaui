@@ -20,7 +20,6 @@ const IGNORED_DIRECTORIES = new Set(['node_modules', '.dist', 'dist', '.git'])
 const CHECKSUM_FILE = '.sum'
 const BUILD_OUTPUT_DIRECTORY = '.dist'
 const SHARED_PACKAGE_NAME = '@teaui/shared'
-const WORKSPACE_MANIFEST = 'pnpm-workspace.yaml'
 
 async function fileExists(filePath) {
   try {
@@ -146,16 +145,14 @@ async function findWorkspaceRoot(startDir) {
   let currentDir = await fs.promises.realpath(startDir)
 
   while (true) {
-    const workspaceManifest = path.join(currentDir, WORKSPACE_MANIFEST)
-    if (await fileExists(workspaceManifest)) {
+    const packageJson = await readPackageJson(currentDir).catch(() => null)
+    if (packageJson && Array.isArray(packageJson.workspaces)) {
       return currentDir
     }
 
     const parentDir = path.dirname(currentDir)
     if (parentDir === currentDir) {
-      throw new Error(
-        `Could not find ${WORKSPACE_MANIFEST} starting from ${startDir}`,
-      )
+      throw new Error(`Could not find workspace root starting from ${startDir}`)
     }
 
     currentDir = parentDir
@@ -181,14 +178,6 @@ async function resolveInstalledDependencyDir(projectDir, packageName) {
 }
 
 async function ensureWorkspaceInstall(projectDir) {
-  const packageNodeModules = path.join(projectDir, 'node_modules')
-  if (!(await directoryExists(packageNodeModules))) {
-    const workspaceRoot = await findWorkspaceRoot(projectDir)
-    console.info(`Installing workspace dependencies from ${workspaceRoot}`)
-    execSync('pnpm install', {stdio: 'inherit', cwd: workspaceRoot})
-    return true
-  }
-
   const packageJson = await readPackageJson(projectDir)
   for (const dependencyName of installDependencyNames(packageJson)) {
     const dependencyDir = await resolveInstalledDependencyDir(
@@ -204,7 +193,7 @@ async function ensureWorkspaceInstall(projectDir) {
     console.info(
       `Installing workspace dependencies from ${workspaceRoot} because ${dependencyName} is missing`,
     )
-    execSync('pnpm install', {stdio: 'inherit', cwd: workspaceRoot})
+    execSync('bun install', {stdio: 'inherit', cwd: workspaceRoot})
     return true
   }
 
@@ -292,7 +281,7 @@ async function buildProject(projectDir) {
   }
 
   console.info('Changes detected')
-  execSync('pnpm _build', {stdio: 'inherit', cwd: projectDir})
+  execSync('bun run _build', {stdio: 'inherit', cwd: projectDir})
 
   // The checksum only hashes source files (.dist is ignored), so building
   // doesn't change it — reuse the value `compare()` already computed instead

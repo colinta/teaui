@@ -195,7 +195,7 @@ The site uses a **Zenburn** color palette, forced dark mode only, with
 The GitHub Actions workflow (`.github/workflows/docs.yml`) runs on push to
 `main` or manual trigger:
 
-1. Install dependencies (`pnpm install --frozen-lockfile`)
+1. Install dependencies (`bun install --frozen-lockfile`)
 2. Build `@teaui/term` (zero-dep terminal library)
 3. Build `@teaui/core` (depends on term)
 4. Build `@teaui/react` (depends on core)
@@ -207,4 +207,4 @@ The GitHub Actions workflow (`.github/workflows/docs.yml`) runs on push to
 1. Create `examples/{name}.example.tsx` with a default-exported `App` component
 2. Add the render size to `examples/specs.ts`
 3. Use `<Example name="{name}" />` in the component's `.mdx` file
-4. Run `pnpm docs` to verify locally
+4. Run `bun run docs` to verify locally

@@ -5,7 +5,7 @@ import type {TreeNode} from '../lib/protocol.js'
 import {mountHost} from './harness.js'
 
 /**
- * The fixtures are trees encoded by the Elm half (`pnpm fixtures`); render
+ * The fixtures are trees encoded by the Elm half (`bun run fixtures`); render
  * them with the JS half, so that both agree on the JSON.
  */
 const fixtures = Object.entries(readFixtures() as Record<string, string>).map(

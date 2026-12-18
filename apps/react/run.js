@@ -19,7 +19,7 @@ if (!name) {
   for (const d of demos) {
     console.info(`  ${d}`)
   }
-  console.info(`\nUsage: pnpm demo <name> [args...]`)
+  console.info(`\nUsage: bun run demo <name> [args...]`)
   process.exit(0)
 }
 
@@ -56,7 +56,7 @@ async function buildWorkspaceProjects() {
   const buildOrder = await getWorkspaceBuildOrder(__dirname)
 
   for (const projectDir of buildOrder) {
-    execSync('pnpm build', {stdio: 'inherit', cwd: projectDir})
+    execSync('bun run build', {stdio: 'inherit', cwd: projectDir})
   }
 }
 

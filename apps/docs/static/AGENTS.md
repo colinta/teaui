@@ -9,10 +9,10 @@ Prefer `@teaui/cli`; do not hand-build project scaffolding unless the applicatio
 ### React application (preferred)
 
 ```bash
-pnpm dlx @teaui/cli create my-app --framework react
+bunx @teaui/cli create my-app --framework react
 cd my-app
-pnpm install
-pnpm start
+bun install
+bun run start
 ```
 
 The generated project includes React, TypeScript, `@teaui/core`, and `@teaui/react`. Build the interface with components from `@teaui/react`, keep application state in normal React hooks, and call `run(<App />)` once at the entry point. Call `interceptConsoleLog()` before `run()` so writes to stdout do not corrupt the fullscreen UI.
@@ -22,10 +22,10 @@ The generated project includes React, TypeScript, `@teaui/core`, and `@teaui/rea
 Use the non-React template only when direct ownership of the view tree is useful:
 
 ```bash
-pnpm dlx @teaui/cli create my-app --framework none
+bunx @teaui/cli create my-app --framework none
 cd my-app
-pnpm install
-pnpm start
+bun install
+bun run start
 ```
 
 Create `View` instances from `@teaui/core`, compose them under a `Root`, and start the application with `Screen.start()`.
@@ -35,8 +35,8 @@ Create `View` instances from `@teaui/core`, compose them under a `Root`, and sta
 Install the runtime packages and React types:
 
 ```bash
-pnpm add @teaui/core @teaui/react react
-pnpm add -D @types/react typescript
+bun add @teaui/core @teaui/react react
+bun add -d @types/react typescript
 ```
 
 Use a TypeScript configuration with JSX enabled and an entry point like this:

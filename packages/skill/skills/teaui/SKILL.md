@@ -25,15 +25,15 @@ TeaUI is a curses-style **fullscreen** terminal UI framework for TypeScript. You
 ### Scaffold a new app (easiest)
 
 ```bash
-pnpm install @teaui/cli
+bun add @teaui/cli
 teaui create my-app --framework react   # -f react
-# or:  npx @teaui/cli create my-app -f react
+# or:  bunx @teaui/cli create my-app -f react
 ```
 
 ### Manual install into an existing project
 
 ```bash
-pnpm install @teaui/core @teaui/react react @types/react
+bun add @teaui/core @teaui/react react @types/react
 ```
 
 `tsconfig.json` needs JSX + ESM-friendly settings:
@@ -58,9 +58,9 @@ pnpm install @teaui/core @teaui/react react @types/react
 Run it (either compile with `tsc` then `node .dist/index.js`, or run directly):
 
 ```bash
-npx tsx index.tsx      # run TS directly
+bunx tsx index.tsx      # run TS directly
 # or
-pnpm tsc && node .dist/index.js
+bunx tsc && node .dist/index.js
 ```
 
 Press **Ctrl-C** to exit (configurable).

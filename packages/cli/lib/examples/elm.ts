@@ -6,7 +6,7 @@ import {type ElmModules, loadElm, run, type Running} from '@teaui/elm'
 /**
  * The Elm examples. Each is a `TeaUI.program` in
  * `samples/elm/Samples/<module>.elm`, compiled into `samples/elm/samples.js`
- * by `pnpm elm-samples`.
+ * by `bun run elm-samples`.
  */
 export interface ElmExample {
   module: string
@@ -118,7 +118,7 @@ export async function captureElmExample(example: ElmExample): Promise<string> {
   const main = Elm.Samples?.[example.module]
   if (!main) {
     throw new Error(
-      `The Elm examples do not include Samples.${example.module}. Run pnpm elm-samples.`,
+      `The Elm examples do not include Samples.${example.module}. Run bun run elm-samples.`,
     )
   }
 

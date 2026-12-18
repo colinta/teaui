@@ -423,7 +423,7 @@ return (
   layout while both card widths change.
 - Include natural-width versus stretched placement examples and a vertical pin.
 - Document direct-child scope rules, errors, probe-safe custom views, and limits.
-- Run `pnpm run build`, `pnpm run test`, and `pnpm run format`; inspect formatting
+- Run `bun run build`, `bun run test`, and `bun run format`; inspect formatting
   changes before any commit.
 
 ## Acceptance tests

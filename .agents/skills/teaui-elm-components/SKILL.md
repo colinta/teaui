@@ -79,7 +79,7 @@ the user-facing API.
      `WIDTH`/`HEIGHT` in `samples/<name>.ts`. Add `isFocused: true` or
      `tick: ms` if the React capture focuses the screen or advances
      animations.
-   - **Rebuild the bundle:** run `pnpm --filter @teaui/cli elm-samples` and
+   - **Rebuild the bundle:** run `bun --filter @teaui/cli elm-samples` and
      commit `samples/elm/samples.js`; the CLI runs it without a compiler.
    - **Parity:** the test renders the Elm and React examples and compares
      their plain text. If a difference can't be avoided, add the component
@@ -94,11 +94,11 @@ the user-facing API.
      it with `h.t.sendKey`/`sendMouse` and read `h.sent`.
    - **Contract fixture:** add the element to
      `packages/elm/fixtures/src/Fixtures.elm`, then run
-     `pnpm --filter @teaui/elm fixtures`. The host renders every fixture in
+     `bun --filter @teaui/elm fixtures`. The host renders every fixture in
      `tests/contract.test.ts`, which keeps the Elm encoder and the host in
      agreement.
    - **Elm-side logic:** if you add any, test it in
-     `packages/elm/elm/tests/` (`pnpm --filter @teaui/elm test:elm`).
+     `packages/elm/elm/tests/` (`bun --filter @teaui/elm test:elm`).
 7. **Docs:** add what Elm can't do to "Limitations" in
    `packages/elm/README.md` (mirrored in `apps/docs/docs/elm.mdx`).
 
@@ -162,12 +162,12 @@ nix shell nixpkgs#elmPackages.elm nixpkgs#elmPackages.elm-test nixpkgs#elmPackag
 Then run:
 
 ```bash
-pnpm --filter @teaui/core build && pnpm --filter @teaui/elm build
-pnpm --filter @teaui/cli elm-samples          # after changing Elm examples
-pnpm --filter @teaui/elm fixtures             # after changing Fixtures.elm or the encoder
-pnpm --filter @teaui/elm format:elm && pnpm --filter @teaui/elm check:elm
-pnpm --filter @teaui/elm test:elm             # elm-test
-pnpm format && pnpm check && pnpm test        # with elm working: nothing skipped
+bun --filter @teaui/core build && bun --filter @teaui/elm build
+bun --filter @teaui/cli elm-samples          # after changing Elm examples
+bun --filter @teaui/elm fixtures             # after changing Fixtures.elm or the encoder
+bun --filter @teaui/elm format:elm && bun --filter @teaui/elm check:elm
+bun --filter @teaui/elm test:elm             # elm-test
+bun run format && bun run check && bun run test # with elm working: nothing skipped
 ```
 
 While writing an Elm example, render it alone and compare it with React:

@@ -33,5 +33,5 @@ This package participates in the TeaUI workspace's version bumps and release pub
 
 ```bash
 npm login --registry=https://registry.npmjs.org
-pnpm --filter @teaui/skill publish --access public --registry=https://registry.npmjs.org --no-git-checks
+bun --cwd packages/skill publish --access public --registry=https://registry.npmjs.org
 ```

@@ -20,28 +20,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          version: 12.6.0
+          bun-version: 1.2.0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: pnpm
+          cache: bun
 
-      - run: pnpm install --frozen-lockfile
+      - run: bun install --frozen-lockfile
 
       - name: Build term package
-        run: pnpm -C packages/term build
+        run: bun --cwd packages/term build
 
       - name: Build core package
-        run: pnpm -C packages/core build
+        run: bun --cwd packages/core build
 
       - name: Build react package
-        run: pnpm -C packages/react build
+        run: bun --cwd packages/react build
 
       - name: Build docs (screenshots + docusaurus)
-        run: pnpm -C apps/docs build
+        run: bun --cwd apps/docs build
 
       - uses: actions/upload-pages-artifact@v3
         with:

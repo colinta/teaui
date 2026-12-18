@@ -44,7 +44,7 @@ msg`, not `effect -> Cmd msg`: queries (`measure`) must be visible to the
   `formatStyle` (for `format`), and a plot's `yLabelFormat` (for `yLabels`).
 - **`once` mode** ignores `NO_COLOR`: it disables color, not interaction.
 - **Tests that need the compiler** (`e2e/`, the fixture and sample-bundle
-  checks) skip, with a warning, when `elm` does not run. `pnpm test:elm` runs
+  checks) skip, with a warning, when `elm` does not run. `bun run test:elm` runs
   `elm-test`. The CLI's compiled Elm examples (`samples.js`) are committed.
 - **`TeaUI.lazy`** is not implemented: memoizing on reference equality needs
   kernel code, which only `elm/*` packages may have. Encoding is fast enough
@@ -422,21 +422,21 @@ Things outside `packages/elm` that change:
 - `.gitignore`: add `elm-stuff/`.
 - `shared/check.js`: add `.elm` to `HASHABLE_EXTENSIONS` only if a build step
   ever reads Elm sources.
-- `pnpm-workspace.yaml`: `allowBuilds` may need `elm`, `elm-format`, and
-  `elm-test` if pnpm blocks their install scripts.
+- Root `package.json`: `trustedDependencies` may need `elm`, `elm-format`,
+  and `elm-test` if Bun blocks their install scripts.
 
-`shared/bump.js` bumps every `packages/*/package.json`, and `pnpm -r publish`
+`shared/bump.js` bumps every `packages/*/package.json`, and `bun run ci:publish`
 publishes every package that is not private. Keep `"private": true` until Colin
 has done the first publish by hand:
 
 ```bash
 npm login
-pnpm --filter @teaui/elm publish --access public
+bun --cwd packages/elm publish --access public
 ```
 
 ## Phases
 
-Each phase ends with `pnpm format && pnpm check && pnpm test` passing, per
+Each phase ends with `bun run format && bun run check && bun run test` passing, per
 `AGENTS.md`.
 
 ### Phase 0: spike (throwaway, in `/tmp`, not committed)
@@ -454,7 +454,7 @@ Answer these and write the answers into the table at the top of this document:
 4. Is a render delivered inside `app.ports.teauiIn.send(...)`? What about a
    second update in the same tick, for example from `Time.every`?
 5. Can a port module live in a second `source-directories` entry under
-   `node_modules`, including through pnpm's symlinks?
+   `node_modules`, including through Bun's workspace symlinks?
 6. Does core `Text` render SGR embedded in `text`?
 7. Is a port that no Elm code uses missing from `app.ports`?
 8. Does `Time.every` fire under Node, and does its render reach the host?
@@ -547,9 +547,9 @@ without doing either.
 | Contract   | committed fixtures    | to refresh  | Both halves agree on the JSON                         |
 | End to end | vitest in `e2e/`      | yes         | A compiled program renders and responds               |
 
-Root `pnpm test` runs `vitest run` with no root config, so it picks up every
+Root `bun run test` runs `vitest run` with no root config, so it picks up every
 `*.test.ts` in the repository. Either name e2e files so they are not matched and
-give them their own script, or accept that `pnpm test` needs the Elm compiler.
+give them their own script, or accept that `bun run test` needs the Elm compiler.
 That is open question 2.
 
 Follow the repository's test rules: prefer `toMatchSnapshot()`, and check each
@@ -559,7 +559,7 @@ test fails when the behavior it names is broken.
 
 1. Move the element table into `@teaui/core` (recommended), or copy it into
    `@teaui/elm` with a parity test?
-2. Should tests that need the Elm compiler run as part of `pnpm test`? On a
+2. Should tests that need the Elm compiler run as part of `bun run test`? On a
    machine that blocks `elm`, that makes the pre-commit check impossible.
 3. Should Elm become a third framework in the CLI examples, or get its own
    examples?
@@ -571,15 +571,15 @@ test fails when the behavior it names is broken.
 
 ```bash
 git fetch origin && git switch elm
-pnpm install
-pnpm build && pnpm test          # baseline, before any change
+bun install
+bun run build && bun run test # baseline, before any change
 
 mkdir -p /tmp/teaui-elm-spike && cd /tmp/teaui-elm-spike
-npm init -y && npm install elm elm-test elm-format
-npx elm --version                # 0.19.1
+bun init -y && bun add elm elm-test elm-format
+bunx elm --version               # 0.19.1
 ```
 
-If `npx elm --version` is killed or blocked, stop. Nothing after Phase 1 can be
+If `bunx elm --version` is killed or blocked, stop. Nothing after Phase 1 can be
 verified without it.
 
 ## References

@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const buildOrder = await getWorkspaceBuildOrder(__dirname)
 for (const projectDir of buildOrder) {
-  execSync('pnpm build', {stdio: 'inherit', cwd: projectDir})
+  execSync('bun run build', {stdio: 'inherit', cwd: projectDir})
 }
 
 execSync('node --enable-source-maps .dist/main.js', {

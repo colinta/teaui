@@ -35,9 +35,9 @@
     ".dist/"
   ],
   "scripts": {
-    "prepublishOnly": "pnpm build",
+    "prepublishOnly": "bun run build",
     "clean": "rm -rf .dist/",
-    "_build": "pnpm clean && pnpm tsc && pnpm tsc -p tsconfig.react.json",
+    "_build": "bun run clean && bunx tsc && bunx tsc -p tsconfig.react.json",
     "build": "node ../../shared/check.js",
     "test": "vitest run",
     "test:watch": "vitest"

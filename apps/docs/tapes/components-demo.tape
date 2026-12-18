@@ -10,7 +10,7 @@ Set Width 80
 Set Height 30
 Set Theme "Builtin Dark"
 
-Type "npx tsx apps/demos/components.ts --no-log"
+Type "bunx tsx apps/demos/components.ts --no-log"
 Enter
 Sleep 2s
 

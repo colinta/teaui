@@ -1,23 +1,45 @@
 {
   "private": true,
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "bun@1.2.0",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*",
+    "shared"
+  ],
+  "trustedDependencies": [
+    "esbuild",
+    "node-pty",
+    "sharp"
   ],
   "scripts": {
-    "test": "pnpm vitest run",
-    "docs": "pnpm -C apps/docs start",
-    "demo": "pnpm -C apps/demos demo",
-    "log-viewer": "pnpm -C apps/log-viewer demo",
-    "react": "pnpm -C apps/react demo",
-    "react:dev": "pnpm -C apps/react dev",
-    "build": "pnpm --filter './packages/*' -r --if-present build",
-    "ci:prepublish:build": "pnpm build",
-    "ci:publish": "pnpm -r publish --access public --no-git-checks",
+    "test": "bunx vitest run",
+    "docs": "bun --cwd apps/docs run start",
+    "demo": "bun --cwd apps/demos run demo",
+    "log-viewer": "bun --cwd apps/log-viewer run demo",
+    "react": "bun --cwd apps/react run demo",
+    "react:dev": "bun --cwd apps/react run dev",
+    "build": "bun run --filter './packages/*' --if-present build",
+    "ci:prepublish:build": "bun run build",
+    "ci:publish": "node shared/publish.js --access public",
     "bump": "node shared/bump.js",
     "clean": "rm -rf packages/*/.dist apps/*/.dist",
     "format": "oxfmt && oxlint --fix",
     "check": "oxfmt --check && oxlint"
+  },
+  "overrides": {
+    "@eslint/plugin-kit@<0.2.3": ">=0.2.3",
+    "@eslint/plugin-kit@<0.3.4": ">=0.3.4",
+    "ajv@<6.14.0": ">=6.14.0",
+    "brace-expansion@>=1.0.0 <=1.1.11": ">=1.1.12",
+    "brace-expansion@>=2.0.0 <=2.0.2": ">=2.0.2",
+    "js-yaml@<3.14.2": ">=3.14.2",
+    "js-yaml@>=4.0.0 <4.1.1": ">=4.1.1",
+    "lodash@>=4.0.0 <=4.17.22": ">=4.17.23",
+    "minimatch@<3.1.3": ">=3.1.3",
+    "minimatch@<3.1.4": ">=3.1.4",
+    "minimatch@>=9.0.0 <9.0.6": ">=9.0.6",
+    "minimatch@>=9.0.0 <9.0.7": ">=9.0.7",
+    "serialize-javascript@<=7.0.2": ">=7.0.3"
   },
   "devDependencies": {
     "@types/node": "^20.3.2",

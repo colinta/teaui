@@ -1,6 +1,6 @@
 port module Fixtures exposing (main)
 
-{-| Encodes sample views with the real Elm encoder. `pnpm fixtures` writes
+{-| Encodes sample views with the real Elm encoder. `bun run fixtures` writes
 them to `fixtures/*.json`, and the host's contract tests render the same
 files, so that both halves agree on the JSON.
 -}

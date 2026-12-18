@@ -7,16 +7,16 @@ maps JSX elements to core view components.
 ## Getting Started
 
 ```bash
-pnpm install
-pnpm -r build
+bun install
+bun run build
 ```
 
-Build order matters: `term` → `core` → `react` → apps. The `pnpm -r build`
+Build order matters: `term` → `core` → `react` → apps. The `bun run build`
 command handles this automatically.
 
 ### Code Formatting
 
-**Always run `pnpm run format` before committing.** The project uses
+**Always run `bun run format` before committing.** The project uses
 [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for formatting.
 
 ## Running Things
@@ -27,9 +27,9 @@ When creating a new component, you'll want to test it out using the OOP/core
 API. So these demos are the starting point for that work.
 
 ```bash
-pnpm demo              # list available demos
-pnpm demo buttons      # run a specific demo (fuzzy matching)
-pnpm demo tabl         # matches "table"
+bun run demo              # list available demos
+bun run demo buttons      # run a specific demo (fuzzy matching)
+bun run demo tabl         # matches "table"
 ```
 
 Demos live in `apps/demos/`. Each `.ts` file is a standalone demo using the
@@ -38,7 +38,7 @@ core API.
 ### React demo app
 
 ```bash
-pnpm react index
+bun run react index
 ```
 
 Opens a tabbed showcase of React components in the terminal.
@@ -47,10 +47,10 @@ Opens a tabbed showcase of React components in the terminal.
 
 ```bash
 cd apps/docs/
-pnpm start              # dev server at http://localhost:3000/teaui/
+bun run start              # dev server at http://localhost:3000/teaui/
 ```
 
-This also runs `pnpm screenshots` (generates terminal screenshots from examples)
+This also runs `bun run screenshots` (generates terminal screenshots from examples)
 then starts the Docusaurus dev server. See
 [`apps/docs/ARCHITECTURE.md`](apps/docs/ARCHITECTURE.md) for how the docs site
 builds and renders screenshots.
@@ -58,14 +58,14 @@ builds and renders screenshots.
 To regenerate screenshots without restarting the server:
 
 ```bash
-cd apps/docs && pnpm screenshots
+cd apps/docs && bun run screenshots
 ```
 
 ### Tests
 
 ```bash
-pnpm vitest run        # all tests
-pnpm vitest run packages/core   # just core tests
+bunx vitest run        # all tests
+bunx vitest run packages/core   # just core tests
 ```
 
 Use `testRender(view, {width, height})` from `@teaui/core` for headless

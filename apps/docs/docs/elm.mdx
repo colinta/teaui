@@ -78,9 +78,9 @@ The Elm sources ship inside the npm package. Add them to `elm.json`, and make
 Then build and run:
 
 ```bash
-npx teaui-elm build          # elm make src/Main.elm --output build/main.js
+bunx teaui-elm build          # elm make src/Main.elm --output build/main.js
 node run.mjs
-npx teaui-elm dev            # rebuild and restart run.mjs on every change
+bunx teaui-elm dev            # rebuild and restart run.mjs on every change
 ```
 
 `teaui-elm build --optimize` compiles with `elm make --optimize`. Both commands

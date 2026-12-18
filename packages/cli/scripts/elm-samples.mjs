@@ -4,8 +4,8 @@
 // committed, so that `teaui example <name> --elm` runs without an Elm
 // compiler.
 //
-//     pnpm elm-samples          # write the bundle
-//     pnpm elm-samples --check  # fail if it is out of date
+//     bun run elm-samples          # write the bundle
+//     bun run elm-samples --check  # fail if it is out of date
 
 import {execFileSync} from 'node:child_process'
 import {
@@ -53,7 +53,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bundle = compileSamples()
   if (process.argv.includes('--check')) {
     if (!existsSync(BUNDLE) || readFileSync(BUNDLE, 'utf8') !== bundle) {
-      console.error('samples.js is out of date. Run pnpm elm-samples.')
+      console.error('samples.js is out of date. Run bun run elm-samples.')
       process.exit(1)
     }
   } else {
