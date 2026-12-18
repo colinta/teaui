@@ -2,8 +2,8 @@
 // Encodes the sample views in fixtures/src/Fixtures.elm with the real Elm
 // encoder, and writes them to fixtures/*.json for the host's contract tests.
 //
-//     pnpm fixtures          # write the files
-//     pnpm fixtures --check  # fail if they are out of date
+//     bun run fixtures          # write the files
+//     bun run fixtures --check  # fail if they are out of date
 
 import {execFileSync} from 'node:child_process'
 import {mkdtempSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
@@ -49,7 +49,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       file => files[file] !== existing[file],
     )
     if (stale.length) {
-      console.error(`Out of date: ${stale.join(', ')}. Run pnpm fixtures.`)
+      console.error(`Out of date: ${stale.join(', ')}. Run bun run fixtures.`)
       process.exit(1)
     }
   } else {

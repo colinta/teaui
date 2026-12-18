@@ -15,7 +15,7 @@ The main library is in `packages/core`, powered by `packages/term` (which is ava
 
 ```
 # hot reload enabled:
-pnpm react:dev index
+bun run react:dev index
 ```
 
 <details>
@@ -70,7 +70,7 @@ import YAML from 'yaml'
 ###### [apps/demo/components.ts](https://github.com/colinta/teaui/blob/master/apps/demos/components.ts)
 
 ```
-pnpm demo components
+bun run demo components
 ```
 
 ![example of output](https://raw.githubusercontent.com/colinta/teaui/refs/heads/main/readme/components.png)
@@ -80,7 +80,7 @@ pnpm demo components
 ###### [apps/demo/colors.ts](https://github.com/colinta/teaui/blob/master/apps/demos/colors.ts)
 
 ```
-pnpm demo colors
+bun run demo colors
 ```
 
 ![example of output](https://raw.githubusercontent.com/colinta/teaui/refs/heads/main/readme/colors.png)
@@ -90,7 +90,7 @@ pnpm demo colors
 ###### [apps/demo/inputs.ts](https://github.com/colinta/teaui/blob/master/apps/demos/inputs.ts)
 
 ```
-pnpm demo inputs.ts
+bun run demo inputs.ts
 ```
 
 ![example of output](https://raw.githubusercontent.com/colinta/teaui/refs/heads/main/readme/inputs.png)
@@ -124,7 +124,7 @@ I'll use TypeScript's JSX support here, if you want to use something else go ahe
 ```
 
 ```bash
-pnpm install @teaui/core @teaui/react react @types/react
+bun add @teaui/core @teaui/react react @types/react
 ```
 
 ###### index.tsx
@@ -154,7 +154,7 @@ run(<App />)
 ```
 
 ```bash
-pnpm tsc
+bunx tsc
 node .dist/index.js
 ```
 

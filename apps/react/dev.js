@@ -20,7 +20,7 @@ if (!name) {
   for (const demo of demos) {
     console.info(`  ${demo}`)
   }
-  console.info('\nUsage: pnpm dev <name> [args...]')
+  console.info('\nUsage: bun run dev <name> [args...]')
   process.exit(0)
 }
 

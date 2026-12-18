@@ -23,9 +23,9 @@
     "url": "http://github.com/colinta/teaui/issues"
   },
   "scripts": {
-    "prepublishOnly": "pnpm build",
+    "prepublishOnly": "bun run build",
     "clean": "rm -rf .dist/",
-    "_build": "pnpm clean && pnpm tsc",
+    "_build": "bun run clean && bunx tsc",
     "build": "node ../../shared/check.js",
     "typecheck": "tsc -p tsconfig.check.json --noEmit",
     "test": "vitest run",

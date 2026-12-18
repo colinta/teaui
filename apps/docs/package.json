@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "screenshots": "tsx scripts/build-screenshots.ts",
-    "prebuild": "pnpm --filter '@teaui/react...' --filter '@teaui/code...' --filter '@teaui/image...' --filter '@teaui/web...' build && pnpm screenshots",
+    "prebuild": "bun --cwd ../.. build && bun run screenshots",
     "build": "docusaurus build",
-    "start": "pnpm screenshots && docusaurus start",
+    "start": "bun run screenshots && docusaurus start",
     "serve": "docusaurus serve",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

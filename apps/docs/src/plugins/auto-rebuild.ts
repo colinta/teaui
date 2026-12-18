@@ -4,7 +4,7 @@ import path from 'path'
 
 const MONOREPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..')
 const BUILD_CMD =
-  'pnpm --filter @teaui/term --filter @teaui/core --filter @teaui/react build'
+  'bun --filter @teaui/term --filter @teaui/core --filter @teaui/react build'
 const TEAUI_MODULE_RE = /Can't resolve '@teaui\//
 
 export default function autoRebuildPlugin(): Plugin {

@@ -116,7 +116,7 @@ describe('Elm examples', () => {
 
   const elm = findElm()
   it.skipIf(!elm)(
-    'the committed bundle is up to date (run pnpm elm-samples)',
+    'the committed bundle is up to date (run bun run elm-samples)',
     () => {
       expect(existsSync(BUNDLE)).toBe(true)
       expect(readFileSync(BUNDLE, 'utf8')).toBe(compileSamples(elm))

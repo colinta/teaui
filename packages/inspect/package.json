@@ -11,8 +11,8 @@
     ".dist/"
   ],
   "scripts": {
-    "prepublishOnly": "pnpm build",
-    "_build": "pnpm clean && pnpm tsc",
+    "prepublishOnly": "bun run build",
+    "_build": "bun run clean && bunx tsc",
     "build": "node ../../shared/check.js",
     "clean": "rm -rf .dist/"
   },

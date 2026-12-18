@@ -5,9 +5,9 @@ React custom renderer for [TeaUI](https://github.com/colinta/teaui). Write fulls
 ## Install
 
 ```bash
-pnpm install @teaui/core @teaui/react react
+bun add @teaui/core @teaui/react react
 # TypeScript users:
-pnpm install -D @types/react
+bun add -d @types/react
 ```
 
 ## Usage
@@ -38,7 +38,7 @@ run(<App />)
 Compile and run:
 
 ```bash
-pnpm tsc && node .dist/index.js
+bunx tsc && node .dist/index.js
 ```
 
 ## API
@@ -176,8 +176,8 @@ Use `<Text>` to control font, alignment, and word wrap. Use `<Style>` for inline
 ## Tests
 
 ```bash
-pnpm test          # run once
-pnpm test:watch    # watch mode
+bun run test          # run once
+bun run test:watch    # watch mode
 ```
 
 Tests use [vitest](https://vitest.dev/) and cover:

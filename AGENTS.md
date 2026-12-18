@@ -3,8 +3,8 @@
 **Important: these must pass before committing changes:**
 
 ```bash
-pnpm format && pnpm check   # format, then verify formatting + lint
-pnpm test                   # run all tests
+bun run format && bun run check # format, then verify formatting + lint
+bun run test                  # run all tests
 ```
 
 ## Repository Structure
@@ -78,9 +78,9 @@ architecture document covering:
 ## Build & Test
 
 ```bash
-pnpm install
-pnpm run build              # Build/Typecheck all packages
-pnpm run test               # Run all tests
+bun install
+bun run build              # Build/Typecheck all packages
+bun run test               # Run all tests
 ```
 
 ## Testing
@@ -159,11 +159,11 @@ be published using Github actions. This is something the user will need to do.
 
 Make sure the new package follows the conventions of the other packages.
 
-Run `pnpm build` so that the typescript files are compiled to .dist/
+Run `bun run build` so that the typescript files are compiled to .dist/
 
 ```bash
 npm login
-pnpm --filter @teaui/<new-package> publish --access public
+cd packages/<new-package> && bun publish --access public
 ```
 
 Give these commands to the user to run manually.

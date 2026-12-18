@@ -4,7 +4,7 @@
   "main": ".dist/main.js",
   "license": "MIT",
   "scripts": {
-    "_build": "pnpm clean && pnpm tsc",
+    "_build": "bun run clean && bunx tsc",
     "build": "node ../../shared/check.js",
     "demo": "node run.js",
     "clean": "rm -rf .dist/"

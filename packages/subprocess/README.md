@@ -10,7 +10,7 @@ programs, scripts, or shells inside its layout.
 ## Installation
 
 ```bash
-pnpm add @teaui/subprocess
+bun add @teaui/subprocess
 ```
 
 **Note:** This package depends on `node-pty` (native C++ addon) and `@xterm/headless`.

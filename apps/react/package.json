@@ -1,10 +1,10 @@
 {
-  "name": "demos",
+  "name": "@teaui/react-demos",
   "type": "module",
   "main": ".dist/index.js",
   "license": "MIT",
   "scripts": {
-    "_build": "pnpm clean && pnpm tsc",
+    "_build": "bun run clean && bunx tsc",
     "build": "node ../../shared/check.js",
     "demo": "node run.js",
     "dev": "node dev.js",

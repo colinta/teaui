@@ -13,8 +13,8 @@
     }
   },
   "scripts": {
-    "prepublishOnly": "pnpm build",
-    "_build": "pnpm clean && tsc",
+    "prepublishOnly": "bun run build",
+    "_build": "bun run clean && bunx tsc",
     "build": "node ../../shared/check.js",
     "clean": "rm -rf .dist/",
     "test": "vitest run",
@@ -22,10 +22,10 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
     "format:check": "prettier --check 'src/**/*.ts' 'tests/**/*.ts'",
-    "example:keyboard": "npx tsx examples/keyboard.ts",
-    "example:speed": "npx tsx examples/speed.ts",
-    "example:rain": "npx tsx examples/rain.ts",
-    "example:mouse": "npx tsx examples/mouse.ts"
+    "example:keyboard": "bunx tsx examples/keyboard.ts",
+    "example:speed": "bunx tsx examples/speed.ts",
+    "example:rain": "bunx tsx examples/rain.ts",
+    "example:mouse": "bunx tsx examples/mouse.ts"
   },
   "devDependencies": {
     "@teaui/shared": "workspace:*",

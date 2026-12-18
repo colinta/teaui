@@ -10,10 +10,10 @@
  *   - conditional rendering + a ConsoleLog pane for debug output
  *
  * Run it:
- *   npx tsx harness.tsx
- * (or) pnpm tsc && node .dist/harness.js
+ *   bunx tsx harness.tsx
+ * (or) bunx tsc && node .dist/harness.js
  *
- * Requires: pnpm install @teaui/core @teaui/react react @types/react
+ * Requires: bun add @teaui/core @teaui/react react @types/react
  * Exit with Ctrl-C (or Ctrl-Q, wired below).
  */
 import React, {useCallback, useState} from 'react'
