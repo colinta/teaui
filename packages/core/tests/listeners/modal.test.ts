@@ -108,6 +108,26 @@ describe('listeners and modals', () => {
     expect(before.keys).toHaveLength(0)
   })
 
+  it('recovers focus inside a modal and still returns it to the presenter', () => {
+    const host = new ModalHost({focus: true})
+    const rows = [1, 2, 3].map(() => new Probe({focus: true}, {height: 1}))
+    const stack = Stack.down(rows)
+    host.modal = new Modal({children: [stack]})
+    const t = testRender(host, {width: 20, height: 5})
+    host.showModal = true
+    t.render()
+    t.sendKey('tab')
+    expect(rows[1].hasFocus).toBe(true)
+
+    stack.removeChild(rows[1])
+    t.render()
+    expect(rows[2].hasFocus).toBe(true)
+
+    host.showModal = false
+    t.render()
+    expect(host.hasFocus).toBe(true)
+  })
+
   it('does not restore focus when the previous view leaves the focus ring', () => {
     const before = new Probe({
       focus: {isDefault: false},
