@@ -381,3 +381,100 @@ describe('addFocusListener', () => {
     })
   })
 })
+
+describe('focus recovery', () => {
+  const row = () => new Probe({focus: {isDefault: false}}, {height: 1})
+
+  it.each([
+    [0, 1],
+    [1, 2],
+    [2, 1],
+  ])('moves focus from removed row %i to row %i', (removed, expected) => {
+    const rows = [row(), row(), row()]
+    const stack = Stack.down(rows)
+    const t = testRender(stack, {width: 10, height: 3})
+    for (let i = 0; i <= removed; i++) {
+      t.sendKey('tab')
+    }
+    expect(rows[removed].hasFocus).toBe(true)
+
+    stack.removeChild(rows[removed])
+    t.render()
+
+    expect(rows[removed].hasFocus).toBe(false)
+    expect(rows[expected].hasFocus).toBe(true)
+    t.sendKey('x')
+    expect(rows[expected].keys).toHaveLength(1)
+  })
+
+  it('uses the previous ring even when a new row registers first', () => {
+    const [first, middle, last] = [row(), row(), row()]
+    const stack = Stack.down([first, middle, last])
+    const t = testRender(stack, {width: 10, height: 3})
+    t.sendKey('tab')
+    t.sendKey('tab')
+
+    stack.removeChild(middle)
+    stack.add(row(), 0)
+    t.render()
+    expect(last.hasFocus).toBe(true)
+
+    stack.removeChild(last)
+    t.render()
+    expect(first.hasFocus).toBe(true)
+  })
+
+  it('skips a neighbour that no longer registers for focus', () => {
+    const rows = [row(), row(), row(), row()]
+    const stack = Stack.down(rows)
+    const t = testRender(stack, {width: 10, height: 4})
+    t.sendKey('tab', {shift: true})
+    t.sendKey('tab', {shift: true})
+
+    stack.removeChild(rows[2])
+    rows[3].isVisible = false
+    t.render()
+    expect(rows[1].hasFocus).toBe(true)
+  })
+
+  it('keeps the first-view fallback when the focused view is only hidden', () => {
+    const rows = [row(), row(), row()]
+    const t = testRender(Stack.down(rows), {width: 10, height: 3})
+    t.sendKey('tab')
+    t.sendKey('tab')
+    rows[1].isVisible = false
+    t.render()
+    expect(rows[0].hasFocus).toBe(true)
+  })
+
+  it('recovers on the old screen when a focused row moves to another', () => {
+    const [first, moved, last, other] = [row(), row(), row(), row()]
+    const left = Stack.down([first, moved, last])
+    const right = Stack.down([other])
+    const a = testRender(left, {width: 10, height: 3})
+    const b = testRender(right, {width: 10, height: 2})
+    a.sendKey('tab')
+    a.sendKey('tab')
+    b.sendKey('tab')
+    expect(moved.hasFocus).toBe(true)
+
+    right.add(moved)
+    a.render()
+    b.render()
+    expect(last.hasFocus).toBe(true)
+    expect(moved.hasFocus).toBe(false)
+    expect(other.hasFocus).toBe(true)
+  })
+
+  it('falls back to the first registered view when the ring is replaced', () => {
+    const stack = Stack.down([row(), row()])
+    const t = testRender(stack, {width: 10, height: 2})
+    t.sendKey('tab')
+    stack.removeAllChildren()
+    const replacement = row()
+    stack.add(replacement)
+    stack.add(row())
+    t.render()
+    expect(replacement.hasFocus).toBe(true)
+  })
+})

@@ -30,6 +30,7 @@ export class FocusManager {
   #currentFocusView: FocusView
   #prevFocusView: FocusView
   #lastCommittedFocus: FocusView
+  #lastCommittedRing: readonly View[] = []
   #focusRing: View[] = []
   #hotKeys: [View, HotKeyDef][] = []
   #keyboardListeners: View[] = []
@@ -50,12 +51,8 @@ export class FocusManager {
   }
 
   /**
-   * If the previous focus-view is not mounted, we can clear out the current
-   * focus-view and focus the first that registers.
-   *
-   * If the previous focus-view is mounted but does not request focus, we can't know
-   * that until _after_ the first render. In that case, after render, 'needsRerender'
-   * selects the first focus-view and triggers a re-render.
+   * Rebuild the ring on each render. Only a root render starts a new frame;
+   * rendering a modal must keep the previous frame's focus and ring.
    */
   reset(isRootView: boolean) {
     if (isRootView) {
@@ -238,6 +235,21 @@ export class FocusManager {
     this.#currentFocusView = UNFOCUS
   }
 
+  #neighbourOfRemovedView(view: View) {
+    const ring = this.#lastCommittedRing
+    const index = ring.indexOf(view)
+    // A view still mounted on this screen may just have stopped registering.
+    const screen = this.#focusRing[0].screen
+    if (index < 0 || (screen && view.screen === screen)) {
+      return
+    }
+
+    // Take the order from the previous frame, but eligibility from this one.
+    return [ring[index + 1], ring[index - 1]].find(neighbour =>
+      this.#focusRing.includes(neighbour),
+    )
+  }
+
   determineFocus() {
     if (this.#prevFocusView === UNFOCUS && !this.#currentFocusView) {
       this.#currentFocusView = UNFOCUS
@@ -253,11 +265,11 @@ export class FocusManager {
     } else if (
       this.#focusRing.length > 0 &&
       this.#prevFocusView &&
+      this.#prevFocusView !== UNFOCUS &&
       !this.#currentFocusView
     ) {
-      // The previously-focused view didn't re-register — fall back to the
-      // first view in the ring so focus doesn't disappear.
-      this.#currentFocusView = this.#focusRing[0]
+      this.#currentFocusView =
+        this.#neighbourOfRemovedView(this.#prevFocusView) ?? this.#focusRing[0]
     } else if (
       this.#focusRing.length > 0 &&
       !this.#prevFocusView &&
@@ -292,8 +304,9 @@ export class FocusManager {
    */
   commit(): boolean {
     this.#didCommit = true
-
-    return this.determineFocus()
+    const changed = this.determineFocus()
+    this.#lastCommittedRing = this.#focusRing
+    return changed
   }
 
   #reorderRing() {
