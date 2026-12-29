@@ -7,6 +7,7 @@ import {join} from 'path'
 const MAIN_PACKAGE = 'packages/core/package.json'
 const VERSIONED_PACKAGES = [
   'shared/package.json',
+  'apps/json/package.json',
   ...(await findPackageJsonFiles('packages')),
 ]
 

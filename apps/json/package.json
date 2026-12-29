@@ -2,7 +2,7 @@
   "name": "@teaui/json",
   "description": "Explore JSON in the terminal as a collapsible tree, and build jq filters by clicking keys",
   "author": "Colin T.A. Gray <colinta@colinta.com>",
-  "version": "1.29.26",
+  "version": "1.32.31",
   "license": "MIT",
   "type": "module",
   "repository": {
